@@ -1,10 +1,11 @@
+import { ScrollReveal } from "@/components/animation/ScrollReveal";
 import { site } from "@/lib/site";
 
 export function ContactSection(): React.ReactElement {
   const mailto = `mailto:${site.contactEmail}`;
 
   return (
-    <section id="contact" className="scroll-mt-14 py-16 sm:py-20">
+    <section id="contact" className=" min-h-screen scroll-mt-14 py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           {site.contactTitle}
