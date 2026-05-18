@@ -8,7 +8,7 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 export default function HomePage(): React.ReactElement {
   return (
     <div className="flex min-h-dvh flex-col bg-zinc-50 dark:bg-black">
-      <SiteHeader />
+      {/* <SiteHeader /> */}
       <main className="flex-1 bg-white dark:bg-black">
         <HeroSection />
         <AboutSection />
