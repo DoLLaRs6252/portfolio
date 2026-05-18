@@ -24,7 +24,7 @@ export const site = {
   name: "Varattaya Panyachotchuang",
   description: "Portfolio — projects, background, and contact.",
   heroEyebrow: "Portfolio",
-  headline: "Designer & developer",
+  headline: "Fullstack developer",
   subheadline:
     "",
   aboutTitle: "About",
