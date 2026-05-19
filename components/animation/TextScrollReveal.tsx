@@ -9,11 +9,13 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 type TextTitleScrollRevealProps = {
   text: string;
   className?: string;
+  delay?: number;
 };
 
 export function TextScrollReveal({
   text,
   className,
+  delay = 0,
 }: TextTitleScrollRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -39,6 +41,7 @@ export function TextScrollReveal({
           opacity: 1,
           y: 0,
           duration: 0.8,
+          delay,
           ease: "power3.out",
           stagger: 0.03,
         },
