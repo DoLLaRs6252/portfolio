@@ -34,7 +34,7 @@ export function CircleReveal({
       // Get viewport dimensions
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const diagonal = Math.sqrt(vw * vw + vh * vh);
+      const diagonal = Math.sqrt(vw * vw + vh * vh) * 1.5;
 
       gsap.fromTo(
         circle,
@@ -51,7 +51,7 @@ export function CircleReveal({
           scrollTrigger: {
             trigger: container,
             start: "top top",
-            end: "center top",
+            end: "+=100%",
             scrub: 1.5,
             pin: true,
             pinSpacing: true,

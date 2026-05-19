@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { SkillSection } from "@/components/sections/SkillSection";
 
 export default function HomePage(): React.ReactElement {
   return (
@@ -20,6 +21,7 @@ export default function HomePage(): React.ReactElement {
         </section>
 
         <AboutSection />
+        <SkillSection/>
         <ProjectsSection />
         <ContactSection />
       </main>
