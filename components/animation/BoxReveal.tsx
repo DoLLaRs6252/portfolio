@@ -8,13 +8,11 @@ import { gsap } from "@/lib/gsap";
 type BoxRevealProps = {
   children: React.ReactNode;
   className?: string;
-  delay?: number;
 };
 
 export function BoxReveal({
   children,
   className,
-  delay = 0,
 }: BoxRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -39,15 +37,17 @@ export function BoxReveal({
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 80%",
+
+          start: "top 85%",
+          end: "top 45%",
+
+          scrub: true,
         },
-        delay,
       });
 
       timeline.to(revealBox, {
         xPercent: 0,
-        duration: 0.6,
-        ease: "power4.out",
+        ease: "none",
       });
 
       timeline.to(content, {
@@ -57,8 +57,7 @@ export function BoxReveal({
 
       timeline.to(revealBox, {
         xPercent: -100,
-        duration: 0.8,
-        ease: "power4.inOut",
+        ease: "none",
       });
     },
     {
@@ -76,7 +75,9 @@ export function BoxReveal({
         ${className ?? ""}
       `}
     >
-      <div className="reveal-content">{children}</div>
+      <div className="reveal-content">
+        {children}
+      </div>
 
       <div
         className="

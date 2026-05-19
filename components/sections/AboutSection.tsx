@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { FadeReveal } from "../animation/FadeReveal";
 import { TitleReveal } from "../animation/TitleReveal";
+import { FadeScrollReveal } from "../animation/FadeScrollReveal";
 
 export function AboutSection(): React.ReactElement {
   return (
@@ -12,11 +13,11 @@ export function AboutSection(): React.ReactElement {
         <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground py-10">
           <TitleReveal text={site.aboutTitle} />
         </h2>
-        <FadeReveal>
+        <FadeScrollReveal>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
             {site.about}
           </p>
-        </FadeReveal>
+        </FadeScrollReveal>
       </div>
     </section>
   );
