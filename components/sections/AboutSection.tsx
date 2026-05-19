@@ -6,10 +6,10 @@ export function AboutSection(): React.ReactElement {
   return (
     <section
       id="about"
-      className="flex items-center min-h-screen scroll-mt-14 border-b border-black/8 py-20 dark:border-white/15 sm:py-20"
+      className="flex-col justify-around min-h-screen scroll-mt-14 border-b border-black/8 py-20 dark:border-white/15 sm:py-20"
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
-        <h2 className="text-4xl font-semibold tracking-tight text-foreground">
+        <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground py-10">
           <TitleScrollReveal text={site.aboutTitle} />
         </h2>
         <FadeReveal>
