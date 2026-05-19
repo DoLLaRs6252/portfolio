@@ -1,3 +1,4 @@
+import { GradientBackground } from "@/components/background/GradientBackground";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -10,10 +11,16 @@ export default function HomePage(): React.ReactElement {
     <div className="flex min-h-dvh flex-col bg-zinc-50 dark:bg-black">
       {/* <SiteHeader /> */}
       <main className="flex-1 bg-white dark:bg-black">
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <ContactSection />
+        <section className="relative overflow-hidden text-white">
+          <GradientBackground />
+
+          <div className="relative z-10">
+            <HeroSection />
+            <AboutSection />
+            <ProjectsSection />
+            <ContactSection />
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>

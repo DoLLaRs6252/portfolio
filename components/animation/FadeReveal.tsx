@@ -3,18 +3,18 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-type HeroRevealProps = {
+type FadeRevealProps = {
   children: React.ReactNode;
   className?: string;
 };
 
-export function HeroReveal({
+export function FadeReveal({
   children,
   className,
-}: HeroRevealProps): React.ReactElement {
+}: FadeRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -24,14 +24,25 @@ export function HeroReveal({
         return;
       }
 
-      gsap.from(containerRef.current, {
-        y: 32,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power2.out",
-      });
+      gsap.fromTo(
+        containerRef.current,
+        {
+          opacity: 0,
+          y: 24,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.4,
+          delay: 0.2,
+          ease: "power3.out",
+        },
+      );
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion] },
+    {
+      scope: containerRef,
+      dependencies: [prefersReducedMotion],
+    },
   );
 
   return (
