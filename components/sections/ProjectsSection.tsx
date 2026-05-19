@@ -1,5 +1,6 @@
 import { ScrollReveal } from "@/components/animation/ScrollReveal";
 import { site } from "@/lib/site";
+import { FadeReveal } from "../animation/FadeReveal";
 
 export function ProjectsSection(): React.ReactElement {
   return (
@@ -13,7 +14,7 @@ export function ProjectsSection(): React.ReactElement {
             {site.projectsTitle}
           </h2>
         </div>
-        <ScrollReveal className="mt-8" staggerSelector="li" stagger={0.1}>
+        <div className="mt-8">
           <ul className="flex flex-col gap-6">
             {site.featuredLinks.map((item) => (
               <li key={item.href}>
@@ -33,7 +34,7 @@ export function ProjectsSection(): React.ReactElement {
               </li>
             ))}
           </ul>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );

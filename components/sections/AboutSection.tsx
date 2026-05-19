@@ -5,11 +5,11 @@ export function AboutSection(): React.ReactElement {
   return (
     <section
       id="about"
-      className="min-h-screen scroll-mt-14 border-b border-black/8 py-16 dark:border-white/15 sm:py-20"
+      className="flex items-center min-h-screen scroll-mt-14 border-b border-black/8 py-20 dark:border-white/15 sm:py-20"
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-          {site.aboutTitle}
+        <h2 className="text-4xl font-semibold tracking-tight text-foreground">
+          <ScrollReveal text={site.aboutTitle} />
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
           {site.about}

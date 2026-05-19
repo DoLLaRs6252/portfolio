@@ -3,57 +3,96 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
 
 type ScrollRevealProps = {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-  staggerSelector?: string;
-  stagger?: number;
+  text: string;
 };
 
 export function ScrollReveal({
-  children,
-  className,
-  delay = 0,
-  staggerSelector,
-  stagger = 0.1,
+  text = "",
 }: ScrollRevealProps): React.ReactElement {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
-      if (prefersReducedMotion || !containerRef.current) {
-        return;
-      }
+      if (!containerRef.current) return;
 
-      const targets = staggerSelector
-        ? containerRef.current.querySelectorAll(staggerSelector)
-        : containerRef.current;
+      const chars = gsap.utils.toArray<HTMLElement>(
+        ".reveal-char",
+        containerRef.current,
+      );
 
-      gsap.from(targets, {
-        y: 32,
+      gsap.set(chars, {
         opacity: 0,
-        duration: 0.7,
-        ease: "power2.out",
-        delay,
-        stagger: staggerSelector ? stagger : 0,
+        y: 12,
+        filter: "blur(8px)",
+      });
+
+      const shuffledChars = [...chars]
+        .filter((char) => char.textContent?.trim())
+        .sort(() => Math.random() - 0.5);
+
+      const randomChars = shuffledChars.slice(0, 3);
+
+      const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top 85%",
-          once: true,
         },
       });
+
+      timeline.to(chars, {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        stagger: 0.04,
+        duration: 0.4,
+        ease: "power2.out",
+      });
+
+      timeline.to(
+        randomChars,
+        {
+          keyframes: [
+            {
+              color: "#ef4444",
+              textShadow: "0 0 12px rgba(239,68,68,0.9)",
+            },
+            {
+              color: "inherit",
+              textShadow: "none",
+            },
+            {
+              color: "#ef4444",
+              textShadow: "0 0 12px rgba(239,68,68,0.9)",
+            },
+            {
+              color: "inherit",
+              textShadow: "none",
+            },
+          ],
+          stagger: 0.08,
+          duration: 0.9,
+          ease: "none",
+        },
+      );
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion, delay, staggerSelector, stagger] },
+    {
+      scope: containerRef,
+    },
   );
 
   return (
-    <div ref={containerRef} className={className}>
-      {children}
-    </div>
+    <span ref={containerRef}>
+      {text.split("").map((char, index) => (
+        <span
+          key={`${char}-${index}`}
+          className="reveal-char inline-block will-change-transform"
+        >
+          {char === " " ? "\u00A0" : char}
+        </span>
+      ))}
+    </span>
   );
 }
