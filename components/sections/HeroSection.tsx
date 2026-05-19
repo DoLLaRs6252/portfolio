@@ -1,5 +1,5 @@
 import { FadeReveal } from "@/components/animation/FadeReveal";
-import { TextScrollReveal } from "@/components/animation/TextScrollReveal";
+import { TextReveal } from "@/components/animation/TextReveal";
 import { CircleReveal } from "@/components/animation/CircleReveal";
 
 import { site } from "@/lib/site";
@@ -15,7 +15,7 @@ export function HeroSection(): React.ReactElement {
             </p>
           </FadeReveal>
 
-          <TextScrollReveal
+          <TextReveal
             text={site.name}
             className="mt-4 text-6xl font-semibold tracking-tight wrap-break-word sm:text-8xl"
             delay={0.2}

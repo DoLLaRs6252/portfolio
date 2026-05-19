@@ -6,17 +6,17 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-type TextTitleScrollRevealProps = {
+type TextTitleRevealProps = {
   text: string;
   className?: string;
   delay?: number;
 };
 
-export function TextScrollReveal({
+export function TextReveal({
   text,
   className,
   delay = 0,
-}: TextTitleScrollRevealProps): React.ReactElement {
+}: TextTitleRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = useReducedMotion();

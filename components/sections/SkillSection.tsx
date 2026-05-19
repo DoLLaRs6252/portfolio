@@ -1,8 +1,8 @@
-import { TitleScrollReveal } from "@/components/animation/TitleScrollReveal";
 import { site } from "@/lib/site";
 import { FadeReveal } from "../animation/FadeReveal";
 import { BubbleList } from "../common/BubbleList";
 import { BoxReveal } from "../animation/BoxReveal";
+import { TitleReveal } from "../animation/TitleReveal";
 
 export function SkillSection(): React.ReactElement {
   return (
@@ -12,7 +12,7 @@ export function SkillSection(): React.ReactElement {
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground py-10">
-          <TitleScrollReveal text={site.skillsTiTle} />
+          <TitleReveal text={site.skillsTiTle} />
         </h2>
       </div>
       <BoxReveal className="w-screen px-6 sm:px-8" delay={0.8}>
