@@ -6,21 +6,21 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-type TextRevealProps = {
+type TextTitleScrollRevealProps = {
   text: string;
   className?: string;
 };
 
-export function TextReveal({
+export function TextScrollReveal({
   text,
   className,
-}: TextRevealProps): React.ReactElement {
+}: TextTitleScrollRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = useReducedMotion();
 
-  const characters = useMemo(() => {
-    return text.split("");
+  const lines = useMemo(() => {
+    return text.split("\n");
   }, [text]);
 
   useGSAP(
@@ -51,17 +51,18 @@ export function TextReveal({
   );
 
   return (
-    <div
-      ref={containerRef}
-      className={`flex flex-wrap ${className ?? ""}`}
-    >
-      {characters.map((character, index) => (
-        <span
-          key={`${character}-${index}`}
-          className="reveal-char whitespace-pre"
-        >
-          {character}
-        </span>
+    <div ref={containerRef} className={`flex flex-col ${className ?? ""}`}>
+      {lines.map((line, lineIndex) => (
+        <div key={lineIndex} className="flex flex-wrap">
+          {line.split("").map((character, charIndex) => (
+            <span
+              key={`${lineIndex}-${charIndex}`}
+              className="reveal-char inline-block whitespace-pre"
+            >
+              {character}
+            </span>
+          ))}
+        </div>
       ))}
     </div>
   );

@@ -5,13 +5,13 @@ import { useGSAP } from "@gsap/react";
 
 import { gsap } from "@/lib/gsap";
 
-type ScrollRevealProps = {
+type TitleScrollRevealProps = {
   text: string;
 };
 
-export function ScrollReveal({
+export function TitleScrollReveal({
   text = "",
-}: ScrollRevealProps): React.ReactElement {
+}: TitleScrollRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
@@ -51,32 +51,29 @@ export function ScrollReveal({
         ease: "power2.out",
       });
 
-      timeline.to(
-        randomChars,
-        {
-          keyframes: [
-            {
-              color: "#ef4444",
-              textShadow: "0 0 12px rgba(239,68,68,0.9)",
-            },
-            {
-              color: "inherit",
-              textShadow: "none",
-            },
-            {
-              color: "#ef4444",
-              textShadow: "0 0 12px rgba(239,68,68,0.9)",
-            },
-            {
-              color: "inherit",
-              textShadow: "none",
-            },
-          ],
-          stagger: 0.08,
-          duration: 0.9,
-          ease: "none",
-        },
-      );
+      timeline.to(randomChars, {
+        keyframes: [
+          {
+            color: "#ef4444",
+            textShadow: "0 0 12px rgba(239,68,68,0.9)",
+          },
+          {
+            color: "inherit",
+            textShadow: "none",
+          },
+          {
+            color: "#ef4444",
+            textShadow: "0 0 12px rgba(239,68,68,0.9)",
+          },
+          {
+            color: "inherit",
+            textShadow: "none",
+          },
+        ],
+        stagger: 0.08,
+        duration: 0.9,
+        ease: "none",
+      });
     },
     {
       scope: containerRef,

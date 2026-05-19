@@ -1,6 +1,4 @@
-import { ScrollReveal } from "@/components/animation/ScrollReveal";
 import { site } from "@/lib/site";
-import { FadeReveal } from "../animation/FadeReveal";
 
 export function ProjectsSection(): React.ReactElement {
   return (

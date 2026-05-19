@@ -1,4 +1,3 @@
-import { ScrollReveal } from "@/components/animation/ScrollReveal";
 import { site } from "@/lib/site";
 
 export function ContactSection(): React.ReactElement {

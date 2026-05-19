@@ -1,4 +1,4 @@
-import { ScrollReveal } from "@/components/animation/ScrollReveal";
+import { TitleScrollReveal } from "@/components/animation/TitleScrollReveal";
 import { site } from "@/lib/site";
 
 export function AboutSection(): React.ReactElement {
@@ -9,7 +9,7 @@ export function AboutSection(): React.ReactElement {
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <h2 className="text-4xl font-semibold tracking-tight text-foreground">
-          <ScrollReveal text={site.aboutTitle} />
+          <TitleScrollReveal text={site.aboutTitle} />
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
           {site.about}
