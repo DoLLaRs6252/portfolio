@@ -16,11 +16,12 @@ export default function HomePage(): React.ReactElement {
 
           <div className="relative z-10">
             <HeroSection />
-            <AboutSection />
-            <ProjectsSection />
-            <ContactSection />
           </div>
         </section>
+
+        <AboutSection />
+        <ProjectsSection />
+        <ContactSection />
       </main>
       <SiteFooter />
     </div>
