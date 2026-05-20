@@ -17,11 +17,13 @@ export function HeroSection(): React.ReactElement {
         </FadeInOnScroll>
 
         <CharacterTextReveal
-          text={site.name}
+          text={site.firstName}
           className="mt-4 text-6xl font-semibold tracking-tight wrap-break-word sm:text-8xl"
           delay={0.2}
         />
+        <div className=" ">
 
+        </div>
         <FadeInOnScroll delay={0.8}>
           <p
             className="mt-6 max-w-xl text-2xl leading-relaxed"

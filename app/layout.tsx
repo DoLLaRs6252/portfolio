@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/animation/SmoothScrollProvider";
+import { AppContentGate } from "@/components/layout/AppContentGate";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import { LoadingProvider } from "@/lib/LoadingContext";
 
@@ -28,7 +28,7 @@ export default function RootLayout({
       >
         <LoadingProvider>
           <LoadingScreen />
-          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <AppContentGate>{children}</AppContentGate>
         </LoadingProvider>
       </body>
     </html>

@@ -22,7 +22,7 @@ export function LoadingProvider({
       setIsPageReady(true);
       setTimeout(() => {
         setIsLoading(false);
-      }, 300);
+      }, 1300);
     };
 
     if (document.readyState === "complete") {

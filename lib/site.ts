@@ -21,7 +21,8 @@ export const sectionNav = [
 ] satisfies SectionNavItem[];
 
 export const site = {
-  name: "Varattaya \nPanyachotchuang",
+  firstName: "Varattaya",
+  lastName:"Panyachotchuang",
   description: "Portfolio — projects, background, and contact.",
   heroEyebrow: "Portfolio",
   headline: "Fullstack developer",
