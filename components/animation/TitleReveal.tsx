@@ -54,16 +54,18 @@ export function TitleReveal({
       timeline.to(randomChars, {
         keyframes: [
           {
-            color: "#ef4444",
-            textShadow: "0 0 12px rgba(239,68,68,0.9)",
+            color: "var(--accent)",
+            textShadow:
+              "0 0 12px color-mix(in srgb, var(--accent) 60%, transparent)",
           },
           {
             color: "inherit",
             textShadow: "none",
           },
           {
-            color: "#ef4444",
-            textShadow: "0 0 12px rgba(239,68,68,0.9)",
+            color: "var(--accent)",
+            textShadow:
+              "0 0 12px color-mix(in srgb, var(--accent) 60%, transparent)",
           },
           {
             color: "inherit",

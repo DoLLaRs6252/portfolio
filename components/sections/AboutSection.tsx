@@ -1,7 +1,6 @@
 import { site } from "@/lib/site";
 import { FadeReveal } from "../animation/FadeReveal";
 import { TitleReveal } from "../animation/TitleReveal";
-import { FadeScrollReveal } from "../animation/FadeScrollReveal";
 
 export function AboutSection(): React.ReactElement {
   return (

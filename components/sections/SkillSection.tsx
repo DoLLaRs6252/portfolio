@@ -1,7 +1,5 @@
 import { site } from "@/lib/site";
-import { FadeReveal } from "../animation/FadeReveal";
 import { BubbleList } from "../common/BubbleList";
-import { BoxReveal } from "../animation/BoxReveal";
 import { TitleReveal } from "../animation/TitleReveal";
 
 export function SkillSection(): React.ReactElement {

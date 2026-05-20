@@ -25,7 +25,6 @@ export const site = {
   description: "Portfolio — projects, background, and contact.",
   heroEyebrow: "Portfolio",
   headline: "Fullstack developer",
-  subheadline: "",
   aboutTitle: "About",
   about:
     "Junior Fullstack Developer with 2 years of hands-on experience building scalable web applications using Ruby on Rails, React, Express.js, and Nest.js. Proficient in both frontend and backend development, writing clean, maintainable code. Skilled in gathering requirements from domain experts and translating them into practical software solutions. Strong collaborator with good communication skills, ready to contribute effectively in fast-paced work environments.",

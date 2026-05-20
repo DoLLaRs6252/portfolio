@@ -1,6 +1,5 @@
 import { FadeReveal } from "@/components/animation/FadeReveal";
 import { TextReveal } from "@/components/animation/TextReveal";
-import { CircleReveal } from "@/components/animation/CircleReveal";
 
 import { site } from "@/lib/site";
 

@@ -1,71 +1,18 @@
 @import "tailwindcss";
 
-/* Light Theme */
 :root {
-  /* Primary Colors */
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e1dcc9;
+  --foreground: #1f150c;
 
-  /* Accent */
-  --accent: #ef4444;
-  --accent-light: #f87171;
-  --accent-dark: #dc2626;
-
-  /* Secondary */
+  --accent: #412d15;
   --secondary: #000000;
-  --secondary-light: #262626;
-  --secondary-muted: #f5f5f5;
 
-  /* Text Colors */
-  --text-primary: #171717;
-  --text-secondary: #52525b;
-  --text-muted: #a1a1aa;
-  --text-light: #d4d4d8;
+  --text-primary: #000000;
+  --text-secondary: #412d15;
+  --text-light: color-mix(in srgb, #412d15 65%, #e1dcc9);
 
-  /* Border Colors */
-  --border-default: #e4e4e7;
-  --border-muted: #f5f5f5;
-  --border-accent: #ef4444;
-
-  /* Background Variants */
-  --bg-hover: #f5f5f5;
-  --bg-active: #e4e4e7;
-  --bg-subtle: #fafafa;
-}
-
-/* Dark Theme */
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Primary Colors */
-    --background: #0a0a0a;
-    --foreground: #ededed;
-
-    /* Accent */
-    --accent: #ef4444;
-    --accent-light: #f87171;
-    --accent-dark: #dc2626;
-
-    /* Secondary */
-    --secondary: #ffffff;
-    --secondary-light: #d4d4d8;
-    --secondary-muted: #27272a;
-
-    /* Text Colors */
-    --text-primary: #ededed;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
-    --text-light: #52525b;
-
-    /* Border Colors */
-    --border-default: #27272a;
-    --border-muted: #18181b;
-    --border-accent: #ef4444;
-
-    /* Background Variants */
-    --bg-hover: #18181b;
-    --bg-active: #27272a;
-    --bg-subtle: #09090b;
-  }
+  --border-default: color-mix(in srgb, #412d15 35%, #e1dcc9);
+  --bg-hover: color-mix(in srgb, #412d15 10%, #e1dcc9);
 }
 
 @theme inline {
@@ -75,10 +22,8 @@
   --color-secondary: var(--secondary);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
   --color-border-default: var(--border-default);
   --color-bg-hover: var(--bg-hover);
-  --color-bg-active: var(--bg-active);
 }
 
 html.lenis,
@@ -93,66 +38,4 @@ html.lenis body {
 body {
   background: var(--background);
   color: var(--foreground);
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient {
-  animation: gradient 12s ease infinite;
-}
-
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
-
-@keyframes gradientShift {
-  0% {
-    transform: scale(1) translate(0px, 0px);
-  }
-
-  25% {
-    transform: scale(1.03) translate(-1%, 1%);
-  }
-
-  50% {
-    transform: scale(1.06) translate(1%, -1%);
-  }
-
-  75% {
-    transform: scale(1.03) translate(-1%, -1%);
-  }
-
-  100% {
-    transform: scale(1) translate(0px, 0px);
-  }
-}
-
-.animate-gradient {
-  animation: gradientShift 20s ease-in-out infinite;
 }
