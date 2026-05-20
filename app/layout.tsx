@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/animation/SmoothScroll";
+import { SmoothScrollProvider } from "@/components/animation/SmoothScrollProvider";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import { LoadingProvider } from "@/lib/LoadingContext";
 

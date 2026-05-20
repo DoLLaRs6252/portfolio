@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
-import { FadeInOnScroll } from "../animation/FadeReveal";
-import { AnimatedTitleReveal } from "../animation/TitleReveal";
+import { FadeInOnScroll } from "../animation/FadeInOnScroll";
+import { AnimatedTitleReveal } from "../animation/AnimatedTitleReveal";
 
 export function AboutSection(): React.ReactElement {
   return (

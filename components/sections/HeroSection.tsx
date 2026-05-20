@@ -1,5 +1,5 @@
-import { FadeInOnScroll } from "@/components/animation/FadeReveal";
-import { CharacterTextReveal } from "@/components/animation/TextReveal";
+import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
+import { CharacterTextReveal } from "@/components/animation/CharacterTextReveal";
 
 import { site } from "@/lib/site";
 

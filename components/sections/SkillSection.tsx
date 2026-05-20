@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 import { BubbleList } from "../common/BubbleList";
-import { AnimatedTitleReveal } from "../animation/TitleReveal";
+import { AnimatedTitleReveal } from "../animation/AnimatedTitleReveal";
 
 export function SkillSection(): React.ReactElement {
   return (

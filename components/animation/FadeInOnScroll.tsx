@@ -6,19 +6,21 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-type FadeScrollRevealDirection = "up" | "down";
+type FadeRevealDirection = "up" | "down";
 
-type FadeScrollRevealProps = {
+type FadeRevealProps = {
   children: React.ReactNode;
   className?: string;
-  direction?: FadeScrollRevealDirection;
+  delay?: number;
+  direction?: FadeRevealDirection;
 };
 
-export function FadeParallaxOnScroll({
+export function FadeInOnScroll({
   children,
   className,
+  delay = 0,
   direction = "up",
-}: FadeScrollRevealProps): React.ReactElement {
+}: FadeRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = useReducedMotion();
@@ -29,7 +31,7 @@ export function FadeParallaxOnScroll({
         return;
       }
 
-      const initialY = direction === "up" ? 80 : -80;
+      const initialY = direction === "up" ? 24 : -24;
 
       gsap.fromTo(
         containerRef.current,
@@ -40,22 +42,21 @@ export function FadeParallaxOnScroll({
         {
           opacity: 1,
           y: 0,
-          ease: "none",
+          duration: 1.2,
+          delay,
+          ease: "power3.out",
 
           scrollTrigger: {
             trigger: containerRef.current,
-
-            start: "top bottom",
-            end: "top center",
-
-            scrub: true,
+            start: "top 85%",
+            toggleActions: "play none none none",
           },
         },
       );
     },
     {
       scope: containerRef,
-      dependencies: [prefersReducedMotion, direction],
+      dependencies: [prefersReducedMotion, direction, delay],
     },
   );
 
