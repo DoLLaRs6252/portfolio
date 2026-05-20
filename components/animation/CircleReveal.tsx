@@ -77,7 +77,7 @@ export function CircleReveal({
           style={{
             width: 60,
             height: 60,
-            backgroundColor: !backgroundColor ? "var(--secondary)" : undefined,
+            backgroundColor: !backgroundColor ? "var(--background)" : undefined,
           }}
         />
       </div>

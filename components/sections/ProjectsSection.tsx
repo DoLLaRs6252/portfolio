@@ -45,7 +45,3 @@ export function ProjectsSection(): React.ReactElement {
     </section>
   );
 }
-      </div>
-    </section>
-  );
-}
