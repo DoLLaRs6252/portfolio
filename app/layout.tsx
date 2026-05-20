@@ -22,7 +22,10 @@ export default function RootLayout({
 }>): React.ReactElement {
   return (
     <html lang="en">
-      <body className="min-h-dvh font-sans antialiased">
+      <body
+        suppressHydrationWarning
+        className="min-h-dvh font-sans antialiased"
+      >
         <LoadingProvider>
           <LoadingScreen />
           <SmoothScroll>{children}</SmoothScroll>
