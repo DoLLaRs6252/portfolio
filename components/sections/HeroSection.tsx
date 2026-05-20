@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export function HeroSection(): React.ReactElement {
   return (
-    <div className=" inset-0 z-20 flex min-h-screen items-center">
+    <div className="flex min-h-screen items-center">
       <div className="mx-auto max-w-5xl px-6 sm:px-8 w-full">
         <FadeReveal delay={0}>
           <p

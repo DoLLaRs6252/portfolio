@@ -18,9 +18,9 @@ export function SkillSection(): React.ReactElement {
           <TitleReveal text={site.skillsTiTle} />
         </h2>
       </div>
-      <BoxReveal className="w-screen px-6 sm:px-8">
+      <div className="w-screen px-6 sm:px-8">
         <BubbleList className="justify-center" items={site.skills} />
-      </BoxReveal>
+      </div>
     </section>
   );
 }
