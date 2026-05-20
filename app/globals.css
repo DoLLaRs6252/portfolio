@@ -50,3 +50,29 @@ html.lenis body {
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .hero-display {
+    font-size: clamp(6.5rem, 16.8vw, 16rem);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-display-last {
+    font-size: clamp(5rem, 13vw, 12rem);
+  }
+
+  .hero-section-split {
+    background: linear-gradient(
+      to bottom,
+      var(--primary) 0%,
+      var(--primary) 66%,
+      var(--secondary) 66%,
+      var(--secondary) 100%
+    );
+  }
+}
