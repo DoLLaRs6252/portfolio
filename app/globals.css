@@ -1,29 +1,38 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
+
   --background: #e1dcc9;
   --foreground: #1f150c;
 
   --accent: #412d15;
+  --primary: #e1dcc9;
   --secondary: #000000;
 
   --text-primary: #000000;
   --text-secondary: #412d15;
-  --text-light: color-mix(in srgb, #412d15 65%, #e1dcc9);
+  --text-light: #e1dcc9;
 
   --border-default: color-mix(in srgb, #412d15 35%, #e1dcc9);
   --bg-hover: color-mix(in srgb, #412d15 10%, #e1dcc9);
+  --bubble-bg: color-mix(in srgb, var(--secondary) 5%, var(--background));
+  --bubble-border: color-mix(in srgb, var(--secondary) 10%, transparent);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
+  --color-text-light: var(--text-light);
   --color-border-default: var(--border-default);
   --color-bg-hover: var(--bg-hover);
+  --color-bubble-bg: var(--bubble-bg);
+  --color-bubble-border: var(--bubble-border);
 }
 
 html.lenis,
@@ -35,7 +44,9 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+@layer base {
+  html,
+  body {
+    @apply bg-background text-foreground;
+  }
 }

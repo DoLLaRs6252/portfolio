@@ -10,18 +10,13 @@ export function ContactSection(): React.ReactElement {
           {site.contactTitle}
         </h2>
         <p
-          className="mt-4 max-w-xl text-lg leading-relaxed"
-          style={{ color: "var(--text-secondary)" }}
+          className="mt-4 max-w-xl text-lg leading-relaxed text-text-secondary"
         >
           {site.contactLead}
         </p>
         <a
           href={mailto}
-          className="mt-8 inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors hover:opacity-90"
-          style={{
-            backgroundColor: "var(--foreground)",
-            color: "var(--background)",
-          }}
+          className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:opacity-90"
         >
           {site.contactCtaLabel}
         </a>

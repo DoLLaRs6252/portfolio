@@ -31,7 +31,7 @@ export function LoadingScreen(): React.ReactElement {
   if (!isLoading) return <></>;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--background)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
       <div className="flex flex-col items-center gap-4">
         <div className="relative w-12 h-12">
           <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-accent border-r-accent animate-spin" />
@@ -41,7 +41,7 @@ export function LoadingScreen(): React.ReactElement {
           />
         </div>
 
-        <p className="text-sm tracking-widest uppercase tabular-nums text-[var(--text-secondary)]">
+        <p className="text-sm tracking-widest text-text-secondary uppercase tabular-nums">
           {progress}%
         </p>
       </div>

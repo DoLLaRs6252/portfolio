@@ -6,10 +6,7 @@ export function SkillSection(): React.ReactElement {
   return (
     <section
       id="about"
-      className="flex-col items-center justify-center scroll-mt-14 py-20 sm:py-20"
-      style={{
-        borderBottom: "1px solid var(--border-default)",
-      }}
+      className="scroll-mt-14 border-b border-border-default py-20 sm:py-20"
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground py-10">

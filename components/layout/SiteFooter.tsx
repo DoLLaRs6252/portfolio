@@ -4,12 +4,9 @@ export function SiteFooter(): React.ReactElement {
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      style={{ borderTop: "1px solid var(--border-default)" }}
-      className="py-8"
-    >
+    <footer className="border-t border-border-default py-8">
       <div className="mx-auto flex max-w-3xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
+        <p className="text-sm text-text-secondary">
           © {year} {site.name}
         </p>
         <ul className="flex flex-wrap gap-4 text-sm">

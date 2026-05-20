@@ -4,10 +4,7 @@ export function ProjectsSection(): React.ReactElement {
   return (
     <section
       id="work"
-      className="min-h-screen scroll-mt-14 py-16 sm:py-20"
-      style={{
-        borderBottom: '1px solid var(--border-default)',
-      }}
+      className="min-h-screen scroll-mt-14 border-b border-border-default py-16 sm:py-20"
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <div>
@@ -23,17 +20,12 @@ export function ProjectsSection(): React.ReactElement {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block rounded-lg p-5 transition-colors"
-                  style={{
-                    border: '1px solid var(--border-default)',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-hover)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
+                  className="group block rounded-lg border border-border-default p-5 transition-colors hover:bg-bg-hover"
                 >
                   <span className="font-medium text-foreground group-hover:underline">
                     {item.label}
                   </span>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="mt-1 text-sm text-text-secondary">
                     {item.description}
                   </p>
                 </a>
