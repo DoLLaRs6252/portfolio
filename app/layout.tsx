@@ -4,6 +4,8 @@ import { site } from "@/lib/site";
 
 import "./globals.css";
 import { SmoothScroll } from "@/components/animation/SmoothScroll";
+import { LoadingScreen } from "@/components/layout/LoadingScreen";
+import { LoadingProvider } from "@/lib/LoadingContext";
 
 export const metadata: Metadata = {
   title: {
@@ -20,10 +22,11 @@ export default function RootLayout({
 }>): React.ReactElement {
   return (
     <html lang="en">
-      <body
-        className='min-h-dvh font-sans antialiased'
-      >
-        <SmoothScroll>{children}</SmoothScroll>
+      <body className="min-h-dvh font-sans antialiased">
+        <LoadingProvider>
+          <LoadingScreen />
+          <SmoothScroll>{children}</SmoothScroll>
+        </LoadingProvider>
       </body>
     </html>
   );

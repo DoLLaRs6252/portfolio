@@ -1,6 +1,5 @@
 "use client";
 
-import { GradientBackground } from "@/components/background/GradientBackground";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
