@@ -13,18 +13,14 @@ export default function HomePage(): React.ReactElement {
     <div className="flex min-h-dvh flex-col">
       {/* <SiteHeader /> */}
       <main className="flex-1">
-        <section className="relative overflow-hidden text-white">
+        <section className=" overflow-hidden text-white">
           <GradientBackground />
-
-          <div className="relative z-10">
-            <HeroSection />
-          </div>
+          <HeroSection />
+          <AboutSection />
+          <SkillSection />
+          <ProjectsSection />
+          <ContactSection />
         </section>
-
-        <AboutSection />
-        <SkillSection/>
-        <ProjectsSection />
-        <ContactSection />
       </main>
       <SiteFooter />
     </div>

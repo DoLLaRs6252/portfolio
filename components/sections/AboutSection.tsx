@@ -16,14 +16,14 @@ export function AboutSection(): React.ReactElement {
         <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground py-10">
           <TitleReveal text={site.aboutTitle} />
         </h2>
-        <FadeScrollReveal>
+        <FadeReveal>
           <p
             className="mt-4 max-w-2xl text-lg leading-relaxed"
             style={{ color: "var(--text-secondary)" }}
           >
             {site.about}
           </p>
-        </FadeScrollReveal>
+        </FadeReveal>
       </div>
     </section>
   );
