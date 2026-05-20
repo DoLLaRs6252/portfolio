@@ -4,7 +4,7 @@ import { sectionNav, site } from "@/lib/site";
 
 export function SiteHeader(): React.ReactElement {
   return (
-    <header className="border-b border-black/8 dark:border-white/15">
+    <header style={{ borderBottom: "1px solid var(--border-default)" }}>
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-6 sm:px-8">
         <Link
           href="/"
@@ -12,7 +12,10 @@ export function SiteHeader(): React.ReactElement {
         >
           {site.name}
         </Link>
-        <nav className="flex gap-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <nav
+          className="flex gap-6 text-sm"
+          style={{ color: "var(--text-secondary)" }}
+        >
           {sectionNav.map((item) => (
             <a
               key={item.href}

@@ -15,7 +15,7 @@ type CircleRevealProps = {
 export function CircleReveal({
   children,
   className = "",
-  backgroundColor = "bg-black",
+  backgroundColor,
 }: CircleRevealProps): React.ReactElement {
   const circleRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,10 +73,11 @@ export function CircleReveal({
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-50">
         <div
           ref={circleRef}
-          className={`${backgroundColor} rounded-full`}
+          className={`rounded-full ${backgroundColor || ""}`}
           style={{
             width: 60,
             height: 60,
+            backgroundColor: !backgroundColor ? "var(--secondary)" : undefined,
           }}
         />
       </div>

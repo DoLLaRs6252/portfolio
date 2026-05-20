@@ -6,11 +6,14 @@ import { site } from "@/lib/site";
 
 export function HeroSection(): React.ReactElement {
   return (
-    <CircleReveal backgroundColor="bg-black">
+    <CircleReveal>
       <div className="absolute inset-0 z-20 flex min-h-screen items-center">
         <div className="mx-auto max-w-5xl px-6 sm:px-8 w-full">
           <FadeReveal delay={0}>
-            <p className="text-sm font-medium uppercase tracking-widest text-zinc-300">
+            <p
+              className="text-sm font-medium uppercase tracking-widest"
+              style={{ color: "var(--text-light)" }}
+            >
               {site.heroEyebrow}
             </p>
           </FadeReveal>
@@ -22,7 +25,10 @@ export function HeroSection(): React.ReactElement {
           />
 
           <FadeReveal delay={0.8}>
-            <p className="mt-6 max-w-xl text-2xl leading-relaxed text-zinc-300">
+            <p
+              className="mt-6 max-w-xl text-2xl leading-relaxed"
+              style={{ color: "var(--text-light)" }}
+            >
               {site.headline}
             </p>
           </FadeReveal>

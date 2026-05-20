@@ -4,7 +4,10 @@ export function ProjectsSection(): React.ReactElement {
   return (
     <section
       id="work"
-      className="min-h-screen scroll-mt-14 border-b border-black/8 py-16 dark:border-white/15 sm:py-20"
+      className="min-h-screen scroll-mt-14 py-16 sm:py-20"
+      style={{
+        borderBottom: '1px solid var(--border-default)',
+      }}
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <div>
@@ -20,12 +23,17 @@ export function ProjectsSection(): React.ReactElement {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block rounded-lg border border-black/8 p-5 transition-colors hover:bg-black/4 dark:border-white/15 dark:hover:bg-white/6"
+                  className="group block rounded-lg p-5 transition-colors"
+                  style={{
+                    border: '1px solid var(--border-default)',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-hover)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
                 >
                   <span className="font-medium text-foreground group-hover:underline">
                     {item.label}
                   </span>
-                  <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                  <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
                     {item.description}
                   </p>
                 </a>
@@ -33,6 +41,10 @@ export function ProjectsSection(): React.ReactElement {
             ))}
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
       </div>
     </section>
   );

@@ -38,8 +38,8 @@ export function BoxReveal({
         scrollTrigger: {
           trigger: containerRef.current,
 
-          start: "top 85%",
-          end: "top 45%",
+          start: "top 75%",
+          end: "top 55%",
 
           scrub: true,
         },
@@ -75,18 +75,13 @@ export function BoxReveal({
         ${className ?? ""}
       `}
     >
-      <div className="reveal-content">
-        {children}
-      </div>
+      <div className="reveal-content">{children}</div>
 
       <div
-        className="
-          reveal-box
-          absolute
-          inset-0
-          z-10
-          bg-red-500
-        "
+        className="reveal-box absolute inset-0 z-10"
+        style={{
+          backgroundColor: "var(--accent)",
+        }}
       />
     </div>
   );
