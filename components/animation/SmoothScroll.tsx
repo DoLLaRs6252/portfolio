@@ -7,7 +7,7 @@ type SmoothScrollProps = {
   children: React.ReactNode;
 };
 
-export function SmoothScroll({
+export function SmoothScrollProvider({
   children,
 }: SmoothScrollProps): React.ReactElement {
   useEffect(() => {
@@ -18,13 +18,13 @@ export function SmoothScroll({
 
     let animationFrameId = 0;
 
-    const raf = (time: number): void => {
+    const runSmoothScrollFrame = (time: number): void => {
       lenis.raf(time);
 
-      animationFrameId = requestAnimationFrame(raf);
+      animationFrameId = requestAnimationFrame(runSmoothScrollFrame);
     };
 
-    animationFrameId = requestAnimationFrame(raf);
+    animationFrameId = requestAnimationFrame(runSmoothScrollFrame);
 
     return () => {
       cancelAnimationFrame(animationFrameId);

@@ -14,7 +14,7 @@ type FadeScrollRevealProps = {
   direction?: FadeScrollRevealDirection;
 };
 
-export function FadeScrollReveal({
+export function FadeParallaxOnScroll({
   children,
   className,
   direction = "up",

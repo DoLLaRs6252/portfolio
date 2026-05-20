@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
-import { FadeReveal } from "../animation/FadeReveal";
-import { TitleReveal } from "../animation/TitleReveal";
+import { FadeInOnScroll } from "../animation/FadeReveal";
+import { AnimatedTitleReveal } from "../animation/TitleReveal";
 
 export function AboutSection(): React.ReactElement {
   return (
@@ -12,17 +12,17 @@ export function AboutSection(): React.ReactElement {
       }}
     >
       <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground px-10">
-        <TitleReveal text={site.aboutTitle} />
+        <AnimatedTitleReveal text={site.aboutTitle} />
       </h2>
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
-        <FadeReveal>
+        <FadeInOnScroll>
           <p
             className="mt-4 max-w-2xl text-lg leading-relaxed"
             style={{ color: "var(--text-secondary)" }}
           >
             {site.about}
           </p>
-        </FadeReveal>
+        </FadeInOnScroll>
       </div>
     </section>
   );

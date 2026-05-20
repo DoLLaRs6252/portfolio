@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 import { BubbleList } from "../common/BubbleList";
-import { TitleReveal } from "../animation/TitleReveal";
+import { AnimatedTitleReveal } from "../animation/TitleReveal";
 
 export function SkillSection(): React.ReactElement {
   return (
@@ -13,7 +13,7 @@ export function SkillSection(): React.ReactElement {
     >
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground py-10">
-          <TitleReveal text={site.skillsTiTle} />
+          <AnimatedTitleReveal text={site.skillsTiTle} />
         </h2>
       </div>
       <div className="w-screen px-6 sm:px-8">

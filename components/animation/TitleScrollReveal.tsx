@@ -5,13 +5,13 @@ import { useGSAP } from "@gsap/react";
 
 import { gsap } from "@/lib/gsap";
 
-type TitleRevealProps = {
+type TitleScrollRevealProps = {
   text: string;
 };
 
-export function TitleReveal({
+export function AnimatedTitleScrollReveal({
   text = "",
-}: TitleRevealProps): React.ReactElement {
+}: TitleScrollRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(

@@ -15,7 +15,7 @@ type FadeRevealProps = {
   direction?: FadeRevealDirection;
 };
 
-export function FadeReveal({
+export function FadeInOnScroll({
   children,
   className,
   delay = 0,
