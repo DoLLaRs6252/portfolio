@@ -29,12 +29,6 @@ export function AnimatedTitleReveal({
         filter: "blur(8px)",
       });
 
-      const shuffledChars = [...chars]
-        .filter((char) => char.textContent?.trim())
-        .sort(() => Math.random() - 0.5);
-
-      const randomChars = shuffledChars.slice(0, 3);
-
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
@@ -49,32 +43,6 @@ export function AnimatedTitleReveal({
         stagger: 0.04,
         duration: 0.4,
         ease: "power2.out",
-      });
-
-      timeline.to(randomChars, {
-        keyframes: [
-          {
-            color: "var(--accent)",
-            textShadow:
-              "0 0 12px color-mix(in srgb, var(--accent) 60%, transparent)",
-          },
-          {
-            color: "inherit",
-            textShadow: "none",
-          },
-          {
-            color: "var(--accent)",
-            textShadow:
-              "0 0 12px color-mix(in srgb, var(--accent) 60%, transparent)",
-          },
-          {
-            color: "inherit",
-            textShadow: "none",
-          },
-        ],
-        stagger: 0.08,
-        duration: 0.9,
-        ease: "none",
       });
     },
     {
