@@ -18,42 +18,53 @@ export function CircleReveal({
   backgroundColor,
 }: CircleRevealProps): React.ReactElement {
   const circleRef = useRef<HTMLDivElement>(null);
+
   const containerRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      if (prefersReducedMotion || !circleRef.current || !containerRef.current) {
+      if (
+        prefersReducedMotion ||
+        !circleRef.current ||
+        !containerRef.current
+      ) {
         return;
       }
 
       const circle = circleRef.current;
-      const container = containerRef.current;
 
-      // Get viewport dimensions
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const diagonal = Math.sqrt(vw * vw + vh * vh) * 1.5;
+      const viewportDiagonal = Math.sqrt(
+        window.innerWidth ** 2 + window.innerHeight ** 2,
+      );
+
+      const initialSize = 60;
+
+      const scaleValue = viewportDiagonal / initialSize * 2;
 
       gsap.fromTo(
         circle,
         {
-          width: 60,
-          height: 60,
+          scale: 1,
           opacity: 0,
         },
         {
-          width: diagonal,
-          height: diagonal,
+          scale: scaleValue,
           opacity: 1,
-          ease: "power2.inOut",
+          ease: "none",
+
           scrollTrigger: {
-            trigger: container,
+            trigger: containerRef.current,
+
             start: "top top",
-            end: "+=100%",
-            scrub: 1.5,
+
+            end: "+=2500",
+
+            scrub: 1,
+
             pin: true,
+
             pinSpacing: true,
           },
         },
@@ -66,22 +77,45 @@ export function CircleReveal({
   );
 
   return (
-    <div
+    <section
       ref={containerRef}
-      className={`relative z-0 min-h-screen overflow-hidden ${className}`}
+      className={`
+        relative
+        min-h-screen
+        overflow-hidden
+        ${className}
+      `}
     >
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-50">
+      <div
+        className="
+          absolute
+          inset-0
+          flex
+          items-center
+          justify-center
+          pointer-events-none
+          z-50
+        "
+      >
         <div
           ref={circleRef}
-          className={`rounded-full ${backgroundColor || ""}`}
+          className={`
+            rounded-full
+            will-change-transform
+            ${backgroundColor ?? ""}
+          `}
           style={{
             width: 60,
             height: 60,
-            backgroundColor: !backgroundColor ? "var(--background)" : undefined,
+            backgroundColor:
+              backgroundColor == null
+                ? "var(--background)"
+                : undefined,
           }}
         />
       </div>
+
       {children}
-    </div>
+    </section>
   );
 }

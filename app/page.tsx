@@ -10,9 +10,9 @@ import { SkillSection } from "@/components/sections/SkillSection";
 
 export default function HomePage(): React.ReactElement {
   return (
-    <div className="flex min-h-dvh flex-col bg-zinc-50 dark:bg-black">
+    <div className="flex min-h-dvh flex-col">
       {/* <SiteHeader /> */}
-      <main className="flex-1 bg-white dark:bg-black">
+      <main className="flex-1">
         <section className="relative overflow-hidden text-white">
           <GradientBackground />
 
