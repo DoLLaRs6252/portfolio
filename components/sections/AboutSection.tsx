@@ -1,19 +1,19 @@
+import { AnimatedTitleReveal } from "@/components/animation/AnimatedTitleReveal";
+import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
 import { site } from "@/lib/site";
-import { FadeInOnScroll } from "../animation/FadeInOnScroll";
-import { AnimatedTitleReveal } from "../animation/AnimatedTitleReveal";
 
 export function AboutSection(): React.ReactElement {
   return (
     <section
       id="about"
-      className="min-h-screen scroll-mt-14 border-b border-border-default py-20 sm:py-20"
+      className="scroll-mt-14 border-b border-border-default bg-primary py-20 sm:py-28"
     >
-      <h2 className="flex text-6xl justify-center font-semibold tracking-tight text-foreground px-10">
-        <AnimatedTitleReveal text={site.aboutTitle} />
-      </h2>
-      <div className="mx-auto max-w-3xl px-6 sm:px-8">
-        <FadeInOnScroll>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-text-secondary">
+      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+        <h2 className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+          <AnimatedTitleReveal text={site.aboutTitle} />
+        </h2>
+        <FadeInOnScroll delay={0.08} className="mt-10 max-w-2xl">
+          <p className="text-lg leading-relaxed text-text-secondary sm:text-xl">
             {site.about}
           </p>
         </FadeInOnScroll>

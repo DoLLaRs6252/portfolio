@@ -56,7 +56,7 @@ export function CharacterTextReveal({
   return (
     <div ref={containerRef} className={`flex flex-col ${className ?? ""}`}>
       {lines.map((line, lineIndex) => (
-        <div key={lineIndex} className="flex flex-wrap">
+        <div key={lineIndex} className="flex flex-nowrap">
           {line.split("").map((character, charIndex) => (
             <span
               key={`${lineIndex}-${charIndex}`}

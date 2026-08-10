@@ -1,38 +1,55 @@
+import { AnimatedTitleReveal } from "@/components/animation/AnimatedTitleReveal";
+import { StaggerChildrenOnScroll } from "@/components/animation/StaggerChildrenOnScroll";
 import { site } from "@/lib/site";
 
 export function ProjectsSection(): React.ReactElement {
   return (
     <section
       id="work"
-      className="min-h-screen scroll-mt-14 border-b border-border-default py-16 sm:py-20"
+      className="scroll-mt-14 border-b border-border-default bg-primary py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-3xl px-6 sm:px-8">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-            {site.projectsTitle}
-          </h2>
-        </div>
-        <div className="mt-8">
-          <ul className="flex flex-col gap-6">
-            {site.featuredLinks.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block rounded-lg border border-border-default p-5 transition-colors hover:bg-bg-hover"
-                >
-                  <span className="font-medium text-foreground group-hover:underline">
-                    {item.label}
-                  </span>
-                  <p className="mt-1 text-sm text-text-secondary">
-                    {item.description}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+        <h2 className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+          <AnimatedTitleReveal text={site.projectsTitle} />
+        </h2>
+
+        <StaggerChildrenOnScroll
+          className="mt-14 flex flex-col"
+          stagger={0.1}
+        >
+          {site.work.map((item) => {
+            const inner = (
+              <>
+                <span className="block text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+                  {item.label}
+                </span>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
+                  {item.description}
+                </p>
+              </>
+            );
+
+            return (
+              <div
+                key={item.label}
+                className="border-t border-border-default py-8"
+              >
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block transition-opacity hover:opacity-80 [&_span]:hover:underline"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  inner
+                )}
+              </div>
+            );
+          })}
+        </StaggerChildrenOnScroll>
       </div>
     </section>
   );

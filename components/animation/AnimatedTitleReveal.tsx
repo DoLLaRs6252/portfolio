@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
 import { gsap } from "@/lib/gsap";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type TitleRevealProps = {
   text: string;
@@ -13,6 +14,7 @@ export function AnimatedTitleReveal({
   text = "",
 }: TitleRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLSpanElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
@@ -22,6 +24,11 @@ export function AnimatedTitleReveal({
         ".reveal-char",
         containerRef.current,
       );
+
+      if (prefersReducedMotion) {
+        gsap.set(chars, { opacity: 1, y: 0, filter: "blur(0px)" });
+        return;
+      }
 
       gsap.set(chars, {
         opacity: 0,
@@ -47,6 +54,7 @@ export function AnimatedTitleReveal({
     },
     {
       scope: containerRef,
+      dependencies: [prefersReducedMotion, text],
     },
   );
 
