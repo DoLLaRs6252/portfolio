@@ -4,52 +4,64 @@ import { useMemo, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
 import { gsap } from "@/lib/gsap";
+import { useLoading } from "@/lib/LoadingContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type TextRevealProps = {
   text: string;
   className?: string;
   delay?: number;
+  /** Wait for site loader before playing (hero entrance). */
+  waitForLoader?: boolean;
 };
 
 export function CharacterTextReveal({
   text,
   className,
   delay = 0,
+  waitForLoader = false,
 }: TextRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
-
   const prefersReducedMotion = useReducedMotion();
+  const { isLoading } = useLoading();
 
-  const lines = useMemo(() => {
-    return text.split("\n");
-  }, [text]);
+  const lines = useMemo(() => text.split("\n"), [text]);
+  const shouldPlay = !waitForLoader || !isLoading;
 
   useGSAP(
     () => {
-      if (prefersReducedMotion || !containerRef.current) {
+      if (!containerRef.current) {
         return;
       }
 
-      gsap.fromTo(
+      const chars = gsap.utils.toArray<HTMLElement>(
         ".reveal-char",
-        {
-          opacity: 0,
-          y: 24,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          delay,
-          ease: "power3.out",
-          stagger: 0.03,
-        },
+        containerRef.current,
       );
+
+      if (prefersReducedMotion) {
+        gsap.set(chars, { yPercent: 0, opacity: 1 });
+        return;
+      }
+
+      if (!shouldPlay) {
+        gsap.set(chars, { yPercent: 115, opacity: 1 });
+        return;
+      }
+
+      gsap.set(chars, { yPercent: 115, opacity: 1 });
+
+      gsap.to(chars, {
+        yPercent: 0,
+        duration: 1.05,
+        delay,
+        ease: "power4.out",
+        stagger: 0.028,
+      });
     },
     {
       scope: containerRef,
-      dependencies: [prefersReducedMotion],
+      dependencies: [prefersReducedMotion, shouldPlay, delay, text],
     },
   );
 
@@ -60,9 +72,11 @@ export function CharacterTextReveal({
           {line.split("").map((character, charIndex) => (
             <span
               key={`${lineIndex}-${charIndex}`}
-              className="reveal-char inline-block whitespace-pre"
+              className="inline-block overflow-hidden"
             >
-              {character}
+              <span className="reveal-char inline-block whitespace-pre will-change-transform">
+                {character}
+              </span>
             </span>
           ))}
         </div>

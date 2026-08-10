@@ -1,10 +1,19 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 type LoadingContextType = {
   isLoading: boolean;
-  isPageReady: boolean;
+  assetsReady: boolean;
+  progress: number;
+  setProgress: (value: number) => void;
+  finishLoading: () => void;
 };
 
 const LoadingContext = createContext<LoadingContextType | undefined>(undefined);
@@ -15,26 +24,37 @@ export function LoadingProvider({
   children: React.ReactNode;
 }): React.ReactElement {
   const [isLoading, setIsLoading] = useState(true);
-  const [isPageReady, setIsPageReady] = useState(false);
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const handleLoadComplete = () => {
-      setIsPageReady(true);
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1300);
+    const markReady = (): void => {
+      setAssetsReady(true);
     };
 
     if (document.readyState === "complete") {
-      handleLoadComplete();
-    } else {
-      window.addEventListener("load", handleLoadComplete);
-      return () => window.removeEventListener("load", handleLoadComplete);
+      markReady();
+      return;
     }
+
+    window.addEventListener("load", markReady);
+    return () => window.removeEventListener("load", markReady);
+  }, []);
+
+  const finishLoading = useCallback((): void => {
+    setIsLoading(false);
   }, []);
 
   return (
-    <LoadingContext.Provider value={{ isLoading, isPageReady }}>
+    <LoadingContext.Provider
+      value={{
+        isLoading,
+        assetsReady,
+        progress,
+        setProgress,
+        finishLoading,
+      }}
+    >
       {children}
     </LoadingContext.Provider>
   );

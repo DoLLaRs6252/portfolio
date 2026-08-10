@@ -1,50 +1,155 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { gsap } from "@/lib/gsap";
 import { useLoading } from "@/lib/LoadingContext";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export function LoadingScreen(): React.ReactElement {
-  const { isLoading } = useLoading();
-  const [progress, setProgress] = useState(0);
+const MIN_LOADER_MS = 1200;
+const FAILSAFE_MS = 4000;
+
+export function LoadingScreen(): React.ReactElement | null {
+  const { assetsReady, isLoading, progress, setProgress, finishLoading } =
+    useLoading();
+  const prefersReducedMotion = useReducedMotion();
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLParagraphElement>(null);
+  const progressProxyRef = useRef({ value: 0 });
+  const hasExitedRef = useRef(false);
+  const [minTimeReached, setMinTimeReached] = useState(false);
+
+  useEffect(() => {
+    const minTimer = window.setTimeout(() => {
+      setMinTimeReached(true);
+    }, MIN_LOADER_MS);
+
+    const failsafeTimer = window.setTimeout(() => {
+      if (!hasExitedRef.current) {
+        hasExitedRef.current = true;
+        finishLoading();
+      }
+    }, FAILSAFE_MS);
+
+    return () => {
+      window.clearTimeout(minTimer);
+      window.clearTimeout(failsafeTimer);
+    };
+  }, [finishLoading]);
 
   useEffect(() => {
     if (!isLoading) {
       return;
     }
 
-    const durationInMs = 1300;
-    const start = performance.now();
+    if (prefersReducedMotion) {
+      setProgress(100);
+      if (!hasExitedRef.current) {
+        hasExitedRef.current = true;
+        finishLoading();
+      }
+      return;
+    }
 
-    const intervalId = window.setInterval(() => {
-      const elapsed = performance.now() - start;
-      const nextProgress = Math.min(
-        100,
-        Math.round((elapsed / durationInMs) * 100),
+    const target = assetsReady ? 100 : 84;
+    const duration = assetsReady ? 0.8 : 1.1;
+
+    const tween = gsap.to(progressProxyRef.current, {
+      value: target,
+      duration,
+      ease: assetsReady ? "power2.inOut" : "power1.out",
+      overwrite: true,
+      onUpdate: () => {
+        setProgress(Math.round(progressProxyRef.current.value));
+      },
+    });
+
+    return () => {
+      tween.kill();
+    };
+  }, [assetsReady, finishLoading, isLoading, prefersReducedMotion, setProgress]);
+
+  useEffect(() => {
+    if (
+      !isLoading ||
+      !assetsReady ||
+      progress < 100 ||
+      !minTimeReached ||
+      prefersReducedMotion ||
+      hasExitedRef.current ||
+      !overlayRef.current
+    ) {
+      return;
+    }
+
+    hasExitedRef.current = true;
+    let completed = false;
+
+    const complete = (): void => {
+      if (completed) {
+        return;
+      }
+      completed = true;
+      finishLoading();
+    };
+
+    const timeline = gsap.timeline({
+      defaults: { ease: "power4.inOut" },
+      onComplete: complete,
+    });
+
+    timeline
+      .to(counterRef.current, {
+        y: -48,
+        opacity: 0,
+        duration: 0.45,
+        ease: "power3.in",
+      })
+      .to(
+        overlayRef.current,
+        {
+          yPercent: -100,
+          duration: 0.9,
+        },
+        "-=0.1",
       );
-      setProgress(nextProgress);
-    }, 16);
 
-    return () => window.clearInterval(intervalId);
-  }, [isLoading]);
+    return () => {
+      if (!completed) {
+        timeline.kill();
+        complete();
+      }
+    };
+  }, [
+    assetsReady,
+    finishLoading,
+    isLoading,
+    minTimeReached,
+    prefersReducedMotion,
+    progress,
+  ]);
 
-  if (!isLoading) return <></>;
+  if (!isLoading) {
+    return null;
+  }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative w-12 h-12">
-          <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-accent border-r-accent animate-spin" />
-          <div
-            className="absolute inset-0 rounded-full border-2 border-transparent border-b-accent opacity-50 animate-spin"
-            style={{ animationDirection: "reverse" }}
-          />
-        </div>
-
-        <p className="text-sm tracking-widest text-text-secondary uppercase tabular-nums">
-          {progress}%
-        </p>
-      </div>
+    <div
+      ref={overlayRef}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-primary will-change-transform"
+      aria-busy="true"
+      aria-live="polite"
+    >
+      <p
+        ref={counterRef}
+        className="font-semibold tabular-nums tracking-tight text-foreground will-change-transform"
+        style={{
+          fontSize: "clamp(5rem, 18vw, 12rem)",
+          lineHeight: 0.85,
+        }}
+      >
+        {progress}
+      </p>
     </div>
   );
 }

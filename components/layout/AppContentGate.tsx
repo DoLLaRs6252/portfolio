@@ -9,12 +9,15 @@ type AppContentGateProps = {
 
 export function AppContentGate({
   children,
-}: AppContentGateProps): React.ReactElement | null {
+}: AppContentGateProps): React.ReactElement {
   const { isLoading } = useLoading();
 
-  if (isLoading) {
-    return null;
-  }
-
-  return <SmoothScrollProvider>{children}</SmoothScrollProvider>;
+  return (
+    <div
+      aria-hidden={isLoading}
+      className={isLoading ? "pointer-events-none select-none" : undefined}
+    >
+      <SmoothScrollProvider>{children}</SmoothScrollProvider>
+    </div>
+  );
 }
