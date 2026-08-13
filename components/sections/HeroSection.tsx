@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
 import { CharacterTextReveal } from "@/components/animation/CharacterTextReveal";
-import { gsap } from "@/lib/gsap";
-import { useLoading } from "@/lib/LoadingContext";
-import { sectionNav, site } from "@/lib/site";
+import { useIntroReady } from "@/hooks/useIntroReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { gsap } from "@/lib/gsap";
+import { sectionNav, site } from "@/lib/site";
 
 function BrandMark({
   className,
@@ -28,12 +28,15 @@ function BrandMark({
 
 export function HeroSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
-  const { isLoading } = useLoading();
+  const blackBoxRef = useRef<HTMLDivElement>(null);
+  const introReady = useIntroReady();
   const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      if (!sectionRef.current || isLoading) {
+      const blackBox = blackBoxRef.current;
+
+      if (!sectionRef.current || !blackBox) {
         return;
       }
 
@@ -43,11 +46,30 @@ export function HeroSection(): React.ReactElement {
       );
 
       if (prefersReducedMotion) {
+        gsap.set(blackBox, { yPercent: 0 });
         gsap.set(chrome, { opacity: 1, y: 0 });
+        gsap.set(".reveal-char", { yPercent: 0, opacity: 1 });
         return;
       }
 
-      gsap.fromTo(
+      if (!introReady) {
+        gsap.set(blackBox, { yPercent: 100 });
+        return;
+      }
+
+      const timeline = gsap.timeline();
+
+      timeline.fromTo(
+        blackBox,
+        { yPercent: 100 },
+        {
+          yPercent: 0,
+          duration: 0.95,
+          ease: "power4.inOut",
+        },
+      );
+
+      timeline.fromTo(
         chrome,
         { opacity: 0, y: 22 },
         {
@@ -56,30 +78,31 @@ export function HeroSection(): React.ReactElement {
           duration: 0.85,
           stagger: 0.07,
           ease: "power3.out",
-          delay: 0.08,
         },
+      );
+
+      timeline.to(
+        ".reveal-char",
+        {
+          yPercent: 0,
+          duration: 1.05,
+          stagger: 0.028,
+          ease: "power4.out",
+        },
+        "<0.08",
       );
     },
     {
       scope: sectionRef,
-      dependencies: [isLoading, prefersReducedMotion],
+      dependencies: [introReady, prefersReducedMotion],
     },
   );
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-dvh w-full overflow-x-clip bg-primary"
+      className="relative flex h-dvh w-full flex-col overflow-hidden bg-primary"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-primary"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-secondary"
-      />
-
       <div className="relative z-10 flex h-1/2 flex-col px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
         <div className="flex items-start justify-between gap-6">
           <a
@@ -127,18 +150,19 @@ export function HeroSection(): React.ReactElement {
           <CharacterTextReveal
             text={site.firstName}
             className="hero-display items-start text-foreground"
-            delay={0.12}
-            waitForLoader
+            play={false}
           />
         </div>
       </div>
 
-      <div className="relative z-10 flex h-1/2 flex-col px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12">
+      <div
+        ref={blackBoxRef}
+        className="relative z-10 flex h-1/2 flex-col bg-secondary px-5 pt-4 will-change-transform sm:px-8 sm:pt-5 lg:px-12"
+      >
         <CharacterTextReveal
           text={site.lastName}
           className="hero-display hero-display-last items-start text-text-light"
-          delay={0.22}
-          waitForLoader
+          play={false}
         />
 
         <div

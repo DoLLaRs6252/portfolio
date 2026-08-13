@@ -4,66 +4,53 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useMemo,
   useState,
 } from "react";
 
-type LoadingContextType = {
+import { SITE_LOADER_ENABLED } from "@/lib/loading";
+
+type LoadingContextValue = {
   isLoading: boolean;
-  assetsReady: boolean;
-  progress: number;
-  setProgress: (value: number) => void;
   finishLoading: () => void;
 };
 
-const LoadingContext = createContext<LoadingContextType | undefined>(undefined);
+type LoadingProviderProps = {
+  children: React.ReactNode;
+};
+
+const LoadingContext = createContext<LoadingContextValue | undefined>(
+  undefined,
+);
 
 export function LoadingProvider({
   children,
-}: {
-  children: React.ReactNode;
-}): React.ReactElement {
-  const [isLoading, setIsLoading] = useState(true);
-  const [assetsReady, setAssetsReady] = useState(false);
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const markReady = (): void => {
-      setAssetsReady(true);
-    };
-
-    if (document.readyState === "complete") {
-      markReady();
-      return;
-    }
-
-    window.addEventListener("load", markReady);
-    return () => window.removeEventListener("load", markReady);
-  }, []);
+}: LoadingProviderProps): React.ReactElement {
+  const [isLoading, setIsLoading] = useState(SITE_LOADER_ENABLED);
 
   const finishLoading = useCallback((): void => {
     setIsLoading(false);
   }, []);
 
+  const value = useMemo(
+    (): LoadingContextValue => ({
+      isLoading,
+      finishLoading,
+    }),
+    [finishLoading, isLoading],
+  );
+
   return (
-    <LoadingContext.Provider
-      value={{
-        isLoading,
-        assetsReady,
-        progress,
-        setProgress,
-        finishLoading,
-      }}
-    >
-      {children}
-    </LoadingContext.Provider>
+    <LoadingContext.Provider value={value}>{children}</LoadingContext.Provider>
   );
 }
 
-export function useLoading(): LoadingContextType {
+export function useLoading(): LoadingContextValue {
   const context = useContext(LoadingContext);
+
   if (!context) {
     throw new Error("useLoading must be used within LoadingProvider");
   }
+
   return context;
 }

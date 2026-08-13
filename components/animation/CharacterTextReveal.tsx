@@ -3,30 +3,25 @@
 import { useMemo, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
-import { gsap } from "@/lib/gsap";
-import { useLoading } from "@/lib/LoadingContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { gsap } from "@/lib/gsap";
 
 type TextRevealProps = {
   text: string;
   className?: string;
   delay?: number;
-  /** Wait for site loader before playing (hero entrance). */
-  waitForLoader?: boolean;
+  play?: boolean;
 };
 
 export function CharacterTextReveal({
   text,
   className,
   delay = 0,
-  waitForLoader = false,
+  play = true,
 }: TextRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { isLoading } = useLoading();
-
   const lines = useMemo(() => text.split("\n"), [text]);
-  const shouldPlay = !waitForLoader || !isLoading;
 
   useGSAP(
     () => {
@@ -44,12 +39,11 @@ export function CharacterTextReveal({
         return;
       }
 
-      if (!shouldPlay) {
-        gsap.set(chars, { yPercent: 115, opacity: 1 });
+      gsap.set(chars, { yPercent: 115, opacity: 1 });
+
+      if (!play) {
         return;
       }
-
-      gsap.set(chars, { yPercent: 115, opacity: 1 });
 
       gsap.to(chars, {
         yPercent: 0,
@@ -61,7 +55,7 @@ export function CharacterTextReveal({
     },
     {
       scope: containerRef,
-      dependencies: [prefersReducedMotion, shouldPlay, delay, text],
+      dependencies: [delay, play, prefersReducedMotion, text],
     },
   );
 

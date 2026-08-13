@@ -1,63 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
+import {
+  getLoaderProgressTween,
+  useLoadingScreen,
+} from "@/hooks/useLoadingScreen";
 import { gsap } from "@/lib/gsap";
-import { useLoading } from "@/lib/LoadingContext";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-const MIN_LOADER_MS = 1200;
-const FAILSAFE_MS = 4000;
 
 export function LoadingScreen(): React.ReactElement | null {
-  const { assetsReady, isLoading, progress, setProgress, finishLoading } =
-    useLoading();
-  const prefersReducedMotion = useReducedMotion();
+  const {
+    isLoading,
+    assetsReady,
+    prefersReducedMotion,
+    progress,
+    setProgress,
+    canPlayExit,
+    beginExit,
+    finishOnce,
+  } = useLoadingScreen();
   const overlayRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLParagraphElement>(null);
   const progressProxyRef = useRef({ value: 0 });
-  const hasExitedRef = useRef(false);
-  const [minTimeReached, setMinTimeReached] = useState(false);
 
   useEffect(() => {
-    const minTimer = window.setTimeout(() => {
-      setMinTimeReached(true);
-    }, MIN_LOADER_MS);
-
-    const failsafeTimer = window.setTimeout(() => {
-      if (!hasExitedRef.current) {
-        hasExitedRef.current = true;
-        finishLoading();
-      }
-    }, FAILSAFE_MS);
-
-    return () => {
-      window.clearTimeout(minTimer);
-      window.clearTimeout(failsafeTimer);
-    };
-  }, [finishLoading]);
-
-  useEffect(() => {
-    if (!isLoading) {
+    if (!isLoading || prefersReducedMotion) {
       return;
     }
 
-    if (prefersReducedMotion) {
-      setProgress(100);
-      if (!hasExitedRef.current) {
-        hasExitedRef.current = true;
-        finishLoading();
-      }
-      return;
-    }
+    const tween = getLoaderProgressTween(assetsReady);
 
-    const target = assetsReady ? 100 : 84;
-    const duration = assetsReady ? 0.8 : 1.1;
-
-    const tween = gsap.to(progressProxyRef.current, {
-      value: target,
-      duration,
-      ease: assetsReady ? "power2.inOut" : "power1.out",
+    const animation = gsap.to(progressProxyRef.current, {
+      value: tween.value,
+      duration: tween.duration,
+      ease: tween.ease,
       overwrite: true,
       onUpdate: () => {
         setProgress(Math.round(progressProxyRef.current.value));
@@ -65,32 +41,26 @@ export function LoadingScreen(): React.ReactElement | null {
     });
 
     return () => {
-      tween.kill();
+      animation.kill();
     };
-  }, [assetsReady, finishLoading, isLoading, prefersReducedMotion, setProgress]);
+  }, [assetsReady, isLoading, prefersReducedMotion, setProgress]);
 
   useEffect(() => {
-    if (
-      !isLoading ||
-      !assetsReady ||
-      progress < 100 ||
-      !minTimeReached ||
-      prefersReducedMotion ||
-      hasExitedRef.current ||
-      !overlayRef.current
-    ) {
+    const overlay = overlayRef.current;
+
+    if (!canPlayExit || !overlay || !beginExit()) {
       return;
     }
 
-    hasExitedRef.current = true;
     let completed = false;
 
     const complete = (): void => {
       if (completed) {
         return;
       }
+
       completed = true;
-      finishLoading();
+      finishOnce();
     };
 
     const timeline = gsap.timeline({
@@ -106,7 +76,7 @@ export function LoadingScreen(): React.ReactElement | null {
         ease: "power3.in",
       })
       .to(
-        overlayRef.current,
+        overlay,
         {
           yPercent: -100,
           duration: 0.9,
@@ -120,14 +90,7 @@ export function LoadingScreen(): React.ReactElement | null {
         complete();
       }
     };
-  }, [
-    assetsReady,
-    finishLoading,
-    isLoading,
-    minTimeReached,
-    prefersReducedMotion,
-    progress,
-  ]);
+  }, [beginExit, canPlayExit, finishOnce]);
 
   if (!isLoading) {
     return null;
@@ -136,17 +99,18 @@ export function LoadingScreen(): React.ReactElement | null {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-primary will-change-transform"
+      role="progressbar"
+      aria-label="Loading"
       aria-busy="true"
       aria-live="polite"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={progress}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-primary will-change-transform"
     >
       <p
         ref={counterRef}
-        className="font-semibold tabular-nums tracking-tight text-foreground will-change-transform"
-        style={{
-          fontSize: "clamp(5rem, 18vw, 12rem)",
-          lineHeight: 0.85,
-        }}
+        className="text-[clamp(5rem,18vw,12rem)] font-semibold leading-[0.85] tabular-nums tracking-tight text-foreground will-change-transform"
       >
         {progress}
       </p>

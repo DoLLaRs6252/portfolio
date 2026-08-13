@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
+import { AppContentGate } from "@/components/layout/AppContentGate";
+import { LoadingScreen } from "@/components/layout/LoadingScreen";
+import { SITE_LOADER_ENABLED } from "@/lib/loading";
+import { LoadingProvider } from "@/lib/LoadingContext";
 import { site } from "@/lib/site";
 
 import "./globals.css";
-import { AppContentGate } from "@/components/layout/AppContentGate";
-import { LoadingScreen } from "@/components/layout/LoadingScreen";
-import { LoadingProvider } from "@/lib/LoadingContext";
 
 export const metadata: Metadata = {
   title: {
@@ -27,7 +28,7 @@ export default function RootLayout({
         className="min-h-dvh font-sans antialiased"
       >
         <LoadingProvider>
-          <LoadingScreen />
+          {SITE_LOADER_ENABLED ? <LoadingScreen /> : null}
           <AppContentGate>{children}</AppContentGate>
         </LoadingProvider>
       </body>
