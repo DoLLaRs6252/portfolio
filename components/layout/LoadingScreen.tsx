@@ -28,6 +28,8 @@ export function LoadingScreen(): React.ReactElement | null {
       return;
     }
 
+    gsap.set(counterRef.current, { scale: 0.16, transformOrigin: "50% 50%" });
+
     const tween = getLoaderProgressTween(assetsReady);
 
     const animation = gsap.to(progressProxyRef.current, {
@@ -36,7 +38,11 @@ export function LoadingScreen(): React.ReactElement | null {
       ease: tween.ease,
       overwrite: true,
       onUpdate: () => {
-        setProgress(Math.round(progressProxyRef.current.value));
+        const value = progressProxyRef.current.value;
+        setProgress(Math.round(value));
+        gsap.set(counterRef.current, {
+          scale: gsap.utils.mapRange(0, 100, 0.16, 1, value),
+        });
       },
     });
 
@@ -47,6 +53,7 @@ export function LoadingScreen(): React.ReactElement | null {
 
   useEffect(() => {
     const overlay = overlayRef.current;
+    const counter = counterRef.current;
 
     if (!canPlayExit || !overlay || !beginExit()) {
       return;
@@ -64,25 +71,23 @@ export function LoadingScreen(): React.ReactElement | null {
     };
 
     const timeline = gsap.timeline({
-      defaults: { ease: "power4.inOut" },
       onComplete: complete,
     });
 
-    timeline
-      .to(counterRef.current, {
-        y: -48,
+    timeline.to(counter, {
+      opacity: 0,
+      duration: 0.4,
+      ease: "power2.in",
+    });
+    timeline.to(
+      overlay,
+      {
         opacity: 0,
-        duration: 0.45,
-        ease: "power3.in",
-      })
-      .to(
-        overlay,
-        {
-          yPercent: -100,
-          duration: 0.9,
-        },
-        "-=0.1",
-      );
+        duration: 0.25,
+        ease: "power2.out",
+      },
+      "-=0.1",
+    );
 
     return () => {
       if (!completed) {
@@ -106,7 +111,7 @@ export function LoadingScreen(): React.ReactElement | null {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={progress}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-primary will-change-transform"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-primary"
     >
       <p
         ref={counterRef}

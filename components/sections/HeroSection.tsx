@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
 import { CharacterTextReveal } from "@/components/animation/CharacterTextReveal";
@@ -28,149 +28,207 @@ function BrandMark({
 
 export function HeroSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
-  const blackBoxRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const blackRef = useRef<HTMLDivElement>(null);
+  const windowRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const introReady = useIntroReady();
+  const introReadyRef = useRef(introReady);
   const prefersReducedMotion = useReducedMotion();
+
+  introReadyRef.current = introReady;
 
   useGSAP(
     () => {
-      const blackBox = blackBoxRef.current;
+      const overlay = overlayRef.current;
+      const black = blackRef.current;
+      const creamWindow = windowRef.current;
+      const content = contentRef.current;
+      const section = sectionRef.current;
 
-      if (!sectionRef.current || !blackBox) {
+      if (!overlay || !black || !creamWindow || !content || !section) {
         return;
       }
 
       const chrome = gsap.utils.toArray<HTMLElement>(
         "[data-hero-chrome]",
-        sectionRef.current,
+        section,
       );
+      const chars = gsap.utils.toArray<HTMLElement>(".reveal-char", section);
 
       if (prefersReducedMotion) {
-        gsap.set(blackBox, { yPercent: 0 });
+        gsap.set(overlay, { autoAlpha: 0 });
+        gsap.set(content, { autoAlpha: 1 });
         gsap.set(chrome, { opacity: 1, y: 0 });
-        gsap.set(".reveal-char", { yPercent: 0, opacity: 1 });
+        gsap.set(chars, { yPercent: 0 });
         return;
       }
 
-      if (!introReady) {
-        gsap.set(blackBox, { yPercent: 100 });
-        return;
-      }
+      gsap.set(content, { autoAlpha: 0 });
+      gsap.set(chrome, { opacity: 0, y: 18 });
+      gsap.set(chars, { yPercent: 115 });
+      gsap.set(black, {
+        autoAlpha: 1,
+        scaleX: 0.78,
+        scaleY: 0,
+        transformOrigin: "50% 92%",
+      });
+      gsap.set(creamWindow, {
+        autoAlpha: 0,
+        top: "50%",
+        height: "0%",
+      });
 
-      const timeline = gsap.timeline();
+      const timeline = gsap.timeline({ paused: true });
 
-      timeline.fromTo(
-        blackBox,
-        { yPercent: 100 },
-        {
-          yPercent: 0,
-          duration: 0.95,
-          ease: "power4.inOut",
-        },
-      );
+      timeline.to(black, {
+        scaleX: 1,
+        scaleY: 1,
+        duration: 1.05,
+        ease: "power4.inOut",
+      });
 
-      timeline.fromTo(
-        chrome,
-        { opacity: 0, y: 22 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.85,
-          stagger: 0.07,
-          ease: "power3.out",
-        },
-      );
+      timeline.to(creamWindow, {
+        autoAlpha: 1,
+        top: "0%",
+        height: "50%",
+        duration: 0.9,
+        ease: "power4.inOut",
+      });
+
+      timeline.set(content, { autoAlpha: 1 });
+      timeline.set(overlay, { autoAlpha: 0 });
+
+      timeline.to(chrome, {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.05,
+        ease: "power3.out",
+      });
 
       timeline.to(
-        ".reveal-char",
+        chars,
         {
           yPercent: 0,
-          duration: 1.05,
-          stagger: 0.028,
+          duration: 1,
+          stagger: 0.02,
           ease: "power4.out",
         },
-        "<0.08",
+        "<",
       );
+
+      timelineRef.current = timeline;
+
+      if (introReadyRef.current) {
+        timeline.play();
+      }
+
+      return () => {
+        timelineRef.current = null;
+      };
     },
     {
       scope: sectionRef,
-      dependencies: [introReady, prefersReducedMotion],
+      dependencies: [prefersReducedMotion],
+      revertOnUpdate: true,
     },
   );
+
+  useEffect(() => {
+    if (!introReady || prefersReducedMotion) {
+      return;
+    }
+
+    timelineRef.current?.play();
+  }, [introReady, prefersReducedMotion]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative flex h-dvh w-full flex-col overflow-hidden bg-primary"
+      className="relative h-dvh w-full overflow-hidden bg-primary"
     >
-      <div className="relative z-10 flex h-1/2 flex-col px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
-        <div className="flex items-start justify-between gap-6">
-          <a
-            data-hero-chrome
-            href="#about"
-            aria-label="Go to about"
-            className="inline-flex text-foreground opacity-0 transition-opacity hover:opacity-70"
-          >
-            <BrandMark className="h-5 w-5 sm:h-6 sm:w-6" />
-          </a>
-
-          <nav
-            data-hero-chrome
-            className="flex flex-wrap justify-end gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.2em] text-text-secondary opacity-0 sm:gap-x-7"
-          >
-            {sectionNav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        <div className="mt-8 grid max-w-6xl gap-6 sm:mt-10 lg:grid-cols-2 lg:gap-20">
-          <h1
-            data-hero-chrome
-            className="max-w-md text-3xl font-semibold leading-[1.1] tracking-tight text-foreground opacity-0 sm:text-4xl lg:text-[2.75rem]"
-          >
-            {site.headline}
-          </h1>
-
-          <p
-            data-hero-chrome
-            className="max-w-md text-sm leading-relaxed text-text-secondary opacity-0 sm:text-base lg:ml-auto lg:text-right"
-          >
-            {site.heroLead}
-          </p>
-        </div>
-
-        <div className="mt-auto pb-4 sm:pb-5">
-          <CharacterTextReveal
-            text={site.firstName}
-            className="hero-display items-start text-foreground"
-            play={false}
-          />
-        </div>
+      <div
+        ref={overlayRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+      >
+        <div
+          ref={blackRef}
+          className="absolute inset-0 origin-[50%_92%] scale-x-[0.78] scale-y-0 bg-secondary will-change-transform"
+        />
+        <div ref={windowRef} className="absolute inset-x-0 bg-primary" />
       </div>
 
       <div
-        ref={blackBoxRef}
-        className="relative z-10 flex h-1/2 flex-col bg-secondary px-5 pt-4 will-change-transform sm:px-8 sm:pt-5 lg:px-12"
+        ref={contentRef}
+        className="relative z-10 flex h-full flex-col opacity-0"
       >
-        <CharacterTextReveal
-          text={site.lastName}
-          className="hero-display hero-display-last items-start text-text-light"
-          play={false}
-        />
+        <div className="flex h-1/2 flex-col px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
+          <div className="flex items-start justify-between gap-6">
+            <a
+              data-hero-chrome
+              href="#about"
+              aria-label="Go to about"
+              className="inline-flex text-foreground transition-opacity hover:opacity-70"
+            >
+              <BrandMark className="h-5 w-5 sm:h-6 sm:w-6" />
+            </a>
 
-        <div
-          data-hero-chrome
-          aria-hidden
-          className="pointer-events-none mt-auto flex justify-center pb-8 opacity-0 sm:pb-10"
-        >
-          <BrandMark className="h-7 w-7 text-text-light sm:h-8 sm:w-8" />
+            <nav
+              data-hero-chrome
+              className="flex flex-wrap justify-end gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.2em] text-text-secondary sm:gap-x-7"
+            >
+              {sectionNav.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="mt-8 grid max-w-6xl gap-6 sm:mt-10 lg:grid-cols-2 lg:gap-20">
+            <h1
+              data-hero-chrome
+              className="max-w-md text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
+            >
+              {site.headline}
+            </h1>
+
+            <p
+              data-hero-chrome
+              className="max-w-md text-sm leading-relaxed text-text-secondary sm:text-base lg:ml-auto lg:text-right"
+            >
+              {site.heroLead}
+            </p>
+          </div>
+
+          <div className="mt-auto pb-4 sm:pb-5">
+            <CharacterTextReveal
+              text={site.firstName}
+              className="hero-display items-start text-foreground"
+            />
+          </div>
+        </div>
+
+        <div className="flex h-1/2 flex-col bg-secondary px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12">
+          <CharacterTextReveal
+            text={site.lastName}
+            className="hero-display hero-display-last items-start text-text-light"
+          />
+
+          <div
+            data-hero-chrome
+            aria-hidden
+            className="pointer-events-none mt-auto flex justify-center pb-8 sm:pb-10"
+          >
+            <BrandMark className="h-7 w-7 text-text-light sm:h-8 sm:w-8" />
+          </div>
         </div>
       </div>
     </section>
