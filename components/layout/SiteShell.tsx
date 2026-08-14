@@ -4,13 +4,11 @@ import { SmoothScrollProvider } from "@/components/animation/SmoothScrollProvide
 import { SITE_LOADER_ENABLED } from "@/lib/loading";
 import { useLoading } from "@/lib/LoadingContext";
 
-type AppContentGateProps = {
+type SiteShellProps = {
   children: React.ReactNode;
 };
 
-export function AppContentGate({
-  children,
-}: AppContentGateProps): React.ReactElement {
+export function SiteShell({ children }: SiteShellProps): React.ReactElement {
   const { isLoading } = useLoading();
   const isLoaderBlocking = SITE_LOADER_ENABLED && isLoading;
 

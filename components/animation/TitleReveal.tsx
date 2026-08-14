@@ -10,7 +10,7 @@ type TitleRevealProps = {
   text: string;
 };
 
-export function AnimatedTitleReveal({
+export function TitleReveal({
   text = "",
 }: TitleRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLSpanElement>(null);

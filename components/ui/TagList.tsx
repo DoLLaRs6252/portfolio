@@ -1,14 +1,14 @@
-import { Bubble } from "@/components/ui/Bubble";
+import { Tag } from "@/components/ui/Tag";
 
-type BubbleListProps = {
+type TagListProps = {
   items: readonly string[];
   className?: string;
 };
 
-export function BubbleList({
+export function TagList({
   items,
   className = "",
-}: BubbleListProps): React.ReactElement {
+}: TagListProps): React.ReactElement {
   return (
     <div
       className={`
@@ -19,7 +19,7 @@ export function BubbleList({
       `}
     >
       {items.map((item) => (
-        <Bubble
+        <Tag
           key={item}
           label={item}
         />

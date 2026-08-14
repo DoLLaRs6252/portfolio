@@ -3,28 +3,12 @@
 import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
-import { CharacterTextReveal } from "@/components/animation/CharacterTextReveal";
+import { SplitText } from "@/components/animation/SplitText";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { useIntroReady } from "@/hooks/useIntroReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
 import { sectionNav, site } from "@/lib/site";
-
-function BrandMark({
-  className,
-}: {
-  className?: string;
-}): React.ReactElement {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 32 32"
-      className={className}
-      fill="currentColor"
-    >
-      <path d="M16 2.5 18.4 11.2 27.5 9.2 20.8 15.2 27.5 21.2 18.4 19.2 16 27.9 13.6 19.2 4.5 21.2 11.2 15.2 4.5 9.2 13.6 11.2Z" />
-    </svg>
-  );
-}
 
 export function HeroSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
@@ -214,7 +198,7 @@ export function HeroSection(): React.ReactElement {
           </div>
 
           <div className="mt-auto pb-4 sm:pb-5">
-            <CharacterTextReveal
+            <SplitText
               text={site.firstName}
               className="hero-display items-start text-foreground"
             />
@@ -222,7 +206,7 @@ export function HeroSection(): React.ReactElement {
         </div>
 
         <div className="flex h-1/2 flex-col bg-secondary px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12">
-          <CharacterTextReveal
+          <SplitText
             text={site.lastName}
             className="hero-display hero-display-last items-start text-text-light"
           />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { AppContentGate } from "@/components/layout/AppContentGate";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import { SITE_LOADER_ENABLED } from "@/lib/loading";
 import { LoadingProvider } from "@/lib/LoadingContext";
@@ -29,7 +29,7 @@ export default function RootLayout({
       >
         <LoadingProvider>
           {SITE_LOADER_ENABLED ? <LoadingScreen /> : null}
-          <AppContentGate>{children}</AppContentGate>
+          <SiteShell>{children}</SiteShell>
         </LoadingProvider>
       </body>
     </html>

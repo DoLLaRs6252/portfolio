@@ -3,13 +3,13 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 
-type SmoothScrollProps = {
+type SmoothScrollProviderProps = {
   children: React.ReactNode;
 };
 
 export function SmoothScrollProvider({
   children,
-}: SmoothScrollProps): React.ReactElement {
+}: SmoothScrollProviderProps): React.ReactElement {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.8,

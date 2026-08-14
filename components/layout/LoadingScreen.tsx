@@ -28,8 +28,6 @@ export function LoadingScreen(): React.ReactElement | null {
       return;
     }
 
-    gsap.set(counterRef.current, { scale: 0.16, transformOrigin: "50% 50%" });
-
     const tween = getLoaderProgressTween(assetsReady);
 
     const animation = gsap.to(progressProxyRef.current, {
@@ -38,11 +36,7 @@ export function LoadingScreen(): React.ReactElement | null {
       ease: tween.ease,
       overwrite: true,
       onUpdate: () => {
-        const value = progressProxyRef.current.value;
-        setProgress(Math.round(value));
-        gsap.set(counterRef.current, {
-          scale: gsap.utils.mapRange(0, 100, 0.16, 1, value),
-        });
+        setProgress(Math.round(progressProxyRef.current.value));
       },
     });
 
@@ -115,7 +109,7 @@ export function LoadingScreen(): React.ReactElement | null {
     >
       <p
         ref={counterRef}
-        className="text-[clamp(5rem,18vw,12rem)] font-semibold leading-[0.85] tabular-nums tracking-tight text-foreground will-change-transform"
+        className="text-[clamp(5rem,18vw,12rem)] font-semibold leading-[0.85] tabular-nums tracking-tight text-foreground"
       >
         {progress}
       </p>

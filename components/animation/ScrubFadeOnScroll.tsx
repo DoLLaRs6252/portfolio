@@ -6,19 +6,19 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-type FadeScrollRevealDirection = "up" | "down";
+type ScrubFadeDirection = "up" | "down";
 
-type FadeScrollRevealProps = {
+type ScrubFadeOnScrollProps = {
   children: React.ReactNode;
   className?: string;
-  direction?: FadeScrollRevealDirection;
+  direction?: ScrubFadeDirection;
 };
 
-export function FadeParallaxOnScroll({
+export function ScrubFadeOnScroll({
   children,
   className,
   direction = "up",
-}: FadeScrollRevealProps): React.ReactElement {
+}: ScrubFadeOnScrollProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = useReducedMotion();

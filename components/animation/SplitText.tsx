@@ -2,15 +2,15 @@
 
 import { useMemo } from "react";
 
-type TextRevealProps = {
+type SplitTextProps = {
   text: string;
   className?: string;
 };
 
-export function CharacterTextReveal({
+export function SplitText({
   text,
   className,
-}: TextRevealProps): React.ReactElement {
+}: SplitTextProps): React.ReactElement {
   const lines = useMemo(() => text.split("\n"), [text]);
 
   return (

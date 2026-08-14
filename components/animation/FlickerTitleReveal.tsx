@@ -5,13 +5,13 @@ import { useGSAP } from "@gsap/react";
 
 import { gsap } from "@/lib/gsap";
 
-type TitleScrollRevealProps = {
+type FlickerTitleRevealProps = {
   text: string;
 };
 
-export function AnimatedTitleScrollReveal({
+export function FlickerTitleReveal({
   text = "",
-}: TitleScrollRevealProps): React.ReactElement {
+}: FlickerTitleRevealProps): React.ReactElement {
   const containerRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
@@ -55,7 +55,8 @@ export function AnimatedTitleScrollReveal({
         keyframes: [
           {
             color: "var(--accent)",
-            textShadow: "var(--accent)",
+            textShadow:
+              "0 0 12px color-mix(in srgb, var(--accent) 60%, transparent)",
           },
           {
             color: "inherit",
@@ -63,7 +64,8 @@ export function AnimatedTitleScrollReveal({
           },
           {
             color: "var(--accent)",
-            textShadow: "var(--accent)",
+            textShadow:
+              "0 0 12px color-mix(in srgb, var(--accent) 60%, transparent)",
           },
           {
             color: "inherit",

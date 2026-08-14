@@ -1,5 +1,5 @@
 import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
-import { AnimatedTitleReveal } from "@/components/animation/AnimatedTitleReveal";
+import { TitleReveal } from "@/components/animation/TitleReveal";
 import { site } from "@/lib/site";
 
 export function ContactSection(): React.ReactElement {
@@ -12,7 +12,7 @@ export function ContactSection(): React.ReactElement {
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
         <h2 className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          <AnimatedTitleReveal text={site.contactTitle} />
+          <TitleReveal text={site.contactTitle} />
         </h2>
         <FadeInOnScroll delay={0.08} className="mt-8 max-w-xl">
           <p className="text-lg leading-relaxed text-text-secondary sm:text-xl">

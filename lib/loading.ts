@@ -1,1 +1,1 @@
-export const SITE_LOADER_ENABLED = false;
+export const SITE_LOADER_ENABLED = true;

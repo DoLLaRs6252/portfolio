@@ -1,4 +1,4 @@
-import { AnimatedTitleReveal } from "@/components/animation/AnimatedTitleReveal";
+import { TitleReveal } from "@/components/animation/TitleReveal";
 import { StaggerChildrenOnScroll } from "@/components/animation/StaggerChildrenOnScroll";
 import { site } from "@/lib/site";
 
@@ -10,7 +10,7 @@ export function ProjectsSection(): React.ReactElement {
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
         <h2 className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          <AnimatedTitleReveal text={site.projectsTitle} />
+          <TitleReveal text={site.projectsTitle} />
         </h2>
 
         <StaggerChildrenOnScroll

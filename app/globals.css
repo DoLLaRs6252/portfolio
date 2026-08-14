@@ -16,8 +16,8 @@
 
   --border-default: color-mix(in srgb, #412d15 35%, #e1dcc9);
   --bg-hover: color-mix(in srgb, #412d15 10%, #e1dcc9);
-  --bubble-bg: color-mix(in srgb, var(--secondary) 5%, var(--background));
-  --bubble-border: color-mix(in srgb, var(--secondary) 10%, transparent);
+  --tag-bg: color-mix(in srgb, var(--secondary) 5%, var(--background));
+  --tag-border: color-mix(in srgb, var(--secondary) 10%, transparent);
 }
 
 @theme inline {
@@ -31,8 +31,8 @@
   --color-text-light: var(--text-light);
   --color-border-default: var(--border-default);
   --color-bg-hover: var(--bg-hover);
-  --color-bubble-bg: var(--bubble-bg);
-  --color-bubble-border: var(--bubble-border);
+  --color-tag-bg: var(--tag-bg);
+  --color-tag-border: var(--tag-border);
 }
 
 html.lenis,
