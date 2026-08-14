@@ -17,7 +17,8 @@ export function LoadingScreen(): React.ReactElement | null {
     setProgress,
     canPlayExit,
     beginExit,
-    finishOnce,
+    beginIntro,
+    finishLoading,
   } = useLoadingScreen();
   const overlayRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLParagraphElement>(null);
@@ -61,8 +62,10 @@ export function LoadingScreen(): React.ReactElement | null {
       }
 
       completed = true;
-      finishOnce();
+      finishLoading();
     };
+
+    beginIntro();
 
     const timeline = gsap.timeline({
       onComplete: complete,
@@ -89,7 +92,7 @@ export function LoadingScreen(): React.ReactElement | null {
         complete();
       }
     };
-  }, [beginExit, canPlayExit, finishOnce]);
+  }, [beginExit, beginIntro, canPlayExit, finishLoading]);
 
   if (!isLoading) {
     return null;

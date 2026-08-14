@@ -35,11 +35,13 @@ type LoadingScreenState = {
   setProgress: (value: number) => void;
   canPlayExit: boolean;
   beginExit: () => boolean;
+  beginIntro: () => void;
+  finishLoading: () => void;
   finishOnce: () => void;
 };
 
 export function useLoadingScreen(): LoadingScreenState {
-  const { isLoading, finishLoading } = useLoading();
+  const { isLoading, beginIntro, finishLoading } = useLoading();
   const assetsReady = useDocumentReady();
   const prefersReducedMotion = useReducedMotion();
   const [progress, setProgress] = useState(0);
@@ -61,8 +63,9 @@ export function useLoadingScreen(): LoadingScreenState {
     }
 
     exitPhaseRef.current = "done";
+    beginIntro();
     finishLoading();
-  }, [finishLoading]);
+  }, [beginIntro, finishLoading]);
 
   useEffect(() => {
     const minTimer = window.setTimeout(() => {
@@ -104,6 +107,8 @@ export function useLoadingScreen(): LoadingScreenState {
       minTimeReached &&
       !prefersReducedMotion,
     beginExit,
+    beginIntro,
+    finishLoading,
     finishOnce,
   };
 }

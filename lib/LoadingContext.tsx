@@ -12,6 +12,8 @@ import { SITE_LOADER_ENABLED } from "@/lib/loading";
 
 type LoadingContextValue = {
   isLoading: boolean;
+  isIntroReady: boolean;
+  beginIntro: () => void;
   finishLoading: () => void;
 };
 
@@ -27,6 +29,11 @@ export function LoadingProvider({
   children,
 }: LoadingProviderProps): React.ReactElement {
   const [isLoading, setIsLoading] = useState(SITE_LOADER_ENABLED);
+  const [isIntroReady, setIsIntroReady] = useState(!SITE_LOADER_ENABLED);
+
+  const beginIntro = useCallback((): void => {
+    setIsIntroReady(true);
+  }, []);
 
   const finishLoading = useCallback((): void => {
     setIsLoading(false);
@@ -35,9 +42,11 @@ export function LoadingProvider({
   const value = useMemo(
     (): LoadingContextValue => ({
       isLoading,
+      isIntroReady,
+      beginIntro,
       finishLoading,
     }),
-    [finishLoading, isLoading],
+    [beginIntro, finishLoading, isIntroReady, isLoading],
   );
 
   return (

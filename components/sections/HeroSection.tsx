@@ -80,32 +80,40 @@ export function HeroSection(): React.ReactElement {
         cream,
         {
           scaleY: 1,
-          duration: 1.05,
+          duration: 0.8,
           ease: "power4.inOut",
         },
         0.35,
       );
 
-      timeline.set(content, { autoAlpha: 1 });
-      timeline.set(overlay, { autoAlpha: 0 });
+      timeline.addLabel("layoutDone", ">");
 
-      timeline.to(chrome, {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.05,
-        ease: "power3.out",
-      });
+      const revealStart = "layoutDone-=0.1";
+
+      timeline.set(content, { autoAlpha: 1 }, revealStart);
+      timeline.set(overlay, { autoAlpha: 0 }, revealStart);
 
       timeline.to(
         chars,
         {
           yPercent: 0,
-          duration: 1,
-          stagger: 0.02,
-          ease: "power4.out",
+          duration: 0.55,
+          stagger: 0.012,
+          ease: "power3.out",
         },
-        "<0.05",
+        revealStart,
+      );
+
+      timeline.to(
+        chrome,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.04,
+          ease: "power3.out",
+        },
+        revealStart,
       );
 
       timelineRef.current = timeline;
