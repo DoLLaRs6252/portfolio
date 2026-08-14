@@ -20,7 +20,7 @@ export function SplitText({
           {line.split("").map((character, charIndex) => (
             <span
               key={`${lineIndex}-${charIndex}`}
-              className="inline-block overflow-hidden"
+              className="reveal-char-clip"
             >
               <span className="reveal-char inline-block whitespace-pre will-change-transform">
                 {character}

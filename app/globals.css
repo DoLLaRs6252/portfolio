@@ -65,6 +65,13 @@ html.lenis body {
     font-size: clamp(3.5rem, 10vw, 9.5rem);
   }
 
+  .reveal-char-clip {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.2em;
+  }
+
   .hero-section-split {
     background: linear-gradient(
       to bottom,

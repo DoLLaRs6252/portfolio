@@ -48,7 +48,7 @@ export function HeroSection(): React.ReactElement {
 
       gsap.set(content, { autoAlpha: 0 });
       gsap.set(chrome, { opacity: 0, y: 18 });
-      gsap.set(chars, { yPercent: 115 });
+      gsap.set(chars, { yPercent: 120 });
 
       gsap.set(stage, {
         autoAlpha: 1,
@@ -93,8 +93,9 @@ export function HeroSection(): React.ReactElement {
       timeline.set(content, { autoAlpha: 1 }, revealStart);
       timeline.set(overlay, { autoAlpha: 0 }, revealStart);
 
-      timeline.to(
+      timeline.fromTo(
         chars,
+        { yPercent: 120 },
         {
           yPercent: 0,
           duration: 0.55,
@@ -162,7 +163,8 @@ export function HeroSection(): React.ReactElement {
         ref={contentRef}
         className="relative z-10 flex h-full flex-col opacity-0"
       >
-        <div className="flex h-1/2 flex-col px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
+        <div className="relative flex h-1/2 flex-col overflow-hidden px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
+          <div className="min-h-0 flex-1 pb-[clamp(4.5rem,14vw,12rem)]">
           <div className="flex items-start justify-between gap-6">
             <a
               data-hero-chrome
@@ -189,7 +191,7 @@ export function HeroSection(): React.ReactElement {
             </nav>
           </div>
 
-          <div className="mt-8 grid max-w-6xl gap-6 sm:mt-10 lg:grid-cols-2 lg:gap-20">
+          <div className="mt-6 grid max-w-6xl gap-6 sm:mt-8 lg:grid-cols-2 lg:gap-20">
             <h1
               data-hero-chrome
               className="max-w-md text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
@@ -204,8 +206,9 @@ export function HeroSection(): React.ReactElement {
               {site.heroLead}
             </p>
           </div>
+          </div>
 
-          <div className="mt-auto pb-4 sm:pb-5">
+          <div className="absolute inset-x-5 bottom-8 sm:inset-x-8 sm:bottom-10 lg:inset-x-12 lg:bottom-12">
             <SplitText
               text={site.firstName}
               className="hero-display items-start text-foreground"
