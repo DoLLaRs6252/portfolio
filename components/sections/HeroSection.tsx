@@ -29,25 +29,22 @@ function BrandMark({
 export function HeroSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const blackRef = useRef<HTMLDivElement>(null);
-  const windowRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const creamRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const introReady = useIntroReady();
-  const introReadyRef = useRef(introReady);
   const prefersReducedMotion = useReducedMotion();
-
-  introReadyRef.current = introReady;
 
   useGSAP(
     () => {
       const overlay = overlayRef.current;
-      const black = blackRef.current;
-      const creamWindow = windowRef.current;
+      const stage = stageRef.current;
+      const cream = creamRef.current;
       const content = contentRef.current;
       const section = sectionRef.current;
 
-      if (!overlay || !black || !creamWindow || !content || !section) {
+      if (!overlay || !stage || !cream || !content || !section) {
         return;
       }
 
@@ -68,34 +65,42 @@ export function HeroSection(): React.ReactElement {
       gsap.set(content, { autoAlpha: 0 });
       gsap.set(chrome, { opacity: 0, y: 18 });
       gsap.set(chars, { yPercent: 115 });
-      gsap.set(black, {
+
+      gsap.set(stage, {
         autoAlpha: 1,
         scaleX: 0.78,
         scaleY: 0,
         transformOrigin: "50% 92%",
       });
-      gsap.set(creamWindow, {
-        autoAlpha: 0,
-        top: "50%",
-        height: "0%",
+
+      gsap.set(cream, {
+        autoAlpha: 1,
+        scaleY: 0,
+        transformOrigin: "50% 100%",
       });
 
       const timeline = gsap.timeline({ paused: true });
 
-      timeline.to(black, {
-        scaleX: 1,
-        scaleY: 1,
-        duration: 1.05,
-        ease: "power4.inOut",
-      });
+      timeline.to(
+        stage,
+        {
+          scaleX: 1,
+          scaleY: 1,
+          duration: 1.15,
+          ease: "power4.inOut",
+        },
+        0,
+      );
 
-      timeline.to(creamWindow, {
-        autoAlpha: 1,
-        top: "0%",
-        height: "50%",
-        duration: 0.9,
-        ease: "power4.inOut",
-      });
+      timeline.to(
+        cream,
+        {
+          scaleY: 1,
+          duration: 1.05,
+          ease: "power4.inOut",
+        },
+        0.35,
+      );
 
       timeline.set(content, { autoAlpha: 1 });
       timeline.set(overlay, { autoAlpha: 0 });
@@ -116,14 +121,10 @@ export function HeroSection(): React.ReactElement {
           stagger: 0.02,
           ease: "power4.out",
         },
-        "<",
+        "<0.05",
       );
 
       timelineRef.current = timeline;
-
-      if (introReadyRef.current) {
-        timeline.play();
-      }
 
       return () => {
         timelineRef.current = null;
@@ -155,10 +156,14 @@ export function HeroSection(): React.ReactElement {
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
       >
         <div
-          ref={blackRef}
-          className="absolute inset-0 origin-[50%_92%] scale-x-[0.78] scale-y-0 bg-secondary will-change-transform"
-        />
-        <div ref={windowRef} className="absolute inset-x-0 bg-primary" />
+          ref={stageRef}
+          className="absolute inset-0 origin-[50%_92%] scale-x-[0.78] scale-y-0 overflow-hidden bg-secondary will-change-transform"
+        >
+          <div
+            ref={creamRef}
+            className="absolute inset-x-0 top-0 h-1/2 origin-bottom scale-y-0 bg-primary will-change-transform"
+          />
+        </div>
       </div>
 
       <div
