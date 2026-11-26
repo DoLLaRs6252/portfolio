@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 
 import { SplitText } from "@/components/animation/SplitText";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { LocalClock } from "@/components/ui/LocalClock";
 import { useIntroReady } from "@/hooks/useIntroReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
@@ -166,14 +167,16 @@ export function HeroSection(): React.ReactElement {
         <div className="relative flex h-1/2 flex-col overflow-hidden px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
           <div className="min-h-0 flex-1 pb-[clamp(4.5rem,14vw,12rem)]">
             <div className="flex items-start justify-between gap-6">
-              <a
-                data-hero-chrome
-                href="#about"
-                aria-label="Go to about"
-                className="inline-flex text-ink transition-colors hover:text-accent"
-              >
-                <BrandMark className="h-5 w-5 sm:h-6 sm:w-6" />
-              </a>
+              <div data-hero-chrome className="flex items-center gap-4">
+                <a
+                  href="#about"
+                  aria-label="Go to about"
+                  className="inline-flex text-ink transition-colors hover:text-accent"
+                >
+                  <BrandMark className="h-5 w-5 sm:h-6 sm:w-6" />
+                </a>
+                <LocalClock className="text-ink-muted" />
+              </div>
 
               <nav
                 data-hero-chrome

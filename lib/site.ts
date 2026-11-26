@@ -98,6 +98,11 @@ export const site = {
   description:
     "Software Developer with 2+ years building production web systems in NestJS, React, Next.js, Ruby on Rails, Go, and TypeScript — including a year on a banking platform serving nearly 400 branches.",
   headline: "Software Developer",
+  location: {
+    city: "Bangkok",
+    timeZone: "Asia/Bangkok",
+    zoneLabel: "ICT",
+  },
   heroLead:
     "I build scalable software systems with NestJS, React, Next.js, and Rails — and I care most about clean backend architecture that ships in the real world.",
   aboutTitle: "About",

@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandMark } from "@/components/ui/BrandMark";
+import { LocalClock } from "@/components/ui/LocalClock";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrolledPast } from "@/hooks/useScrolledPast";
 import { sectionIds, sectionNav, site } from "@/lib/site";
@@ -24,6 +25,7 @@ export function SiteHeader(): React.ReactElement {
           <BrandMark className="h-4 w-4" />
           {site.firstName}
         </a>
+        <LocalClock className="hidden text-ink-muted lg:inline-flex" />
         <nav
           aria-label="Sections"
           className="label-mono flex gap-6 text-ink-muted"
