@@ -3,6 +3,9 @@ import type { StaticImageData } from "next/image";
 import bmaHomeSchools from "@/assets/work/bma/home-schools.png";
 import bmaHomeSemesters from "@/assets/work/bma/home-semesters.png";
 import bmaTeacherClassMenu from "@/assets/work/bma/teacher-class-menu.png";
+import foodbankDonationsList from "@/assets/work/foodbank/donations-list.png";
+import foodbankStockOverviewMap from "@/assets/work/foodbank/stock-overview-map.png";
+import foodbankStockSummaryTable from "@/assets/work/foodbank/stock-summary-table.png";
 import ttbOverview from "@/assets/work/ttb/overview.png";
 
 export type SocialLink = {
@@ -239,6 +242,20 @@ export const site = {
         "Built beneficiary lists for vulnerable groups and stock in/out tracking",
         "Shipped releases through Argo CD",
         "Provided on-site support during launch, helping clients with setup and troubleshooting",
+      ],
+      images: [
+        {
+          src: foodbankDonationsList,
+          alt: "FoodBank admin donations page: donor filters, date range, Excel download, and a paginated donor table",
+        },
+        {
+          src: foodbankStockOverviewMap,
+          alt: "FoodBank stock overview: Bangkok district map with the selected district highlighted beside the top five items received by vulnerable groups",
+        },
+        {
+          src: foodbankStockSummaryTable,
+          alt: "FoodBank stock summary table: items in, out, transferred, and remaining per product type and unit",
+        },
       ],
     },
     {
