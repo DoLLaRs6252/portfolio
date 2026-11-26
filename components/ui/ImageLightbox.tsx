@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import type { LightboxControls } from "@/hooks/useLightbox";
+import { useLockScroll } from "@/hooks/useLockScroll";
 import type { WorkImage } from "@/lib/site";
 
 type ImageLightboxProps = {
@@ -30,6 +31,7 @@ export function ImageLightbox({
   const isOpen = activeIndex !== null;
   const image = isOpen ? images[activeIndex] : null;
   const hasMany = images.length > 1;
+  useLockScroll(isOpen);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -37,10 +39,11 @@ export function ImageLightbox({
 
     if (isOpen && !dialog.open) dialog.showModal();
     if (!isOpen && dialog.open) dialog.close();
-    document.documentElement.classList.toggle("overflow-hidden", isOpen);
   }, [isOpen]);
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>): void => {
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLDialogElement>,
+  ): void => {
     if (!hasMany) return;
     if (event.key === "ArrowRight") showNext();
     if (event.key === "ArrowLeft") showPrevious();
@@ -126,7 +129,10 @@ type StepButtonProps = {
   className?: string;
 };
 
-function PreviousButton({ onClick, className = "" }: StepButtonProps): React.ReactElement {
+function PreviousButton({
+  onClick,
+  className = "",
+}: StepButtonProps): React.ReactElement {
   return (
     <button
       type="button"
@@ -139,7 +145,10 @@ function PreviousButton({ onClick, className = "" }: StepButtonProps): React.Rea
   );
 }
 
-function NextButton({ onClick, className = "" }: StepButtonProps): React.ReactElement {
+function NextButton({
+  onClick,
+  className = "",
+}: StepButtonProps): React.ReactElement {
   return (
     <button
       type="button"
