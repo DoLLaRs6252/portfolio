@@ -40,22 +40,23 @@ function OutputLine({ line }: { line: TerminalLine }): React.ReactElement {
       return <p className="text-ink-muted">{line.text}</p>;
     case "error":
       return <p className="text-accent">{line.text}</p>;
-    case "link":
+    case "link": {
+      // External links and downloads never replace the page (or close the terminal).
+      const opensElsewhere = Boolean(line.download) || line.href.startsWith("http");
       return (
         <p>
           <a
             href={line.href}
             download={line.download || undefined}
-            target={line.href.startsWith("http") ? "_blank" : undefined}
-            rel={
-              line.href.startsWith("http") ? "noopener noreferrer" : undefined
-            }
+            target={opensElsewhere ? "_blank" : undefined}
+            rel={opensElsewhere ? "noopener noreferrer" : undefined}
             className="underline decoration-accent underline-offset-4 hover:text-accent"
           >
             {line.label}
           </a>
         </p>
       );
+    }
     default:
       return <p>{line.text}</p>;
   }

@@ -53,6 +53,8 @@ export function ContactSection(): React.ReactElement {
                 <a
                   href={resume.href}
                   download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="label-mono inline-flex h-11 items-center rounded-full border border-line px-5 transition-colors hover:border-accent hover:text-accent"
                 >
                   {resume.label} ↓
