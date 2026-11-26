@@ -20,6 +20,7 @@ export function HeroSection(): React.ReactElement {
   const overlayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const creamRef = useRef<HTMLDivElement>(null);
+  const topHalfRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const introReady = useIntroReady();
@@ -32,8 +33,9 @@ export function HeroSection(): React.ReactElement {
       const cream = creamRef.current;
       const content = contentRef.current;
       const section = sectionRef.current;
+      const topHalf = topHalfRef.current;
 
-      if (!overlay || !stage || !cream || !content || !section) {
+      if (!overlay || !stage || !cream || !content || !section || !topHalf) {
         return;
       }
 
@@ -62,7 +64,9 @@ export function HeroSection(): React.ReactElement {
         transformOrigin: "50% 92%",
       });
 
+      // The cream half can grow past 50% on short screens; match the real split.
       gsap.set(cream, {
+        height: topHalf.offsetHeight,
         autoAlpha: 1,
         scaleY: 0,
         transformOrigin: "50% 100%",
@@ -146,7 +150,7 @@ export function HeroSection(): React.ReactElement {
   return (
     <section
       ref={sectionRef}
-      className="relative h-dvh w-full overflow-hidden bg-cream"
+      className="relative min-h-dvh w-full overflow-hidden bg-cream"
     >
       <div
         ref={overlayRef}
@@ -166,12 +170,19 @@ export function HeroSection(): React.ReactElement {
 
       <div
         ref={contentRef}
-        className="relative z-10 flex h-full flex-col opacity-0"
+        className="relative z-10 flex min-h-dvh flex-col opacity-0"
       >
-        <div className="relative flex h-1/2 flex-col overflow-hidden px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
-          <HalftoneStar className="pointer-events-none absolute top-[54%] right-5 size-[min(24dvh,36vw)] -translate-y-1/2 sm:top-1/2 sm:right-[7vw] sm:size-[min(34dvh,28vw)] sm:-translate-y-[42%]" />
+        {/*
+          Text, star and first name flow top-to-bottom, so they can never overlap:
+          on short screens the cream half grows past 50% instead.
+        */}
+        <div
+          ref={topHalfRef}
+          className="relative flex min-h-[50dvh] shrink-0 flex-col overflow-hidden px-5 pt-6 pb-8 sm:px-8 sm:pt-8 sm:pb-10 lg:px-12 lg:pb-12"
+        >
+          <HalftoneStar className="pointer-events-none absolute top-1/2 right-[7vw] hidden size-[min(34dvh,28vw)] -translate-y-[42%] sm:block" />
 
-          <div className="relative min-h-0 flex-1 pb-[clamp(4.5rem,14vw,12rem)]">
+          <div className="relative">
             <div className="flex items-start justify-between gap-6">
               <div data-hero-chrome className="flex items-center gap-4">
                 <a
@@ -186,11 +197,11 @@ export function HeroSection(): React.ReactElement {
 
               <div
                 data-hero-chrome
-                className="flex items-center gap-5 sm:gap-7"
+                className="flex items-center gap-4 lg:gap-7"
               >
                 <nav
                   aria-label="Sections"
-                  className="label-mono flex flex-wrap justify-end gap-x-5 gap-y-2 text-ink-muted sm:gap-x-7"
+                  className="label-mono flex flex-wrap justify-end gap-x-4 gap-y-2 text-ink-muted lg:gap-x-7"
                 >
                   {sectionNav.map((item) => (
                     <a
@@ -228,10 +239,12 @@ export function HeroSection(): React.ReactElement {
             </p>
           </div>
 
-          <div
-            aria-hidden
-            className="absolute inset-x-5 bottom-8 sm:inset-x-8 sm:bottom-10 lg:inset-x-12 lg:bottom-12"
-          >
+          {/* Phones: the star takes whatever room is left between the text and the name. */}
+          <div aria-hidden className="relative min-h-0 flex-1 sm:hidden">
+            <HalftoneStar className="pointer-events-none absolute top-1/2 right-0 aspect-square h-[calc(100%-1.5rem)] max-h-36 -translate-y-1/2" />
+          </div>
+
+          <div aria-hidden className="mt-auto pt-3 sm:pt-5">
             <ScrollParallaxX distance="-12vw">
               <SplitText
                 text={site.firstName}
@@ -243,7 +256,7 @@ export function HeroSection(): React.ReactElement {
 
         <div
           data-tone="dark"
-          className="flex h-1/2 flex-col bg-surface px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12"
+          className="flex flex-1 flex-col bg-surface px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12"
         >
           <div aria-hidden>
             <ScrollParallaxX distance="10vw">
@@ -256,7 +269,7 @@ export function HeroSection(): React.ReactElement {
 
           <div
             data-hero-chrome
-            className="mt-auto flex items-end justify-between gap-8 pb-8 sm:pb-10"
+            className="mt-auto flex items-end justify-between gap-8 pt-6 pb-8 sm:pb-10"
           >
             <div className="max-w-md">
               {availability ? (

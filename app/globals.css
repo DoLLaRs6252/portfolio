@@ -85,15 +85,16 @@ html.lenis body {
     white-space: nowrap;
   }
 
+  /* Capped by height too, so short laptop screens keep the hero close to one screen. */
   @media (min-width: 40rem) {
     .hero-display {
-      font-size: clamp(5rem, 14.5vw, 14rem);
+      font-size: clamp(5rem, min(14.5vw, 26dvh), 14rem);
     }
   }
 
   /* Sized so the 15-letter last name never exceeds the viewport gutter. */
   .hero-display.hero-display-last {
-    font-size: clamp(2rem, 11vw, 9.5rem);
+    font-size: clamp(2rem, min(11vw, 20dvh), 9.5rem);
   }
 
   .section-title {
