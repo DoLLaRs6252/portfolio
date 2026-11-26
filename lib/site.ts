@@ -154,6 +154,8 @@ export const site = {
     "Microservices",
   ],
   skillsTitle: "Skills",
+  /** Shown to mouse users only: tags in the Skills section can be dragged. */
+  skillsHint: "Drag a tag — it springs back",
   skillGroups: [
     {
       label: "Languages",
