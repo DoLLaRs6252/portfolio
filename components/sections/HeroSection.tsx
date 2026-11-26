@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
+import { RotatingWords } from "@/components/animation/RotatingWords";
 import { ScrollParallaxX } from "@/components/animation/ScrollParallaxX";
 import { SplitText } from "@/components/animation/SplitText";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -203,6 +204,19 @@ export function HeroSection(): React.ReactElement {
               <span className="sr-only">{site.name}, </span>
               {site.headline}
             </h1>
+            <p
+              data-hero-chrome
+              className="mt-3 text-base text-ink-muted sm:text-lg"
+            >
+              {site.heroRotating.prefix}{" "}
+              <RotatingWords
+                words={site.heroRotating.words}
+                className="font-medium text-accent"
+              />
+              <span className="sr-only">
+                {site.heroRotating.words.join(", ")}
+              </span>
+            </p>
           </div>
 
           <div

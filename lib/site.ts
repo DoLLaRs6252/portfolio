@@ -103,6 +103,11 @@ export const site = {
     timeZone: "Asia/Bangkok",
     zoneLabel: "ICT",
   },
+  /** Hero line under the headline; the last word cycles through these. */
+  heroRotating: {
+    prefix: "Building software for",
+    words: ["banking", "utilities", "the public sector", "social impact"],
+  },
   heroLead:
     "I build scalable software systems with NestJS, React, Next.js, and Rails — and I care most about clean backend architecture that ships in the real world.",
   aboutTitle: "About",
