@@ -38,7 +38,7 @@ export function ContactSection(): React.ReactElement {
             <a
               href={resume.href}
               download
-              className="inline-flex h-11 items-center rounded-full border border-line px-5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex h-11 w-fit items-center rounded-full border border-line px-5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:border-accent hover:text-accent"
             >
               {resume.label} ↓
             </a>

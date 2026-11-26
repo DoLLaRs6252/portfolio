@@ -42,8 +42,11 @@ export type ResumeLink = {
   href: string;
 };
 
-/** Put the PDF in public/ and set e.g. { label: "Download CV", href: "/cv.pdf" }. */
-export const resume: ResumeLink | null = null;
+/** Served from public/; set to null to hide the download button. */
+export const resume: ResumeLink | null = {
+  label: "Download CV",
+  href: "/Varattaya_Panyachotchuang_CV.pdf",
+};
 
 /** Short status shown in the hero, e.g. "Open to backend roles". */
 export const availability: string | null = null;
@@ -74,20 +77,25 @@ export const site = {
   lastName: "Panyachotchuang",
   name: "Varattaya Panyachotchuang",
   description:
-    "Software Developer — fullstack experience with NestJS, React, Next.js, Rails, and TypeScript.",
+    "Software Developer with 2+ years building production web systems in NestJS, React, Next.js, Ruby on Rails, Go, and TypeScript — including a year on a banking platform serving nearly 400 branches.",
   headline: "Software Developer",
   heroLead:
     "I build scalable fullstack systems with NestJS, React, Next.js, and Rails — and I care most about clean backend architecture that ships in the real world.",
   aboutTitle: "About",
   about:
-    "Fullstack Developer with 2 years of hands-on experience building and maintaining scalable web applications using NestJS, Express.js, React, Next.js, Ruby on Rails, and TypeScript. Experienced in developing RESTful APIs, implementing backend services, and building responsive frontend applications with clean, maintainable code. Strong collaborator with experience working closely with product owners and domain experts to deliver practical software solutions. Passionate about backend development and eager to contribute to high-impact, production-ready systems.",
+    "Fullstack Developer with over 2 years of hands-on experience building and maintaining web applications using NestJS, Express.js, React, Next.js, Ruby on Rails, and TypeScript, including a year on a production banking system. Experienced in developing RESTful APIs and comfortable owning features end-to-end: API contracts, business rules, error handling, and unit tests. Works closely with product owners, BAs, and domain experts to turn unclear requirements into shipped features.",
   experienceTitle: "Experience",
-  experienceLead: "Odd-e (Thailand) Co., Ltd. — 2024 to present",
+  experienceLead: "Full-stack Developer at Odd-e (Thailand) Co., Ltd. — Jun 2024 to present",
   experience: [
+    {
+      role: "Software Developer",
+      client: "PEA (Provincial Electricity Authority)",
+      period: "Oct 2026 – Present",
+    },
     {
       role: "Backend Developer",
       client: "TTB (TMBThanachart Bank PCL)",
-      period: "Sep 2025 – Present",
+      period: "Sep 2025 – Aug 2026",
     },
     {
       role: "Software Developer",
@@ -96,13 +104,8 @@ export const site = {
     },
     {
       role: "Software Developer",
-      client: "FoodBank",
+      client: "FoodBank (Bangkok)",
       period: "Nov 2024 – Mar 2025",
-    },
-    {
-      role: "Software Developer",
-      client: "Silpakorn University Application",
-      period: "Nov 2024",
     },
     {
       role: "Software Developer (Internship)",
@@ -114,7 +117,11 @@ export const site = {
   skillGroups: [
     {
       label: "Languages",
-      items: ["Ruby", "JavaScript", "TypeScript", "Java"],
+      items: ["Ruby", "JavaScript", "TypeScript", "SQL"],
+    },
+    {
+      label: "Familiar",
+      items: ["Go", "Java"],
     },
     {
       label: "Frameworks",
@@ -144,65 +151,67 @@ export const site = {
         "Swagger",
         "Figma",
         "Argo CD",
-        "Elastic",
+        "Elasticsearch",
       ],
+    },
+    {
+      label: "Practices",
+      items: ["Agile / Scrum", "Unit & Integration Testing", "Code Review"],
     },
   ] satisfies SkillGroup[],
   projectsTitle: "Selected work",
   work: [
     {
-      title: "TTB Cheque Banking Services",
+      title: "PEA Maintain-D",
       summary:
-        "Backend microservices in NestJS for cheque-based deposit and withdrawal flows in a banking platform.",
-      stack: ["NestJS", "TypeScript", "Microservices"],
+        "Vehicle maintenance module in PEA’s fleet system, covering repair requests, scheduled maintenance, and major overhaul of utility vehicles.",
+      stack: ["Next.js", "React", "TypeScript", "Go", "PostgreSQL"],
       highlights: [
-        "Developed and maintained microservices using NestJS, following scalable and modular architecture principles",
-        "Implemented business logic for cheque processing, including transaction validation",
-        "Integrated services within a microservice ecosystem, ensuring reliable inter-service communication",
+        "Building the web app with Next.js, React, and TypeScript, and the API with Go and PostgreSQL",
+        "Structured the API with ports and adapters so each domain stays independent",
+      ],
+    },
+    {
+      title: "TTB Branch Banking System",
+      summary:
+        "A new in-house branch system replacing a legacy platform nearing contract expiry — saving the bank a costly license renewal, delivered against a hard deadline.",
+      stack: ["NestJS", "TypeScript", "Microservices", "Jest"],
+      highlights: [
+        "Developed and maintained features across 7 NestJS microservices serving nearly 400 branches, owning the deposit flow",
+        "Owned core cheque features end-to-end: branch deposit, clearing, manager’s and gift cheques, withdrawal, and cheque copying",
+        "Shipped every feature with Jest unit tests covering success and error paths, plus the database migrations and role/permission seed data behind them",
       ],
     },
     {
       title: "BMA Training Platform",
       summary:
-        "Full-stack Ruby on Rails school management app for enrollment, courses, and role-based learning workflows.",
-      stack: ["Ruby on Rails"],
+        "Digitized paper-based enrollment for Bangkok Metropolitan Administration vocational training schools — Release 1.0 serving 20,000 users.",
+      stack: ["Ruby on Rails", "LeSS"],
       highlights: [
-        "Built both frontend and backend components, integrating features such as course registration and user roles",
-        "Gathered system requirements directly from domain experts in education to ensure the system matched real-world teaching processes",
-        "Translated requirements into detailed wireframes and functional features in collaboration with the development team",
+        "Delivered Release 1.0 as a full-stack developer in a Large-Scale Scrum (LeSS) environment",
+        "Built Rails backend logic and views for student enrollment and learning modules",
+        "Shaped requirement discovery through on-site observation with domain experts, turning their answers into wireframes and features",
       ],
     },
     {
       title: "FoodBank Distribution Platform",
       summary:
-        "React + Express.js app for managing food donations and distributions to underprivileged communities.",
+        "Digitized food donation and distribution for 50 Bangkok districts, replacing paper logs, stamp cards, and handwritten stock counts.",
       stack: ["React", "Express.js", "Argo CD"],
       highlights: [
-        "Designed and implemented user interface components and RESTful API endpoints",
-        "Gained hands-on experience with Argo CD for continuous delivery and deployment pipelines",
-        "Provided on-site support during the initial launch phase, assisting clients with system setup and troubleshooting",
+        "Built beneficiary lists for vulnerable groups and stock in/out tracking",
+        "Shipped releases through Argo CD",
+        "Provided on-site support during launch, helping clients with setup and troubleshooting",
       ],
     },
     {
-      title: "Silpakorn University Campus App",
+      title: "Worklog & Tempify",
       summary:
-        "Student support web application designed to improve campus service accessibility.",
-      stack: ["Go", "Testing"],
-      highlights: [
-        "Focused on backend development and debugging using Go (Golang)",
-        "Wrote unit and integration tests to ensure code quality and prevent regressions",
-        "Collaborated with the backend team to identify bugs, troubleshoot services, and maintain system stability",
-      ],
-    },
-    {
-      title: "Worklog & Part-time Jobs Platform",
-      summary:
-        "An internal Rails Worklog app and a Next.js + Express.js platform for posting and finding part-time jobs.",
+        "Internship projects: an internal manday-tracking platform and a marketplace for posting and finding part-time jobs.",
       stack: ["Ruby on Rails", "Next.js", "Express.js"],
       highlights: [
-        "Developed a full-stack internal Worklog application, handling both frontend views and backend logic",
-        "Designed and implemented a platform web application for posting and finding part-time jobs",
-        "Collaborated with mentors and team members through agile practices and code reviews",
+        "Worklog — full-stack manday tracking in Ruby on Rails, covering frontend views and backend logic",
+        "Tempify — designed and implemented a part-time job platform with Next.js and Express.js",
       ],
     },
   ] satisfies WorkItem[],
@@ -210,7 +219,7 @@ export const site = {
   education: [
     {
       school: "Silpakorn University",
-      credential: "B.Eng. in Computer Science",
+      credential: "B.Eng. in Computer Science · GPA 3.34",
       period: "2021 – 2025",
     },
     {
