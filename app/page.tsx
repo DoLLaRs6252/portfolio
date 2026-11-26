@@ -1,3 +1,4 @@
+import { CursorGlow } from "@/components/animation/CursorGlow";
 import { ScrollTickRail } from "@/components/animation/ScrollTickRail";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -16,6 +17,7 @@ export default function HomePage(): React.ReactElement {
     <div id="top" className="flex min-h-dvh flex-col">
       <SiteHeader />
       <ScrollTickRail />
+      <CursorGlow />
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
