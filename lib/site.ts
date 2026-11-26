@@ -137,6 +137,17 @@ export const site = {
       period: "Jun 2024 – Oct 2024",
     },
   ] satisfies ExperienceItem[],
+  /** Scroll-driven ticker between About and Experience. */
+  marqueeItems: [
+    "NestJS",
+    "React",
+    "Next.js",
+    "Ruby on Rails",
+    "Go",
+    "TypeScript",
+    "PostgreSQL",
+    "Microservices",
+  ],
   skillsTitle: "Skills",
   skillGroups: [
     {

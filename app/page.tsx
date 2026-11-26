@@ -8,6 +8,7 @@ import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { StackMarqueeBand } from "@/components/sections/StackMarqueeBand";
 
 export default function HomePage(): React.ReactElement {
   return (
@@ -17,6 +18,7 @@ export default function HomePage(): React.ReactElement {
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
+        <StackMarqueeBand />
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />
