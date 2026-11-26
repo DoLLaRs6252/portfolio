@@ -1,4 +1,5 @@
 import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
+import { Magnetic } from "@/components/animation/Magnetic";
 import { BlueprintMarks } from "@/components/ui/BlueprintMarks";
 import { getSectionIndex, resume, site } from "@/lib/site";
 
@@ -37,25 +38,29 @@ export function ContactSection(): React.ReactElement {
             {site.contactEmail}
           </a>
           {resume ? (
-            <a
-              href={resume.href}
-              download
-              className="label-mono inline-flex h-11 w-fit items-center rounded-full border border-line px-5 transition-colors hover:border-accent hover:text-accent"
-            >
-              {resume.label} ↓
-            </a>
+            <Magnetic className="w-fit">
+              <a
+                href={resume.href}
+                download
+                className="label-mono inline-flex h-11 items-center rounded-full border border-line px-5 transition-colors hover:border-accent hover:text-accent"
+              >
+                {resume.label} ↓
+              </a>
+            </Magnetic>
           ) : null}
           <ul className="label-mono flex flex-wrap gap-6 text-ink-muted">
             {site.socialLinks.map((link) => (
               <li key={link.label}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-accent"
-                >
-                  {link.label} ↗
-                </a>
+                <Magnetic strength={0.5}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block py-2 transition-colors hover:text-accent"
+                  >
+                    {link.label} ↗
+                  </a>
+                </Magnetic>
               </li>
             ))}
           </ul>
