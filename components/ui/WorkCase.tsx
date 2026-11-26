@@ -12,7 +12,7 @@ export function WorkCase({ index, item }: WorkCaseProps): React.ReactElement {
 
   return (
     <article className="grid gap-4 border-t border-line py-10 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
-      <p className="text-xs font-medium tabular-nums tracking-[0.18em] text-accent sm:pt-3">
+      <p className="label-mono text-accent sm:pt-3">
         {number}
       </p>
       <div>

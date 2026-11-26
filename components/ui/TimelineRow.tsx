@@ -11,7 +11,7 @@ export function TimelineRow({
 }: TimelineRowProps): React.ReactElement {
   return (
     <article className="grid gap-2 border-t border-line py-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 sm:py-7">
-      <p className="text-xs font-medium uppercase tabular-nums tracking-[0.18em] text-ink-muted sm:pt-2">
+      <p className="label-mono text-ink-muted sm:pt-2">
         {period}
       </p>
       <div>

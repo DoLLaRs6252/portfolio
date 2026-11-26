@@ -26,7 +26,7 @@ export function SiteHeader(): React.ReactElement {
         </a>
         <nav
           aria-label="Sections"
-          className="flex gap-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted"
+          className="label-mono flex gap-6 text-ink-muted"
         >
           {sectionNav.map((item) => {
             const isActive = item.href === `#${activeId}`;

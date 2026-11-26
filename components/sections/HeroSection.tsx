@@ -178,7 +178,7 @@ export function HeroSection(): React.ReactElement {
               <nav
                 data-hero-chrome
                 aria-label="Sections"
-                className="flex flex-wrap justify-end gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted sm:gap-x-7"
+                className="label-mono flex flex-wrap justify-end gap-x-5 gap-y-2 text-ink-muted sm:gap-x-7"
               >
                 {sectionNav.map((item) => (
                   <a
@@ -229,8 +229,11 @@ export function HeroSection(): React.ReactElement {
           >
             <div className="max-w-md">
               {availability ? (
-                <p className="mb-4 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <p className="label-mono mb-4 inline-flex items-center gap-2 text-accent">
+                  <span
+                    aria-hidden
+                    className="h-1.5 w-1.5 rounded-full bg-accent"
+                  />
                   {availability}
                 </p>
               ) : null}
@@ -241,7 +244,7 @@ export function HeroSection(): React.ReactElement {
             <a
               href="#about"
               aria-label="Scroll to about"
-              className="hidden shrink-0 items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted transition-colors hover:text-accent sm:inline-flex"
+              className="label-mono hidden shrink-0 items-center gap-3 text-ink-muted transition-colors hover:text-accent sm:inline-flex"
             >
               Scroll
               <BrandMark className="h-6 w-6 text-ink" />

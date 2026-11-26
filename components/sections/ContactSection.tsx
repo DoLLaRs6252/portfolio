@@ -38,12 +38,12 @@ export function ContactSection(): React.ReactElement {
             <a
               href={resume.href}
               download
-              className="inline-flex h-11 w-fit items-center rounded-full border border-line px-5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:border-accent hover:text-accent"
+              className="label-mono inline-flex h-11 w-fit items-center rounded-full border border-line px-5 transition-colors hover:border-accent hover:text-accent"
             >
               {resume.label} ↓
             </a>
           ) : null}
-          <ul className="flex flex-wrap gap-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+          <ul className="label-mono flex flex-wrap gap-6 text-ink-muted">
             {site.socialLinks.map((link) => (
               <li key={link.label}>
                 <a
