@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
+import { ScrollParallaxX } from "@/components/animation/ScrollParallaxX";
 import { SplitText } from "@/components/animation/SplitText";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { LocalClock } from "@/components/ui/LocalClock";
@@ -208,10 +209,12 @@ export function HeroSection(): React.ReactElement {
             aria-hidden
             className="absolute inset-x-5 bottom-8 sm:inset-x-8 sm:bottom-10 lg:inset-x-12 lg:bottom-12"
           >
-            <SplitText
-              text={site.firstName}
-              className="hero-display items-start text-ink"
-            />
+            <ScrollParallaxX distance="-12vw">
+              <SplitText
+                text={site.firstName}
+                className="hero-display items-start text-ink"
+              />
+            </ScrollParallaxX>
           </div>
         </div>
 
@@ -220,10 +223,12 @@ export function HeroSection(): React.ReactElement {
           className="flex h-1/2 flex-col bg-surface px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12"
         >
           <div aria-hidden>
-            <SplitText
-              text={site.lastName}
-              className="hero-display hero-display-last items-start text-ink"
-            />
+            <ScrollParallaxX distance="10vw">
+              <SplitText
+                text={site.lastName}
+                className="hero-display hero-display-last items-start text-ink"
+              />
+            </ScrollParallaxX>
           </div>
 
           <div
