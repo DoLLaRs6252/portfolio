@@ -7,7 +7,7 @@ export function ProjectsSection(): React.ReactElement {
   return (
     <SectionLayout id="work" title={site.projectsTitle}>
       <StaggerChildrenOnScroll
-        className="border-b border-line"
+        className="border-b border-dashed border-line"
         stagger={0.1}
       >
         {site.work.map((item, index) => (

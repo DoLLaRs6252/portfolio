@@ -11,7 +11,7 @@ export function WorkCase({ index, item }: WorkCaseProps): React.ReactElement {
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="grid gap-4 border-t border-line py-10 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
+    <article className="grid gap-4 border-t border-dashed border-line py-10 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
       <p className="label-mono text-accent sm:pt-3">
         {number}
       </p>

@@ -1,3 +1,4 @@
+import { ScrollTickRail } from "@/components/animation/ScrollTickRail";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -12,6 +13,7 @@ export default function HomePage(): React.ReactElement {
   return (
     <div id="top" className="flex min-h-dvh flex-col">
       <SiteHeader />
+      <ScrollTickRail />
       <main className="flex-1">
         <HeroSection />
         <AboutSection />

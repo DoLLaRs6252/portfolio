@@ -11,7 +11,7 @@ export function ExperienceSection(): React.ReactElement {
       lead={site.experienceLead}
       tone="dark"
     >
-      <StaggerChildrenOnScroll className="border-b border-line">
+      <StaggerChildrenOnScroll className="border-b border-dashed border-line">
         {site.experience.map((item) => (
           <TimelineRow
             key={`${item.client}-${item.period}`}

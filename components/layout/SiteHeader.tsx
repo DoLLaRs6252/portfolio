@@ -15,7 +15,7 @@ export function SiteHeader(): React.ReactElement {
   return (
     <header
       inert={!isVisible}
-      className={`fixed inset-x-0 top-0 z-40 border-b border-line bg-surface transition-transform duration-500 ease-out ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
+      className={`fixed inset-x-0 top-0 z-40 border-b border-dashed border-line bg-surface transition-transform duration-500 ease-out ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
     >
       <div className="flex h-14 items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <a

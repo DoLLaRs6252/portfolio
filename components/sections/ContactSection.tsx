@@ -1,4 +1,5 @@
 import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
+import { BlueprintMarks } from "@/components/ui/BlueprintMarks";
 import { getSectionIndex, resume, site } from "@/lib/site";
 
 export function ContactSection(): React.ReactElement {
@@ -7,8 +8,9 @@ export function ContactSection(): React.ReactElement {
       id="contact"
       data-tone="dark"
       aria-labelledby="contact-title"
-      className="scroll-mt-14 bg-surface px-5 pt-24 pb-16 text-ink sm:px-8 sm:pt-32 lg:px-12"
+      className="relative scroll-mt-14 bg-surface px-5 pt-24 pb-16 text-ink sm:px-8 sm:pt-32 lg:px-12"
     >
+      <BlueprintMarks />
       <p className="section-eyebrow">
         ({getSectionIndex("contact")}) {site.contactTitle}
       </p>
@@ -21,7 +23,7 @@ export function ContactSection(): React.ReactElement {
 
       <FadeInOnScroll
         delay={0.1}
-        className="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-8"
+        className="mt-14 grid gap-10 border-t border-dashed border-line pt-10 lg:grid-cols-12 lg:gap-8"
       >
         <p className="max-w-md text-lg leading-relaxed text-ink-muted lg:col-span-5">
           {site.contactLead}

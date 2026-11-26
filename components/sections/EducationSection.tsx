@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export function EducationSection(): React.ReactElement {
   return (
     <SectionLayout id="education" title={site.educationTitle}>
-      <StaggerChildrenOnScroll className="border-b border-line">
+      <StaggerChildrenOnScroll className="border-b border-dashed border-line">
         {site.education.map((item) => (
           <TimelineRow
             key={item.school}
