@@ -80,12 +80,12 @@ export const site = {
     "Software Developer with 2+ years building production web systems in NestJS, React, Next.js, Ruby on Rails, Go, and TypeScript — including a year on a banking platform serving nearly 400 branches.",
   headline: "Software Developer",
   heroLead:
-    "I build scalable fullstack systems with NestJS, React, Next.js, and Rails — and I care most about clean backend architecture that ships in the real world.",
+    "I build scalable software systems with NestJS, React, Next.js, and Rails — and I care most about clean backend architecture that ships in the real world.",
   aboutTitle: "About",
   about:
-    "Fullstack Developer with over 2 years of hands-on experience building and maintaining web applications using NestJS, Express.js, React, Next.js, Ruby on Rails, and TypeScript, including a year on a production banking system. Experienced in developing RESTful APIs and comfortable owning features end-to-end: API contracts, business rules, error handling, and unit tests. Works closely with product owners, BAs, and domain experts to turn unclear requirements into shipped features.",
+    "Software Developer with over 2 years of hands-on experience building and maintaining web applications using NestJS, Express.js, React, Next.js, Ruby on Rails, and TypeScript, including a year on a production banking system. Experienced in developing RESTful APIs and comfortable owning features end-to-end: API contracts, business rules, error handling, and unit tests. Works closely with product owners, BAs, and domain experts to turn unclear requirements into shipped features.",
   experienceTitle: "Experience",
-  experienceLead: "Full-stack Developer at Odd-e (Thailand) Co., Ltd. — Jun 2024 to present",
+  experienceLead: "Software Developer at Odd-e (Thailand) Co., Ltd. — Jun 2024 to present",
   experience: [
     {
       role: "Software Developer",
@@ -188,7 +188,7 @@ export const site = {
         "Digitized paper-based enrollment for Bangkok Metropolitan Administration vocational training schools — Release 1.0 serving 20,000 users.",
       stack: ["Ruby on Rails", "LeSS"],
       highlights: [
-        "Delivered Release 1.0 as a full-stack developer in a Large-Scale Scrum (LeSS) environment",
+        "Delivered Release 1.0 as a software developer in a Large-Scale Scrum (LeSS) environment",
         "Built Rails backend logic and views for student enrollment and learning modules",
         "Shaped requirement discovery through on-site observation with domain experts, turning their answers into wireframes and features",
       ],
@@ -210,7 +210,7 @@ export const site = {
         "Internship projects: an internal manday-tracking platform and a marketplace for posting and finding part-time jobs.",
       stack: ["Ruby on Rails", "Next.js", "Express.js"],
       highlights: [
-        "Worklog — full-stack manday tracking in Ruby on Rails, covering frontend views and backend logic",
+        "Worklog — manday tracking software in Ruby on Rails, covering frontend views and backend logic",
         "Tempify — designed and implemented a part-time job platform with Next.js and Express.js",
       ],
     },
@@ -231,7 +231,7 @@ export const site = {
   contactTitle: "Contact",
   contactHeadline: "Let’s talk",
   contactLead:
-    "Open to collaborations and interesting backend & fullstack problems.",
+    "Open to collaborations and interesting backend and software engineering problems.",
   contactEmail: "varattaya.panyachotchuang@gmail.com",
   notFoundTitle: "Page not found",
   notFoundLead: "This page doesn’t exist or has moved.",
