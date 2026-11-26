@@ -1,5 +1,8 @@
 import type { StaticImageData } from "next/image";
 
+import bmaHomeSchools from "@/assets/work/bma/home-schools.png";
+import bmaHomeSemesters from "@/assets/work/bma/home-semesters.png";
+import bmaTeacherClassMenu from "@/assets/work/bma/teacher-class-menu.png";
 import ttbOverview from "@/assets/work/ttb/overview.png";
 
 export type SocialLink = {
@@ -211,6 +214,20 @@ export const site = {
         "Delivered Release 1.0 as a software developer in a Large-Scale Scrum (LeSS) environment",
         "Built Rails backend logic and views for student enrollment and learning modules",
         "Shaped requirement discovery through on-site observation with domain experts, turning their answers into wireframes and features",
+      ],
+      images: [
+        {
+          src: bmaHomeSemesters,
+          alt: "BMA Training home page: hero banner and semester tabs showing open enrollment for term 2/2568",
+        },
+        {
+          src: bmaHomeSchools,
+          alt: "BMA Training home page: map of Bangkok marking each vocational school, with a school carousel below",
+        },
+        {
+          src: bmaTeacherClassMenu,
+          alt: "Teacher view of a course: menus for enrollment, attendance, scoring, evaluation, and career follow-up survey",
+        },
       ],
     },
     {
