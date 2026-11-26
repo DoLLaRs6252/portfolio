@@ -42,6 +42,10 @@ export const sectionNav = [
   { href: "#contact", label: "Contact" },
 ] satisfies SectionNavItem[];
 
+export const sectionIds: readonly string[] = sectionNav.map((item) =>
+  item.href.slice(1),
+);
+
 export function getSectionIndex(sectionId: string): string {
   const position = sectionNav.findIndex(
     (item) => item.href === `#${sectionId}`,
@@ -206,7 +210,10 @@ export const site = {
     "Open to collaborations and interesting backend & fullstack problems.",
   contactEmail: "varattaya.panyachotchuang@gmail.com",
   socialLinks: [
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { label: "GitHub", href: "https://github.com/DoLLaRs6252" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/varattaya-panyachotchuang-678545302/",
+    },
   ] satisfies SocialLink[],
 };

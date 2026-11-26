@@ -3,6 +3,8 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+
 type SmoothScrollProviderProps = {
   children: React.ReactNode;
 };
@@ -10,10 +12,18 @@ type SmoothScrollProviderProps = {
 export function SmoothScrollProvider({
   children,
 }: SmoothScrollProviderProps): React.ReactElement {
+  const prefersReducedMotion = useReducedMotion();
+
   useEffect(() => {
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    // `anchors` respects each target's scroll-margin-top (clears the sticky header).
     const lenis = new Lenis({
       duration: 1.8,
       smoothWheel: true,
+      anchors: true,
     });
 
     let animationFrameId = 0;
@@ -31,7 +41,7 @@ export function SmoothScrollProvider({
 
       lenis.destroy();
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   return <>{children}</>;
 }

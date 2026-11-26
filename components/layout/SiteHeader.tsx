@@ -1,13 +1,15 @@
 "use client";
 
 import { BrandMark } from "@/components/ui/BrandMark";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrolledPast } from "@/hooks/useScrolledPast";
-import { sectionNav, site } from "@/lib/site";
+import { sectionIds, sectionNav, site } from "@/lib/site";
 
 const HERO_EXIT_RATIO = 0.9;
 
 export function SiteHeader(): React.ReactElement {
   const isVisible = useScrolledPast(HERO_EXIT_RATIO);
+  const activeId = useActiveSection(sectionIds);
 
   return (
     <header
@@ -26,15 +28,20 @@ export function SiteHeader(): React.ReactElement {
           aria-label="Sections"
           className="flex gap-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted"
         >
-          {sectionNav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`transition-colors hover:text-accent ${item.href === "#contact" ? "" : "hidden md:inline"}`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {sectionNav.map((item) => {
+            const isActive = item.href === `#${activeId}`;
+
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`transition-colors hover:text-accent ${isActive ? "text-accent" : ""} ${item.href === "#contact" ? "" : "hidden md:inline"}`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>

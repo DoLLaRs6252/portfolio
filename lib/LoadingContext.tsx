@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 
-import { SITE_LOADER_ENABLED } from "@/lib/loading";
+import { markIntroSeen, SITE_LOADER_ENABLED } from "@/lib/loading";
 
 type LoadingContextValue = {
   isLoading: boolean;
@@ -36,6 +36,7 @@ export function LoadingProvider({
   }, []);
 
   const finishLoading = useCallback((): void => {
+    markIntroSeen();
     setIsLoading(false);
   }, []);
 
