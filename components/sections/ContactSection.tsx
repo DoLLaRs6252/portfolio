@@ -1,47 +1,55 @@
 import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
-import { TitleReveal } from "@/components/animation/TitleReveal";
-import { site } from "@/lib/site";
+import { getSectionIndex, site } from "@/lib/site";
 
 export function ContactSection(): React.ReactElement {
-  const mailto = `mailto:${site.contactEmail}`;
-
   return (
     <section
       id="contact"
-      className="scroll-mt-14 bg-primary py-20 sm:py-28"
+      data-tone="dark"
+      aria-labelledby="contact-title"
+      className="scroll-mt-14 bg-surface px-5 pt-24 pb-16 text-ink sm:px-8 sm:pt-32 lg:px-12"
     >
-      <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        <h2 className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          <TitleReveal text={site.contactTitle} />
+      <p className="section-eyebrow">
+        ({getSectionIndex("contact")}) {site.contactTitle}
+      </p>
+
+      <FadeInOnScroll className="mt-6">
+        <h2 id="contact-title" className="contact-display">
+          {site.contactHeadline}
         </h2>
-        <FadeInOnScroll delay={0.08} className="mt-8 max-w-xl">
-          <p className="text-lg leading-relaxed text-text-secondary sm:text-xl">
-            {site.contactLead}
-          </p>
-        </FadeInOnScroll>
-        <FadeInOnScroll delay={0.14} className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
+      </FadeInOnScroll>
+
+      <FadeInOnScroll
+        delay={0.1}
+        className="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-8"
+      >
+        <p className="max-w-md text-lg leading-relaxed text-ink-muted lg:col-span-5">
+          {site.contactLead}
+        </p>
+
+        <div className="flex flex-col gap-6 lg:col-span-7 lg:items-end">
           <a
-            href={mailto}
-            className="inline-flex h-12 items-center justify-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90"
+            href={`mailto:${site.contactEmail}`}
+            className="text-xl font-semibold tracking-tight break-all underline decoration-accent decoration-2 underline-offset-[0.2em] transition-colors hover:text-accent sm:text-3xl lg:text-4xl"
           >
-            {site.contactCtaLabel}
+            {site.contactEmail}
           </a>
-          <ul className="flex flex-wrap gap-4 text-sm">
+          <ul className="flex flex-wrap gap-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
             {site.socialLinks.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-text-secondary underline-offset-4 hover:text-foreground hover:underline"
+                  className="transition-colors hover:text-accent"
                 >
-                  {link.label}
+                  {link.label} ↗
                 </a>
               </li>
             ))}
           </ul>
-        </FadeInOnScroll>
-      </div>
+        </div>
+      </FadeInOnScroll>
     </section>
   );
 }

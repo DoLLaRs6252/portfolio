@@ -1,30 +1,24 @@
-import { TitleReveal } from "@/components/animation/TitleReveal";
 import { StaggerChildrenOnScroll } from "@/components/animation/StaggerChildrenOnScroll";
+import { SectionLayout } from "@/components/layout/SectionLayout";
 import { TagList } from "@/components/ui/TagList";
 import { site } from "@/lib/site";
 
 export function SkillsSection(): React.ReactElement {
   return (
-    <section
-      id="skills"
-      className="scroll-mt-14 border-b border-border-default bg-primary py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        <h2 className="flex justify-center text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          <TitleReveal text={site.skillsTitle} />
-        </h2>
-      </div>
-
-      <StaggerChildrenOnScroll className="mx-auto mt-14 flex max-w-5xl flex-col gap-10 px-6 sm:px-8">
+    <SectionLayout id="skills" title={site.skillsTitle} tone="dark">
+      <StaggerChildrenOnScroll className="border-b border-line">
         {site.skillGroups.map((group) => (
-          <div key={group.label} className="flex flex-col items-center gap-4">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-text-secondary">
+          <div
+            key={group.label}
+            className="grid gap-4 border-t border-line py-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8"
+          >
+            <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-ink-muted sm:pt-2">
               {group.label}
-            </p>
-            <TagList className="justify-center" items={group.items} />
+            </h3>
+            <TagList items={group.items} />
           </div>
         ))}
       </StaggerChildrenOnScroll>
-    </section>
+    </SectionLayout>
   );
 }

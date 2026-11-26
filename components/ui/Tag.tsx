@@ -2,9 +2,10 @@ type TagProps = {
   label: string;
 };
 
+/** Inherits text color so it works on both light and dark sections. */
 export function Tag({ label }: TagProps): React.ReactElement {
   return (
-    <span className="rounded-full border border-tag-border bg-tag-bg px-6 py-3 text-lg text-text-primary transition-transform hover:scale-105">
+    <span className="rounded-full border border-current/20 bg-current/5 px-3 py-1 text-sm">
       {label}
     </span>
   );

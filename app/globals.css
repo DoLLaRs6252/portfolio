@@ -1,38 +1,50 @@
 @import "tailwindcss";
 
+/* Primitives — raw palette, referenced only by the semantic tokens below. */
 :root {
   color-scheme: light;
 
-  --background: #e1dcc9;
-  --foreground: #1f150c;
+  --cream: #e1dcc9;
+  --cream-muted: #9e9682;
+  --espresso: #15100b;
+  --cocoa: #1f150c;
+  --cocoa-muted: #5e4e3b;
+  --sand-line: #b4a68f;
+  --espresso-line: #3a322a;
+  --terracotta: #9c3d17;
+  --terracotta-light: #d9774a;
+}
 
-  --accent: #412d15;
-  --primary: #e1dcc9;
-  --secondary: #000000;
+/*
+ * Semantic tokens. Sections opt into the dark palette with data-tone="dark";
+ * components only use surface / ink / ink-muted / line / accent.
+ */
+:root,
+[data-tone="light"] {
+  --surface: var(--cream);
+  --ink: var(--cocoa);
+  --ink-muted: var(--cocoa-muted);
+  --line: var(--sand-line);
+  --accent: var(--terracotta);
+}
 
-  --text-primary: #000000;
-  --text-secondary: #412d15;
-  --text-light: #e1dcc9;
-
-  --border-default: color-mix(in srgb, #412d15 35%, #e1dcc9);
-  --bg-hover: color-mix(in srgb, #412d15 10%, #e1dcc9);
-  --tag-bg: color-mix(in srgb, var(--secondary) 5%, var(--background));
-  --tag-border: color-mix(in srgb, var(--secondary) 10%, transparent);
+[data-tone="dark"] {
+  --surface: var(--espresso);
+  --ink: var(--cream);
+  --ink-muted: var(--cream-muted);
+  --line: var(--espresso-line);
+  --accent: var(--terracotta-light);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --color-cream: var(--cream);
+  --color-espresso: var(--espresso);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-light: var(--text-light);
-  --color-border-default: var(--border-default);
-  --color-bg-hover: var(--bg-hover);
-  --color-tag-bg: var(--tag-bg);
-  --color-tag-border: var(--tag-border);
 }
 
 html.lenis,
@@ -47,22 +59,65 @@ html.lenis body {
 @layer base {
   html,
   body {
-    @apply bg-background text-foreground;
+    @apply bg-surface text-ink;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
 @layer utilities {
   .hero-display {
-    font-size: clamp(5rem, 14.5vw, 14rem);
+    font-size: clamp(3.5rem, 21vw, 7rem);
     font-weight: 700;
     line-height: 0.8;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
     text-transform: lowercase;
     white-space: nowrap;
   }
 
-  .hero-display-last {
-    font-size: clamp(3.5rem, 10vw, 9.5rem);
+  @media (min-width: 40rem) {
+    .hero-display {
+      font-size: clamp(5rem, 14.5vw, 14rem);
+    }
+  }
+
+  /* Sized so the 15-letter last name never exceeds the viewport gutter. */
+  .hero-display.hero-display-last {
+    font-size: clamp(2rem, 11vw, 9.5rem);
+  }
+
+  .section-title {
+    font-size: clamp(2.75rem, 5vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: lowercase;
+  }
+
+  .section-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+
+  .contact-display {
+    font-size: clamp(3.5rem, 20vw, 13rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.035em;
+    text-transform: lowercase;
   }
 
   .reveal-char-clip {
@@ -70,15 +125,5 @@ html.lenis body {
     overflow: hidden;
     vertical-align: bottom;
     padding-bottom: 0.2em;
-  }
-
-  .hero-section-split {
-    background: linear-gradient(
-      to bottom,
-      var(--primary) 0%,
-      var(--primary) 50%,
-      var(--secondary) 50%,
-      var(--secondary) 100%
-    );
   }
 }

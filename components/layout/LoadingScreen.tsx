@@ -108,11 +108,11 @@ export function LoadingScreen(): React.ReactElement | null {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={progress}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-primary"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-surface"
     >
       <p
         ref={counterRef}
-        className="text-[clamp(5rem,18vw,12rem)] font-semibold leading-[0.85] tabular-nums tracking-tight text-foreground"
+        className="text-[clamp(5rem,18vw,12rem)] font-semibold leading-[0.85] tabular-nums tracking-tight text-ink"
       >
         {progress}
       </p>

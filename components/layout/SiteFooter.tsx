@@ -4,25 +4,17 @@ export function SiteFooter(): React.ReactElement {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border-default bg-primary py-8">
-      <div className="mx-auto flex max-w-4xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="text-sm text-text-secondary">
+    <footer
+      data-tone="dark"
+      className="bg-surface px-5 pb-8 text-ink sm:px-8 lg:px-12"
+    >
+      <div className="flex flex-col gap-4 border-t border-line pt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
           © {year} {site.name}
         </p>
-        <ul className="flex flex-wrap gap-4 text-sm">
-          {site.socialLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-foreground underline-offset-4 hover:underline"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <a href="#top" className="transition-colors hover:text-accent">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

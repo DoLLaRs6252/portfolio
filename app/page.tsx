@@ -1,4 +1,5 @@
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { EducationSection } from "@/components/sections/EducationSection";
@@ -9,13 +10,14 @@ import { SkillsSection } from "@/components/sections/SkillsSection";
 
 export default function HomePage(): React.ReactElement {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div id="top" className="flex min-h-dvh flex-col">
+      <SiteHeader />
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
         <ExperienceSection />
-        <SkillsSection />
         <ProjectsSection />
+        <SkillsSection />
         <EducationSection />
         <ContactSection />
       </main>

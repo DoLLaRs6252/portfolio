@@ -141,7 +141,7 @@ export function HeroSection(): React.ReactElement {
   return (
     <section
       ref={sectionRef}
-      className="relative h-dvh w-full overflow-hidden bg-primary"
+      className="relative h-dvh w-full overflow-hidden bg-cream"
     >
       <div
         ref={overlayRef}
@@ -150,11 +150,11 @@ export function HeroSection(): React.ReactElement {
       >
         <div
           ref={stageRef}
-          className="absolute inset-0 origin-[50%_92%] scale-x-[0.78] scale-y-0 overflow-hidden bg-secondary will-change-transform"
+          className="absolute inset-0 origin-[50%_92%] scale-x-[0.78] scale-y-0 overflow-hidden bg-espresso will-change-transform"
         >
           <div
             ref={creamRef}
-            className="absolute inset-x-0 top-0 h-1/2 origin-bottom scale-y-0 bg-primary will-change-transform"
+            className="absolute inset-x-0 top-0 h-1/2 origin-bottom scale-y-0 bg-cream will-change-transform"
           />
         </div>
       </div>
@@ -165,69 +165,79 @@ export function HeroSection(): React.ReactElement {
       >
         <div className="relative flex h-1/2 flex-col overflow-hidden px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
           <div className="min-h-0 flex-1 pb-[clamp(4.5rem,14vw,12rem)]">
-          <div className="flex items-start justify-between gap-6">
-            <a
-              data-hero-chrome
-              href="#about"
-              aria-label="Go to about"
-              className="inline-flex text-foreground transition-opacity hover:opacity-70"
-            >
-              <BrandMark className="h-5 w-5 sm:h-6 sm:w-6" />
-            </a>
+            <div className="flex items-start justify-between gap-6">
+              <a
+                data-hero-chrome
+                href="#about"
+                aria-label="Go to about"
+                className="inline-flex text-ink transition-colors hover:text-accent"
+              >
+                <BrandMark className="h-5 w-5 sm:h-6 sm:w-6" />
+              </a>
 
-            <nav
-              data-hero-chrome
-              className="flex flex-wrap justify-end gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.2em] text-text-secondary sm:gap-x-7"
-            >
-              {sectionNav.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </div>
+              <nav
+                data-hero-chrome
+                aria-label="Sections"
+                className="flex flex-wrap justify-end gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted sm:gap-x-7"
+              >
+                {sectionNav.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={`transition-colors hover:text-accent ${item.href === "#contact" ? "" : "hidden md:inline"}`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
 
-          <div className="mt-6 grid max-w-6xl gap-6 sm:mt-8 lg:grid-cols-2 lg:gap-20">
             <h1
               data-hero-chrome
-              className="max-w-md text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
+              className="mt-6 max-w-md text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:mt-8 sm:text-4xl lg:text-[2.75rem]"
             >
+              <span className="sr-only">{site.name}, </span>
               {site.headline}
             </h1>
-
-            <p
-              data-hero-chrome
-              className="max-w-md text-sm leading-relaxed text-text-secondary sm:text-base lg:ml-auto lg:text-right"
-            >
-              {site.heroLead}
-            </p>
-          </div>
           </div>
 
-          <div className="absolute inset-x-5 bottom-8 sm:inset-x-8 sm:bottom-10 lg:inset-x-12 lg:bottom-12">
+          <div
+            aria-hidden
+            className="absolute inset-x-5 bottom-8 sm:inset-x-8 sm:bottom-10 lg:inset-x-12 lg:bottom-12"
+          >
             <SplitText
               text={site.firstName}
-              className="hero-display items-start text-foreground"
+              className="hero-display items-start text-ink"
             />
           </div>
         </div>
 
-        <div className="flex h-1/2 flex-col bg-secondary px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12">
-          <SplitText
-            text={site.lastName}
-            className="hero-display hero-display-last items-start text-text-light"
-          />
+        <div
+          data-tone="dark"
+          className="flex h-1/2 flex-col bg-surface px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12"
+        >
+          <div aria-hidden>
+            <SplitText
+              text={site.lastName}
+              className="hero-display hero-display-last items-start text-ink"
+            />
+          </div>
 
           <div
             data-hero-chrome
-            aria-hidden
-            className="pointer-events-none mt-auto flex justify-center pb-8 sm:pb-10"
+            className="mt-auto flex items-end justify-between gap-8 pb-8 sm:pb-10"
           >
-            <BrandMark className="h-7 w-7 text-text-light sm:h-8 sm:w-8" />
+            <p className="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
+              {site.heroLead}
+            </p>
+            <a
+              href="#about"
+              aria-label="Scroll to about"
+              className="hidden shrink-0 items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted transition-colors hover:text-accent sm:inline-flex"
+            >
+              Scroll
+              <BrandMark className="h-6 w-6 text-ink" />
+            </a>
           </div>
         </div>
       </div>
