@@ -1,6 +1,9 @@
+import { CommitTimeline } from "@/components/animation/CommitTimeline";
 import { StaggerChildrenOnScroll } from "@/components/animation/StaggerChildrenOnScroll";
 import { SectionLayout } from "@/components/layout/SectionLayout";
+import { CommitDot } from "@/components/ui/CommitDot";
 import { TimelineRow } from "@/components/ui/TimelineRow";
+import { isOngoingPeriod } from "@/lib/period";
 import { site } from "@/lib/site";
 
 export function ExperienceSection(): React.ReactElement {
@@ -11,16 +14,24 @@ export function ExperienceSection(): React.ReactElement {
       lead={site.experienceLead}
       tone="dark"
     >
-      <StaggerChildrenOnScroll className="border-b border-dashed border-line">
-        {site.experience.map((item) => (
-          <TimelineRow
-            key={`${item.client}-${item.period}`}
-            period={item.period}
-            title={item.client}
-            subtitle={item.role}
-          />
-        ))}
-      </StaggerChildrenOnScroll>
+      <CommitTimeline>
+        <StaggerChildrenOnScroll className="border-b border-dashed border-line">
+          {site.experience.map((item) => {
+            const current = isOngoingPeriod(item.period);
+
+            return (
+              <TimelineRow
+                key={`${item.client}-${item.period}`}
+                period={item.period}
+                title={item.client}
+                subtitle={item.role}
+                marker={<CommitDot current={current} />}
+                badge={current ? site.experienceCurrentBadge : undefined}
+              />
+            );
+          })}
+        </StaggerChildrenOnScroll>
+      </CommitTimeline>
     </SectionLayout>
   );
 }

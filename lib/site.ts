@@ -114,6 +114,8 @@ export const site = {
   about:
     "Software Developer with over 2 years of hands-on experience building and maintaining web applications using NestJS, Express.js, React, Next.js, Ruby on Rails, and TypeScript, including a year on a production banking system. Experienced in developing RESTful APIs and comfortable owning features end-to-end: API contracts, business rules, error handling, and unit tests. Works closely with product owners, BAs, and domain experts to turn unclear requirements into shipped features.",
   experienceTitle: "Experience",
+  /** Git-style label on the role that is still ongoing. */
+  experienceCurrentBadge: "HEAD",
   experienceLead: "Software Developer at Odd-e (Thailand) Co., Ltd. — Jun 2024 to present",
   experience: [
     {

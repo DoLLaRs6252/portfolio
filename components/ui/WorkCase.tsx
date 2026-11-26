@@ -1,3 +1,4 @@
+import { Magnetic } from "@/components/animation/Magnetic";
 import { TagList } from "@/components/ui/TagList";
 import { WorkScreensButton } from "@/components/ui/WorkScreensButton";
 import type { WorkItem } from "@/lib/site";
@@ -12,9 +13,13 @@ export function WorkCase({ index, item }: WorkCaseProps): React.ReactElement {
 
   return (
     <article className="grid gap-4 border-t border-dashed border-line py-10 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
-      <p className="label-mono text-accent sm:pt-3">
-        {number}
-      </p>
+      <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:pt-3">
+        <p className="label-mono text-accent">{number}</p>
+        {/* Reading line: filled by ScrollProgressLines as this card scrolls past. */}
+        <span aria-hidden className="relative mt-1 hidden w-0.5 flex-1 bg-line sm:block">
+          <span data-card-progress className="absolute inset-0 origin-top bg-accent" />
+        </span>
+      </div>
       <div>
         <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {item.href ? (
@@ -46,11 +51,13 @@ export function WorkCase({ index, item }: WorkCaseProps): React.ReactElement {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
           <TagList items={item.stack} />
           {item.images?.length ? (
-            <WorkScreensButton
-              projectTitle={item.title}
-              images={item.images}
-              note={item.imagesNote}
-            />
+            <Magnetic strength={0.3}>
+              <WorkScreensButton
+                projectTitle={item.title}
+                images={item.images}
+                note={item.imagesNote}
+              />
+            </Magnetic>
           ) : null}
         </div>
       </div>
