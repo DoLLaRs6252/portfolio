@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
+import { HalftoneStar } from "@/components/animation/HalftoneStar";
 import { RotatingWords } from "@/components/animation/RotatingWords";
 import { ScrollParallaxX } from "@/components/animation/ScrollParallaxX";
 import { SplitText } from "@/components/animation/SplitText";
@@ -167,7 +168,9 @@ export function HeroSection(): React.ReactElement {
         className="relative z-10 flex h-full flex-col opacity-0"
       >
         <div className="relative flex h-1/2 flex-col overflow-hidden px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12">
-          <div className="min-h-0 flex-1 pb-[clamp(4.5rem,14vw,12rem)]">
+          <HalftoneStar className="pointer-events-none absolute top-[54%] right-5 size-[min(24dvh,36vw)] -translate-y-1/2 sm:top-1/2 sm:right-[7vw] sm:size-[min(34dvh,28vw)] sm:-translate-y-[42%]" />
+
+          <div className="relative min-h-0 flex-1 pb-[clamp(4.5rem,14vw,12rem)]">
             <div className="flex items-start justify-between gap-6">
               <div data-hero-chrome className="flex items-center gap-4">
                 <a
