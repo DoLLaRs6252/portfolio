@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
 
+import ttbOverview from "@/assets/work/ttb/overview.png";
+
 export type SocialLink = {
   label: string;
   href: string;
@@ -192,6 +194,13 @@ export const site = {
         "Owned core cheque features end-to-end: branch deposit, clearing, manager’s and gift cheques, withdrawal, and cheque copying",
         "Shipped every feature with Jest unit tests covering success and error paths, plus the database migrations and role/permission seed data behind them",
       ],
+      images: [
+        {
+          src: ttbOverview,
+          alt: "Blurred overview of the TTB branch system: cash summary panels, a pending transactions table, and branch service shortcuts",
+        },
+      ],
+      imagesNote: "Screens blurred for client confidentiality.",
     },
     {
       title: "BMA Training Platform",
