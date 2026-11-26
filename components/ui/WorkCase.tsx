@@ -1,4 +1,5 @@
 import { TagList } from "@/components/ui/TagList";
+import { WorkScreensButton } from "@/components/ui/WorkScreensButton";
 import type { WorkItem } from "@/lib/site";
 
 type WorkCaseProps = {
@@ -42,7 +43,16 @@ export function WorkCase({ index, item }: WorkCaseProps): React.ReactElement {
             </li>
           ))}
         </ul>
-        <TagList className="mt-6" items={item.stack} />
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+          <TagList items={item.stack} />
+          {item.images?.length ? (
+            <WorkScreensButton
+              projectTitle={item.title}
+              images={item.images}
+              note={item.imagesNote}
+            />
+          ) : null}
+        </div>
       </div>
     </article>
   );

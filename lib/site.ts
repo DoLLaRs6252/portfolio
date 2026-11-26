@@ -1,6 +1,13 @@
+import type { StaticImageData } from "next/image";
+
 export type SocialLink = {
   label: string;
   href: string;
+};
+
+export type WorkImage = {
+  src: StaticImageData;
+  alt: string;
 };
 
 export type WorkItem = {
@@ -9,6 +16,10 @@ export type WorkItem = {
   stack: readonly string[];
   highlights: readonly string[];
   href?: string;
+  /** Opened in a lightbox from the card's "View screens" button. */
+  images?: readonly WorkImage[];
+  /** Shown under each image in the lightbox, e.g. a confidentiality note. */
+  imagesNote?: string;
 };
 
 export type ExperienceItem = {
