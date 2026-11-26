@@ -73,6 +73,11 @@ html.lenis body {
     outline-offset: 3px;
     border-radius: 2px;
   }
+
+  /* Sections focused by in-page links only mark where Tab continues; no ring. */
+  [data-anchor-target]:focus {
+    outline: none;
+  }
 }
 
 @layer utilities {
