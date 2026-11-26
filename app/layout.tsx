@@ -57,7 +57,7 @@ export default function RootLayout({
     <html lang="en" className={`${interTight.variable} ${jetBrainsMono.variable}`}>
       <body
         suppressHydrationWarning
-        className="min-h-dvh font-sans antialiased"
+        className="paper-grain min-h-dvh font-sans antialiased"
       >
         <LoadingProvider>
           {SITE_LOADER_ENABLED ? <LoadingScreen /> : null}
