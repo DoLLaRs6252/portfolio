@@ -9,6 +9,7 @@ import { ScrollParallaxX } from "@/components/animation/ScrollParallaxX";
 import { SplitText } from "@/components/animation/SplitText";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { LocalClock } from "@/components/ui/LocalClock";
+import { TerminalButton } from "@/components/ui/TerminalButton";
 import { useIntroReady } from "@/hooks/useIntroReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
@@ -183,21 +184,26 @@ export function HeroSection(): React.ReactElement {
                 <LocalClock className="text-ink-muted" />
               </div>
 
-              <nav
+              <div
                 data-hero-chrome
-                aria-label="Sections"
-                className="label-mono flex flex-wrap justify-end gap-x-5 gap-y-2 text-ink-muted sm:gap-x-7"
+                className="flex items-center gap-5 sm:gap-7"
               >
-                {sectionNav.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className={`transition-colors hover:text-accent ${item.href === "#contact" ? "" : "hidden md:inline"}`}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
+                <nav
+                  aria-label="Sections"
+                  className="label-mono flex flex-wrap justify-end gap-x-5 gap-y-2 text-ink-muted sm:gap-x-7"
+                >
+                  {sectionNav.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className={`transition-colors hover:text-accent ${item.href === "#contact" ? "" : "hidden md:inline"}`}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+                <TerminalButton />
+              </div>
             </div>
 
             <h1

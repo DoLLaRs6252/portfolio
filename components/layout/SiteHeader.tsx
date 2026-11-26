@@ -2,6 +2,7 @@
 
 import { BrandMark } from "@/components/ui/BrandMark";
 import { LocalClock } from "@/components/ui/LocalClock";
+import { TerminalButton } from "@/components/ui/TerminalButton";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrolledPast } from "@/hooks/useScrolledPast";
 import { sectionIds, sectionNav, site } from "@/lib/site";
@@ -26,25 +27,28 @@ export function SiteHeader(): React.ReactElement {
           {site.firstName}
         </a>
         <LocalClock className="hidden text-ink-muted lg:inline-flex" />
-        <nav
-          aria-label="Sections"
-          className="label-mono flex gap-6 text-ink-muted"
-        >
-          {sectionNav.map((item) => {
-            const isActive = item.href === `#${activeId}`;
+        <div className="flex items-center gap-6">
+          <nav
+            aria-label="Sections"
+            className="label-mono flex gap-6 text-ink-muted"
+          >
+            {sectionNav.map((item) => {
+              const isActive = item.href === `#${activeId}`;
 
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "location" : undefined}
-                className={`transition-colors hover:text-accent ${isActive ? "text-accent" : ""} ${item.href === "#contact" ? "" : "hidden md:inline"}`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`transition-colors hover:text-accent ${isActive ? "text-accent" : ""} ${item.href === "#contact" ? "" : "hidden md:inline"}`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+          <TerminalButton />
+        </div>
       </div>
     </header>
   );
