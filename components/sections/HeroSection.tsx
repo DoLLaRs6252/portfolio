@@ -256,7 +256,7 @@ export function HeroSection(): React.ReactElement {
 
         <div
           data-tone="dark"
-          className="flex flex-1 flex-col bg-surface px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12"
+          className="glow-surface flex flex-1 flex-col bg-surface px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12"
         >
           <div aria-hidden>
             <ScrollParallaxX distance="10vw">

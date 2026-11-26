@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Draggable, gsap } from "@/lib/gsap";
+import { hasFinePointer } from "@/lib/pointer";
 
 type SpringDragOptions = {
   /** Elements inside the container that can be dragged. */
@@ -13,7 +14,6 @@ type SpringDragOptions = {
 };
 
 const MAX_TILT_DEGREES = 14;
-const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
 /**
  * Lets mouse users drag matching elements anywhere; on release they spring back home
@@ -29,7 +29,7 @@ export function useSpringDrag(
   useGSAP(
     () => {
       const container = containerRef.current;
-      if (!container || prefersReducedMotion || !window.matchMedia(FINE_POINTER).matches) {
+      if (!container || prefersReducedMotion || !hasFinePointer()) {
         return;
       }
 

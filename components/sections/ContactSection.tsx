@@ -11,7 +11,7 @@ export function ContactSection(): React.ReactElement {
       id="contact"
       data-tone="dark"
       aria-labelledby="contact-title"
-      className="relative scroll-mt-14 bg-surface px-5 pt-24 pb-16 text-ink sm:px-8 sm:pt-32 lg:px-12"
+      className="glow-surface relative scroll-mt-14 bg-surface px-5 pt-24 pb-16 text-ink sm:px-8 sm:pt-32 lg:px-12"
     >
       <BlueprintMarks />
       <p className="section-eyebrow">

@@ -5,13 +5,13 @@ import { useGSAP } from "@gsap/react";
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
+import { hasFinePointer } from "@/lib/pointer";
 import { getWaveInfluence } from "@/lib/wave";
 
 type CursorWaveTextProps = {
   text: string;
 };
 
-const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 /** Lift of the letter right under the cursor, as a share of its height. */
 const MAX_LIFT_PERCENT = 16;
 const MAX_TILT_DEGREES = 6;
@@ -27,7 +27,7 @@ export function CursorWaveText({ text }: CursorWaveTextProps): React.ReactElemen
   useGSAP(
     () => {
       const root = rootRef.current;
-      if (!root || prefersReducedMotion || !window.matchMedia(FINE_POINTER).matches) return;
+      if (!root || prefersReducedMotion || !hasFinePointer()) return;
 
       const area = root.parentElement ?? root;
       const letters = gsap.utils.toArray<HTMLElement>("[data-wave-char]", root);

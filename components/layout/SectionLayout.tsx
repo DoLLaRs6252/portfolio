@@ -24,7 +24,7 @@ export function SectionLayout({
     <section
       id={id}
       data-tone={tone}
-      className="relative scroll-mt-14 bg-surface py-24 text-ink sm:py-32"
+      className={`relative scroll-mt-14 bg-surface py-24 text-ink sm:py-32 ${tone === "dark" ? "glow-surface" : ""}`}
     >
       <BlueprintMarks />
       <div className="grid gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
