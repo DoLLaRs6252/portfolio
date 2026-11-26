@@ -1,5 +1,5 @@
 import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
-import { getSectionIndex, site } from "@/lib/site";
+import { getSectionIndex, resume, site } from "@/lib/site";
 
 export function ContactSection(): React.ReactElement {
   return (
@@ -34,6 +34,15 @@ export function ContactSection(): React.ReactElement {
           >
             {site.contactEmail}
           </a>
+          {resume ? (
+            <a
+              href={resume.href}
+              download
+              className="inline-flex h-11 items-center rounded-full border border-line px-5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:border-accent hover:text-accent"
+            >
+              {resume.label} ↓
+            </a>
+          ) : null}
           <ul className="flex flex-wrap gap-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
             {site.socialLinks.map((link) => (
               <li key={link.label}>

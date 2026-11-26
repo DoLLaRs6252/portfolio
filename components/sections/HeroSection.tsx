@@ -8,7 +8,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { useIntroReady } from "@/hooks/useIntroReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
-import { sectionNav, site } from "@/lib/site";
+import { availability, sectionNav, site } from "@/lib/site";
 
 export function HeroSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
@@ -227,9 +227,17 @@ export function HeroSection(): React.ReactElement {
             data-hero-chrome
             className="mt-auto flex items-end justify-between gap-8 pb-8 sm:pb-10"
           >
-            <p className="max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
-              {site.heroLead}
-            </p>
+            <div className="max-w-md">
+              {availability ? (
+                <p className="mb-4 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  {availability}
+                </p>
+              ) : null}
+              <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
+                {site.heroLead}
+              </p>
+            </div>
             <a
               href="#about"
               aria-label="Scroll to about"

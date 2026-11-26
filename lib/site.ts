@@ -33,6 +33,21 @@ export type SectionNavItem = {
   label: string;
 };
 
+/** Set NEXT_PUBLIC_SITE_URL to the production domain so OG/canonical URLs are absolute. */
+export const siteUrl: string =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export type ResumeLink = {
+  label: string;
+  href: string;
+};
+
+/** Put the PDF in public/ and set e.g. { label: "Download CV", href: "/cv.pdf" }. */
+export const resume: ResumeLink | null = null;
+
+/** Short status shown in the hero, e.g. "Open to backend roles". */
+export const availability: string | null = null;
+
 export const sectionNav = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
@@ -209,6 +224,9 @@ export const site = {
   contactLead:
     "Open to collaborations and interesting backend & fullstack problems.",
   contactEmail: "varattaya.panyachotchuang@gmail.com",
+  notFoundTitle: "Page not found",
+  notFoundLead: "This page doesn’t exist or has moved.",
+  notFoundCta: "Back to home",
   socialLinks: [
     { label: "GitHub", href: "https://github.com/DoLLaRs6252" },
     {
