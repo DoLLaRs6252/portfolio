@@ -108,8 +108,8 @@ export const site = {
       period: "Nov 2024 – Mar 2025",
     },
     {
-      role: "Software Developer (Internship)",
-      client: "Odd-e (Thailand)",
+      role: "Software Developer · Internship",
+      client: "Worklog & Tempify (internal projects)",
       period: "Jun 2024 – Oct 2024",
     },
   ] satisfies ExperienceItem[],
