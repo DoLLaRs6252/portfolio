@@ -14,6 +14,12 @@ export function SmoothScrollProvider({
 }: SmoothScrollProviderProps): React.ReactElement {
   const prefersReducedMotion = useReducedMotion();
 
+  // Always start at the top: the hero intro replays on every load, and Chrome's
+  // restoration can land mid-page when the hero's height differs between loads.
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+  }, []);
+
   useEffect(() => {
     if (prefersReducedMotion) {
       return;

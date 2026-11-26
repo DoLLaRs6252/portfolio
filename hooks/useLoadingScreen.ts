@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useDocumentReady } from "@/hooks/useDocumentReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { hasSeenIntro } from "@/lib/loading";
 import { useLoading } from "@/lib/LoadingContext";
 
 const MIN_LOADER_MS = 1200;
@@ -85,9 +84,9 @@ export function useLoadingScreen(): LoadingScreenState {
     };
   }, [beginExit, finishOnce]);
 
-  // Skip the counter for reduced motion and for repeat visits in the same session.
+  // Every load (refresh included) plays the full loader; only reduced motion skips it.
   useEffect(() => {
-    if (!isLoading || !(prefersReducedMotion || hasSeenIntro())) {
+    if (!isLoading || !prefersReducedMotion) {
       return;
     }
 
