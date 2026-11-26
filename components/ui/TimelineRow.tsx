@@ -6,6 +6,8 @@ type TimelineRowProps = {
   marker?: React.ReactNode;
   /** Optional short label after the title, e.g. "HEAD" for the current role. */
   badge?: string;
+  /** Optional element at the row's right edge on wide screens (below the text otherwise). */
+  aside?: React.ReactNode;
 };
 
 export function TimelineRow({
@@ -14,6 +16,7 @@ export function TimelineRow({
   subtitle,
   marker,
   badge,
+  aside,
 }: TimelineRowProps): React.ReactElement {
   return (
     <article className="relative grid gap-2 border-t border-dashed border-line py-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 sm:py-7">
@@ -31,6 +34,11 @@ export function TimelineRow({
           ) : null}
         </h3>
         <p className="mt-1 text-sm text-ink-muted sm:text-base">{subtitle}</p>
+        {aside ? (
+          <div className="mt-4 lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:-translate-y-1/2">
+            {aside}
+          </div>
+        ) : null}
       </div>
     </article>
   );

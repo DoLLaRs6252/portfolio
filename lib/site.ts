@@ -40,6 +40,8 @@ export type EducationItem = {
   school: string;
   credential: string;
   period: string;
+  /** Optional ink-stamp label shown beside the row, e.g. "Class of 2025". */
+  stamp?: string;
 };
 
 export type SkillGroup = {
@@ -300,6 +302,7 @@ export const site = {
       school: "Silpakorn University",
       credential: "B.Eng. in Computer Science · GPA 3.34",
       period: "2021 – 2025",
+      stamp: "Class of 2025",
     },
     {
       school: "Debsirin School",
@@ -312,6 +315,9 @@ export const site = {
   contactLead:
     "Open to collaborations and interesting backend and software engineering problems.",
   contactEmail: "varattaya.panyachotchuang@gmail.com",
+  contactCopyLabel: "Copy email",
+  contactCopiedLabel: "Copied",
+  contactCopyFailedLabel: "Copy failed",
   notFoundTitle: "Page not found",
   notFoundLead: "This page doesn’t exist or has moved.",
   notFoundCta: "Back to home",

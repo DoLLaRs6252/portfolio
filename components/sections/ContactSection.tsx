@@ -1,6 +1,8 @@
+import { CursorWaveText } from "@/components/animation/CursorWaveText";
 import { FadeInOnScroll } from "@/components/animation/FadeInOnScroll";
 import { Magnetic } from "@/components/animation/Magnetic";
 import { BlueprintMarks } from "@/components/ui/BlueprintMarks";
+import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { getSectionIndex, resume, site } from "@/lib/site";
 
 export function ContactSection(): React.ReactElement {
@@ -18,7 +20,7 @@ export function ContactSection(): React.ReactElement {
 
       <FadeInOnScroll className="mt-6">
         <h2 id="contact-title" className="contact-display">
-          {site.contactHeadline}
+          <CursorWaveText text={site.contactHeadline} />
         </h2>
       </FadeInOnScroll>
 
@@ -37,17 +39,27 @@ export function ContactSection(): React.ReactElement {
           >
             {site.contactEmail}
           </a>
-          {resume ? (
+          <div className="flex flex-wrap gap-3 lg:justify-end">
             <Magnetic className="w-fit">
-              <a
-                href={resume.href}
-                download
-                className="label-mono inline-flex h-11 items-center rounded-full border border-line px-5 transition-colors hover:border-accent hover:text-accent"
-              >
-                {resume.label} ↓
-              </a>
+              <CopyEmailButton
+                email={site.contactEmail}
+                label={site.contactCopyLabel}
+                copiedLabel={site.contactCopiedLabel}
+                failedLabel={site.contactCopyFailedLabel}
+              />
             </Magnetic>
-          ) : null}
+            {resume ? (
+              <Magnetic className="w-fit">
+                <a
+                  href={resume.href}
+                  download
+                  className="label-mono inline-flex h-11 items-center rounded-full border border-line px-5 transition-colors hover:border-accent hover:text-accent"
+                >
+                  {resume.label} ↓
+                </a>
+              </Magnetic>
+            ) : null}
+          </div>
           <ul className="label-mono flex flex-wrap gap-6 text-ink-muted">
             {site.socialLinks.map((link) => (
               <li key={link.label}>
