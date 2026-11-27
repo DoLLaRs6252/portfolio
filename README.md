@@ -51,3 +51,13 @@ Add these four repository secrets (Settings → Secrets and variables → Action
 | `DEPLOY_HOST` | `43.229.148.184` |
 | `DEPLOY_USER` | `root` |
 | `DEPLOY_PATH` | `/opt/apps/portfolio` |
+
+And this repository variable (Variables tab, not Secrets):
+
+| Variable | Value |
+| --- | --- |
+| `SITE_URL` | Public origin of the site, e.g. `https://your-domain.example` (no trailing slash) |
+
+`SITE_URL` is passed to every build as `NEXT_PUBLIC_SITE_URL`, which sets the absolute URLs in `og:url`, `og:image`, the canonical link, `robots.txt`, and `sitemap.xml`. The deploy fails early if it is missing; local builds without it fall back to `http://localhost:3000`.
+
+The workflow runs lint and tests, then on the server builds in a scratch copy (`.deploy-build/`) and swaps the finished `.next` and `node_modules` into place before restarting `portfolio`, so the live site never serves a half-built `.next`.

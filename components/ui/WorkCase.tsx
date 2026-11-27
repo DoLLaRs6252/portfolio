@@ -1,4 +1,3 @@
-import { Magnetic } from "@/components/animation/Magnetic";
 import { TagList } from "@/components/ui/TagList";
 import { WorkScreensButton } from "@/components/ui/WorkScreensButton";
 import type { WorkItem } from "@/lib/site";
@@ -51,13 +50,11 @@ export function WorkCase({ index, item }: WorkCaseProps): React.ReactElement {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
           <TagList items={item.stack} />
           {item.images?.length ? (
-            <Magnetic strength={0.3}>
-              <WorkScreensButton
-                projectTitle={item.title}
-                images={item.images}
-                note={item.imagesNote}
-              />
-            </Magnetic>
+            <WorkScreensButton
+              projectTitle={item.title}
+              images={item.images}
+              note={item.imagesNote}
+            />
           ) : null}
         </div>
       </div>

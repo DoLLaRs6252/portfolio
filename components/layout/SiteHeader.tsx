@@ -26,7 +26,9 @@ export function SiteHeader(): React.ReactElement {
           <BrandMark className="h-4 w-4" />
           {site.firstName}
         </a>
-        <LocalClock className="hidden text-ink-muted lg:inline-flex" />
+        <div className="hidden lg:block">
+          <LocalClock className="text-ink-muted" />
+        </div>
         <div className="flex items-center gap-6">
           <nav
             aria-label="Sections"

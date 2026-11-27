@@ -21,8 +21,15 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install and build
-        run: npm ci && npm run build
+      - name: Install, lint, test, and build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          test -n "$NEXT_PUBLIC_SITE_URL" || { echo "Set the SITE_URL repository variable" >&2; exit 1; }
+          npm ci
+          npm run lint
+          npm test
+          npm run build
 
       - name: Configure SSH
         env:
@@ -50,6 +57,7 @@ jobs:
             --exclude '.git' \
             --exclude 'node_modules' \
             --exclude '.next' \
+            --exclude '.deploy-build' \
             --exclude '.env*' \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             ./ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
@@ -59,14 +67,26 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           quoted_path=$(printf '%q' "$DEPLOY_PATH")
+          quoted_site_url=$(printf '%q' "$SITE_URL")
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
             "${DEPLOY_USER}@${DEPLOY_HOST}" \
-            "DEPLOY_PATH=${quoted_path} bash -s" <<'EOF'
+            "DEPLOY_PATH=${quoted_path} NEXT_PUBLIC_SITE_URL=${quoted_site_url} bash -s" <<'EOF'
           set -euo pipefail
           cd "$DEPLOY_PATH"
-          npm ci && npm run build && systemctl restart portfolio
+          # Build in a scratch copy so the running site keeps its own .next and
+          # node_modules until the new ones are complete, then swap them in.
+          rm -rf .deploy-build .next.prev node_modules.prev
+          rsync -a --exclude /.deploy-build --exclude /node_modules --exclude /.next ./ .deploy-build/
+          (cd .deploy-build && npm ci && npm run build)
+          if [ -d .next ]; then mv .next .next.prev; fi
+          if [ -d node_modules ]; then mv node_modules node_modules.prev; fi
+          mv .deploy-build/.next .next
+          mv .deploy-build/node_modules node_modules
+          systemctl restart portfolio
+          rm -rf .deploy-build .next.prev node_modules.prev
           for _ in 1 2 3 4 5 6 7 8 9 10; do
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
               exit 0

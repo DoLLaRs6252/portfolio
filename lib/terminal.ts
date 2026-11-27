@@ -133,3 +133,20 @@ export function runCommand(input: string, profile: TerminalProfile): CommandResu
       return { lines: [{ kind: "error", text: `command not found: ${typed}. Type "help".` }] };
   }
 }
+
+export type HistoryDirection = "up" | "down";
+
+/**
+ * Walks the command history like a shell: "up" moves to older entries and stops at
+ * the oldest; "down" moves to newer ones and returns null (an empty prompt) past the newest.
+ */
+export function nextHistoryIndex(
+  currentIndex: number | null,
+  historyLength: number,
+  direction: HistoryDirection,
+): number | null {
+  if (historyLength === 0) return null;
+  if (direction === "up") return Math.max(0, (currentIndex ?? historyLength) - 1);
+  if (currentIndex === null || currentIndex >= historyLength - 1) return null;
+  return currentIndex + 1;
+}

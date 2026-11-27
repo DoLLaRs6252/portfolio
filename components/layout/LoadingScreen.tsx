@@ -104,7 +104,6 @@ export function LoadingScreen(): React.ReactElement | null {
       role="progressbar"
       aria-label="Loading"
       aria-busy="true"
-      aria-live="polite"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={progress}

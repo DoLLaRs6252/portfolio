@@ -18,7 +18,7 @@ export default function HomePage(): React.ReactElement {
       <SiteHeader />
       <ScrollTickRail />
       <CursorGlow />
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <HeroSection />
         <AboutSection />
         <StackMarqueeBand />

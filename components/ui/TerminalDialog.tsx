@@ -11,6 +11,7 @@ import {
 import {
   completeCommand,
   getTerminalProfile,
+  nextHistoryIndex,
   runCommand,
   type TerminalLine,
 } from "@/lib/terminal";
@@ -181,13 +182,11 @@ export function TerminalDialog(): React.ReactElement {
     if (history.length === 0) return;
     event.preventDefault();
 
-    const lastIndex = history.length - 1;
-    const nextIndex =
-      event.key === "ArrowUp"
-        ? Math.max(0, (historyIndex ?? history.length) - 1)
-        : historyIndex === null || historyIndex >= lastIndex
-          ? null
-          : historyIndex + 1;
+    const nextIndex = nextHistoryIndex(
+      historyIndex,
+      history.length,
+      event.key === "ArrowUp" ? "up" : "down",
+    );
     setHistoryIndex(nextIndex);
     setInput(nextIndex === null ? "" : history[nextIndex]);
   };
@@ -234,6 +233,8 @@ export function TerminalDialog(): React.ReactElement {
       </div>
       <div
         ref={outputRef}
+        role="log"
+        aria-live="polite"
         onClick={() => inputRef.current?.focus()}
         className={`overflow-y-auto overscroll-contain px-4 py-3 whitespace-pre-wrap transition-[height] duration-300 ${isExpanded ? "h-[min(36rem,75dvh)]" : "h-[min(22rem,60dvh)]"}`}
       >

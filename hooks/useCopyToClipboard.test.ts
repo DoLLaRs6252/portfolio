@@ -49,4 +49,35 @@ describe("useCopyToClipboard", () => {
     // Assert
     expect(result.current.state).toBe("failed");
   });
+
+  it("restarts the reset timer when copying again before it fires", async () => {
+    // Arrange
+    writeText.mockResolvedValue(undefined);
+    const { result } = renderHook(() => useCopyToClipboard(2000));
+    await act(() => result.current.copy("first@example.com"));
+    act(() => vi.advanceTimersByTime(1500));
+
+    // Act
+    await act(() => result.current.copy("second@example.com"));
+    act(() => vi.advanceTimersByTime(1500));
+    const beforeSecondReset = result.current.state;
+    act(() => vi.advanceTimersByTime(500));
+
+    // Assert
+    expect(beforeSecondReset).toBe("copied");
+    expect(result.current.state).toBe("idle");
+  });
+
+  it("clears the pending reset timer on unmount", async () => {
+    // Arrange
+    writeText.mockResolvedValue(undefined);
+    const { result, unmount } = renderHook(() => useCopyToClipboard(2000));
+    await act(() => result.current.copy("hello@example.com"));
+
+    // Act
+    unmount();
+
+    // Assert
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });

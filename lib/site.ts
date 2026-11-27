@@ -40,7 +40,7 @@ export type EducationItem = {
   school: string;
   credential: string;
   period: string;
-  /** Optional ink-stamp label shown beside the row, e.g. "Class of 2025". */
+  /** Optional ink-stamp label shown beside the row, e.g. "Second-Class Honors". */
   stamp?: string;
 };
 
@@ -302,7 +302,7 @@ export const site = {
       school: "Silpakorn University",
       credential: "B.Eng. in Computer Science · GPA 3.34",
       period: "2021 – 2025",
-      stamp: "Class of 2025",
+      stamp: "Second-Class Honors",
     },
     {
       school: "Debsirin School",

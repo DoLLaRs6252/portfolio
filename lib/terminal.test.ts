@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { completeCommand, runCommand, type TerminalProfile } from "@/lib/terminal";
+import {
+  completeCommand,
+  nextHistoryIndex,
+  runCommand,
+  type TerminalProfile,
+} from "@/lib/terminal";
 
 const PROFILE: TerminalProfile = {
   name: "Ada Example",
@@ -73,5 +78,37 @@ describe("completeCommand", () => {
     // Assert
     expect(unique).toBe("whoami");
     expect(ambiguous).toBeNull();
+  });
+});
+
+describe("nextHistoryIndex", () => {
+  it("starts at the newest entry on the first up and stops at the oldest", () => {
+    // Arrange / Act
+    const first = nextHistoryIndex(null, 3, "up");
+    const atOldest = nextHistoryIndex(0, 3, "up");
+
+    // Assert
+    expect(first).toBe(2);
+    expect(atOldest).toBe(0);
+  });
+
+  it("moves down to newer entries, then back to an empty prompt past the newest", () => {
+    // Arrange / Act
+    const newer = nextHistoryIndex(0, 3, "down");
+    const pastNewest = nextHistoryIndex(2, 3, "down");
+    const notBrowsing = nextHistoryIndex(null, 3, "down");
+
+    // Assert
+    expect(newer).toBe(1);
+    expect(pastNewest).toBeNull();
+    expect(notBrowsing).toBeNull();
+  });
+
+  it("stays on an empty prompt when there is no history", () => {
+    // Arrange / Act
+    const index = nextHistoryIndex(null, 0, "up");
+
+    // Assert
+    expect(index).toBeNull();
   });
 });

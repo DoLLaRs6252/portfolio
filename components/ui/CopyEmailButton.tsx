@@ -47,7 +47,11 @@ export function CopyEmailButton({
         {text}
       </button>
       <span className="sr-only" aria-live="polite">
-        {state === "copied" ? `${email} copied to clipboard` : ""}
+        {state === "copied"
+          ? `${email} copied to clipboard`
+          : state === "failed"
+            ? "Copy failed — select the address manually"
+            : ""}
       </span>
     </>
   );

@@ -35,7 +35,7 @@ export function TimelineRow({
         </h3>
         <p className="mt-1 text-sm text-ink-muted sm:text-base">{subtitle}</p>
         {aside ? (
-          <div className="mt-4 lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:-translate-y-1/2">
+          <div className="mt-4 xl:absolute xl:top-1/2 xl:right-0 xl:mt-0 xl:-translate-y-1/2">
             {aside}
           </div>
         ) : null}
