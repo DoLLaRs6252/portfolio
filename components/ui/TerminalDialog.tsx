@@ -205,7 +205,7 @@ export function TerminalDialog(): React.ReactElement {
       aria-label="Terminal"
       onClose={closeTerminal}
       onClick={handleBackdropClick}
-      className={`m-auto overflow-hidden rounded-lg border border-line bg-surface p-0 font-mono text-[13px] leading-relaxed text-ink shadow-2xl transition-[width] duration-300 backdrop:bg-espresso/60 backdrop:backdrop-blur-[2px] ${isExpanded ? "w-[min(64rem,calc(100vw-2rem))]" : "w-[min(40rem,calc(100vw-2rem))]"}`}
+      className={`m-auto overflow-hidden rounded-lg border border-line bg-surface p-0 font-mono text-[13px] leading-relaxed pointer-coarse:text-base text-ink shadow-2xl transition-[width] duration-300 backdrop:bg-espresso/60 backdrop:backdrop-blur-[2px] ${isExpanded ? "w-[min(64rem,calc(100vw-2rem))]" : "w-[min(40rem,calc(100vw-2rem))]"}`}
     >
       <div className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-dashed border-line px-4 py-2.5">
         <div className="group/lights flex items-center gap-2">
