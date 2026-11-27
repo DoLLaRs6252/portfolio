@@ -40,6 +40,7 @@ describe("useCopyToClipboard", () => {
   it("reports failure when the clipboard is unavailable", async () => {
     // Arrange
     writeText.mockRejectedValue(new Error("NotAllowedError"));
+    Object.defineProperty(document, "execCommand", { value: () => false, configurable: true });
     const { result } = renderHook(() => useCopyToClipboard());
 
     // Act

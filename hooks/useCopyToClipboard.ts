@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { copyText } from "@/lib/clipboard";
+
 export type CopyState = "idle" | "copied" | "failed";
 
 type CopyToClipboard = {
@@ -22,7 +24,7 @@ export function useCopyToClipboard(resetAfterMs = 2000): CopyToClipboard {
   const copy = useCallback(
     async (text: string): Promise<void> => {
       try {
-        await navigator.clipboard.writeText(text);
+        await copyText(text);
         setState("copied");
       } catch {
         setState("failed");
