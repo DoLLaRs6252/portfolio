@@ -43,7 +43,7 @@ export function StampIn({ children, className }: StampInProps): React.ReactEleme
         },
       );
     },
-    { scope: rootRef, dependencies: [prefersReducedMotion] },
+    { scope: rootRef, dependencies: [prefersReducedMotion], revertOnUpdate: true },
   );
 
   return (

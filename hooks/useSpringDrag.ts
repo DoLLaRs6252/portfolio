@@ -70,6 +70,6 @@ export function useSpringDrag(
 
       return () => draggables.forEach((draggable) => draggable.kill());
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion, selector, raiseSelector] },
+    { scope: containerRef, dependencies: [prefersReducedMotion, selector, raiseSelector], revertOnUpdate: true },
   );
 }

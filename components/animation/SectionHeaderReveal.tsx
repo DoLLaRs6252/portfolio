@@ -58,6 +58,7 @@ export function SectionHeaderReveal({
     {
       scope: headerRef,
       dependencies: [prefersReducedMotion, eyebrow, title, lead],
+      revertOnUpdate: true,
     },
   );
 

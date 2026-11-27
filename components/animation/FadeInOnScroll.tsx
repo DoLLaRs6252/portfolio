@@ -57,6 +57,7 @@ export function FadeInOnScroll({
     {
       scope: containerRef,
       dependencies: [prefersReducedMotion, direction, delay],
+      revertOnUpdate: true,
     },
   );
 

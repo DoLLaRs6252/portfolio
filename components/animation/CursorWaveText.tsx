@@ -60,7 +60,7 @@ export function CursorWaveText({ text }: CursorWaveTextProps): React.ReactElemen
         area.removeEventListener("pointerleave", handleLeave);
       };
     },
-    { scope: rootRef, dependencies: [prefersReducedMotion, text] },
+    { scope: rootRef, dependencies: [prefersReducedMotion, text], revertOnUpdate: true },
   );
 
   const words = text.split(" ");

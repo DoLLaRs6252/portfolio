@@ -67,7 +67,7 @@ export function VelocityMarquee({
 
       return () => trigger.kill();
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion, duration] },
+    { scope: containerRef, dependencies: [prefersReducedMotion, duration], revertOnUpdate: true },
   );
 
   const half = (copy: number): React.ReactElement => (

@@ -47,7 +47,7 @@ export function ScrollWordHighlight({
         },
       );
     },
-    { scope: paragraphRef, dependencies: [prefersReducedMotion, text] },
+    { scope: paragraphRef, dependencies: [prefersReducedMotion, text], revertOnUpdate: true },
   );
 
   return (

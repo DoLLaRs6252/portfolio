@@ -38,7 +38,7 @@ export function ScrollParallaxX({
         },
       });
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion, distance] },
+    { scope: containerRef, dependencies: [prefersReducedMotion, distance], revertOnUpdate: true },
   );
 
   return (

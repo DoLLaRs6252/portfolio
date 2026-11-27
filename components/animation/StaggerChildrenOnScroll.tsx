@@ -62,6 +62,7 @@ export function StaggerChildrenOnScroll({
     {
       scope: containerRef,
       dependencies: [prefersReducedMotion, stagger, y, delay],
+      revertOnUpdate: true,
     },
   );
 

@@ -49,7 +49,7 @@ export function ScrollProgressLines({
         );
       });
     },
-    { scope: rootRef, dependencies: [prefersReducedMotion] },
+    { scope: rootRef, dependencies: [prefersReducedMotion], revertOnUpdate: true },
   );
 
   return (

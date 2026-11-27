@@ -40,7 +40,7 @@ export function Magnetic({
         gsap.killTweensOf(container);
       };
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion] },
+    { scope: containerRef, dependencies: [prefersReducedMotion], revertOnUpdate: true },
   );
 
   const handleMove = (event: React.PointerEvent<HTMLSpanElement>): void => {

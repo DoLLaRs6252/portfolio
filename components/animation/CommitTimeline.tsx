@@ -59,7 +59,7 @@ export function CommitTimeline({ children }: CommitTimelineProps): React.ReactEl
         });
       });
     },
-    { scope: rootRef, dependencies: [prefersReducedMotion] },
+    { scope: rootRef, dependencies: [prefersReducedMotion], revertOnUpdate: true },
   );
 
   return (

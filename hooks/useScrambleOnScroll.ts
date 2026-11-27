@@ -62,6 +62,6 @@ export function useScrambleOnScroll(
         },
       });
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion, selector, stagger] },
+    { scope: containerRef, dependencies: [prefersReducedMotion, selector, stagger], revertOnUpdate: true },
   );
 }

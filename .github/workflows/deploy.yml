@@ -6,6 +6,9 @@ on:
       - "v*"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -76,19 +79,41 @@ jobs:
             "DEPLOY_PATH=${quoted_path} NEXT_PUBLIC_SITE_URL=${quoted_site_url} bash -s" <<'EOF'
           set -euo pipefail
           cd "$DEPLOY_PATH"
+
+          swapped=0
+          # Once the new build is swapped in, any failure (restart or health check)
+          # puts the previous .next and node_modules back and restarts on them.
+          restore_previous() {
+            echo "Deploy failed; restoring the previous build" >&2
+            if [ -d .next.prev ]; then rm -rf .next && mv .next.prev .next; fi
+            if [ -d node_modules.prev ]; then rm -rf node_modules && mv node_modules.prev node_modules; fi
+            systemctl restart portfolio
+          }
+          on_exit() {
+            local status=$?
+            if [ "$status" -ne 0 ] && [ "$swapped" -eq 1 ]; then
+              restore_previous || echo "Rollback failed; fix the server by hand" >&2
+            fi
+            exit "$status"
+          }
+          trap on_exit EXIT
+
           # Build in a scratch copy so the running site keeps its own .next and
           # node_modules until the new ones are complete, then swap them in.
           rm -rf .deploy-build .next.prev node_modules.prev
           rsync -a --exclude /.deploy-build --exclude /node_modules --exclude /.next ./ .deploy-build/
           (cd .deploy-build && npm ci && npm run build)
+          swapped=1
           if [ -d .next ]; then mv .next .next.prev; fi
           if [ -d node_modules ]; then mv node_modules node_modules.prev; fi
           mv .deploy-build/.next .next
           mv .deploy-build/node_modules node_modules
+          rm -rf .deploy-build
           systemctl restart portfolio
-          rm -rf .deploy-build .next.prev node_modules.prev
           for _ in 1 2 3 4 5 6 7 8 9 10; do
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
+              swapped=0
+              rm -rf .next.prev node_modules.prev
               exit 0
             fi
             sleep 2

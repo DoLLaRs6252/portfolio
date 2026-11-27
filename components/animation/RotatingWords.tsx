@@ -59,7 +59,7 @@ export function RotatingWords({
         gsap.killTweensOf(items);
       };
     },
-    { scope: containerRef, dependencies: [prefersReducedMotion, words, holdSeconds] },
+    { scope: containerRef, dependencies: [prefersReducedMotion, words, holdSeconds], revertOnUpdate: true },
   );
 
   return (
