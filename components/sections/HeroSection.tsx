@@ -150,7 +150,7 @@ export function HeroSection(): React.ReactElement {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-dvh w-full overflow-hidden bg-cream"
+      className="relative min-h-svh w-full overflow-hidden bg-cream"
     >
       <div
         ref={overlayRef}
@@ -170,7 +170,7 @@ export function HeroSection(): React.ReactElement {
 
       <div
         ref={contentRef}
-        className="relative z-10 flex min-h-dvh flex-col opacity-0"
+        className="relative z-10 flex min-h-svh flex-col opacity-0"
       >
         {/*
           Text, star and first name flow top-to-bottom, so they can never overlap:
@@ -178,9 +178,9 @@ export function HeroSection(): React.ReactElement {
         */}
         <div
           ref={topHalfRef}
-          className="relative flex min-h-[50dvh] shrink-0 flex-col overflow-hidden px-5 pt-6 pb-8 sm:px-8 sm:pt-8 sm:pb-10 lg:px-12 lg:pb-12"
+          className="relative flex min-h-[50svh] shrink-0 flex-col overflow-hidden px-5 pt-6 pb-8 sm:px-8 sm:pt-8 sm:pb-10 lg:px-12 lg:pb-12"
         >
-          <HalftoneStar className="pointer-events-none absolute top-1/2 right-[7vw] hidden size-[min(34dvh,28vw)] -translate-y-[42%] sm:block" />
+          <HalftoneStar className="pointer-events-none absolute top-1/2 right-[7vw] hidden size-[min(34svh,28vw)] -translate-y-[42%] sm:block" />
 
           <div className="relative">
             <div className="flex items-start justify-between gap-6">
