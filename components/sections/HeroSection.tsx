@@ -183,7 +183,7 @@ export function HeroSection(): React.ReactElement {
           <HalftoneStar className="pointer-events-none absolute top-1/2 right-[7vw] hidden size-[min(34svh,28vw)] -translate-y-[42%] sm:block" />
 
           <div className="relative">
-            <div className="flex items-start justify-between gap-6">
+            <div className="flex items-center justify-between gap-6">
               <div data-hero-chrome className="flex items-center gap-4">
                 <a
                   href="#about"
