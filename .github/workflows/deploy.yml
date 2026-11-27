@@ -87,7 +87,7 @@ jobs:
             echo "Deploy failed; restoring the previous build" >&2
             if [ -d .next.prev ]; then rm -rf .next && mv .next.prev .next; fi
             if [ -d node_modules.prev ]; then rm -rf node_modules && mv node_modules.prev node_modules; fi
-            systemctl restart portfolio
+            sudo systemctl restart portfolio
           }
           on_exit() {
             local status=$?
@@ -109,7 +109,7 @@ jobs:
           mv .deploy-build/.next .next
           mv .deploy-build/node_modules node_modules
           rm -rf .deploy-build
-          systemctl restart portfolio
+          sudo systemctl restart portfolio
           for _ in 1 2 3 4 5 6 7 8 9 10; do
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
               swapped=0
