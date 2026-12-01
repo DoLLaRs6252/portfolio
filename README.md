@@ -49,15 +49,19 @@ Add these four repository secrets (Settings → Secrets and variables → Action
 | --- | --- |
 | `DEPLOY_SSH_KEY` | SSH private key authorized on the server |
 | `DEPLOY_HOST` | `43.229.148.184` |
-| `DEPLOY_USER` | `root` |
+| `DEPLOY_USER` | `deploy` |
 | `DEPLOY_PATH` | `/opt/apps/portfolio` |
 
 And this repository variable (Variables tab, not Secrets):
 
 | Variable | Value |
 | --- | --- |
-| `SITE_URL` | Public origin of the site, e.g. `https://your-domain.example` (no trailing slash) |
+| `SITE_URL` | Public origin baked into the image. Optional. When unset, the workflow uses `http://43.229.148.184:3000`, which is `NEXT_PUBLIC_SITE_URL` in the server's `.env.production` today. Set this when the site moves to a domain (no trailing slash). |
 
-`SITE_URL` is passed to every build as `NEXT_PUBLIC_SITE_URL`, which sets the absolute URLs in `og:url`, `og:image`, the canonical link, `robots.txt`, and `sitemap.xml`. The deploy fails early if it is missing; local builds without it fall back to `http://localhost:3000`.
+`SITE_URL` is passed to `docker build` on the GitHub runner as `NEXT_PUBLIC_SITE_URL`. Next.js inlines `NEXT_PUBLIC_*` at build time, so the copy in `.env.production` does not change canonical, Open Graph, `robots.txt`, or sitemap URLs after the image is built. Local builds without the variable fall back to `http://localhost:3000`.
 
-The workflow runs lint and tests, then on the server builds in a scratch copy (`.deploy-build/`) and swaps the finished `.next` and `node_modules` into place before restarting `portfolio`, so the live site never serves a half-built `.next`.
+The runner ships `portfolio:<commit>` and `portfolio:latest` with `docker save | gzip` over SSH. The server only loads that image and runs `docker compose up -d --no-build --force-recreate --remove-orphans`. It does not build. Compose still loads `.env.production` at container start when that file exists. The sync copies `docker-compose.yml` only and does not delete the env file.
+
+Before the first Docker deploy, stop and disable the old `portfolio` systemd unit so it releases port 3000. The container is named `portfolio`.
+
+Server prerequisites: Docker Engine, Docker Compose v2.24 or newer (for `env_file.required`), and the `deploy` user in the `docker` group. The workflow does not use `sudo`.
