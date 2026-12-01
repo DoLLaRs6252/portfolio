@@ -7,11 +7,6 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 
-# Heap cap for the VPS: ~1.4GB is free while Minecraft is up. Node should
-# abort itself instead of letting the kernel OOM-killer pick a process.
-# This does not cap the Docker build's native memory, only the V8 heap.
-ENV NODE_OPTIONS="--max-old-space-size=768"
-
 RUN npm ci --no-audit --no-fund
 
 FROM node:${NODE_VERSION} AS builder
@@ -22,7 +17,6 @@ COPY . .
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_OPTIONS="--max-old-space-size=768"
 
 # NEXT_PUBLIC_* is inlined into the client bundle by `next build`.
 # A runtime env file cannot change it after the image exists.

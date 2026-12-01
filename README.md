@@ -56,12 +56,12 @@ And this repository variable (Variables tab, not Secrets):
 
 | Variable | Value |
 | --- | --- |
-| `SITE_URL` | Public origin of the site, e.g. `https://your-domain.example` (no trailing slash) |
+| `SITE_URL` | Public origin baked into the image. Optional. When unset, the workflow uses `http://43.229.148.184:3000`, which is `NEXT_PUBLIC_SITE_URL` in the server's `.env.production` today. Set this when the site moves to a domain (no trailing slash). |
 
-`SITE_URL` is passed into the image build as `NEXT_PUBLIC_SITE_URL`, which sets the absolute URLs in `og:url`, `og:image`, the canonical link, `robots.txt`, and `sitemap.xml`. Next.js inlines `NEXT_PUBLIC_*` at build time, so changing it later in the container environment does not update those URLs. The deploy fails early if `SITE_URL` is missing; local builds without it fall back to `http://localhost:3000`.
+`SITE_URL` is passed to `docker build` on the GitHub runner as `NEXT_PUBLIC_SITE_URL`. Next.js inlines `NEXT_PUBLIC_*` at build time, so the copy in `.env.production` does not change canonical, Open Graph, `robots.txt`, or sitemap URLs after the image is built. Local builds without the variable fall back to `http://localhost:3000`.
 
-The server keeps `.env.production` in `DEPLOY_PATH`. The sync excludes `.env*`, and Compose loads that file at container start when it exists (`env_file` with `required: false`). It is not the source of the baked `NEXT_PUBLIC_SITE_URL` unless you rebuild on the server without `SITE_URL` set.
+The runner ships `portfolio:<commit>` and `portfolio:latest` with `docker save | gzip` over SSH. The server only loads that image and runs `docker compose up -d --no-build --force-recreate --remove-orphans`. It does not build. Compose still loads `.env.production` at container start when that file exists. The sync copies `docker-compose.yml` only and does not delete the env file.
 
-The workflow runs lint and tests on the runner, rsyncs the source (not `node_modules` or `.next`), then on the server runs `docker compose up -d --build --remove-orphans`. The container is named `portfolio` and listens on port 3000. Before the first Docker deploy, stop and disable the old `portfolio` systemd unit so it releases that port.
+Before the first Docker deploy, stop and disable the old `portfolio` systemd unit so it releases port 3000. The container is named `portfolio`.
 
-Server prerequisites: Docker Engine, Docker Compose v2.24 or newer (for `env_file.required`), and the `deploy` user in the `docker` group.
+Server prerequisites: Docker Engine, Docker Compose v2.24 or newer (for `env_file.required`), and the `deploy` user in the `docker` group. The workflow does not use `sudo`.

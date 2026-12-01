@@ -24,15 +24,31 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install, lint, test, and build
-        env:
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+      - name: Install, lint, and test
         run: |
-          test -n "$NEXT_PUBLIC_SITE_URL" || { echo "Set the SITE_URL repository variable" >&2; exit 1; }
           npm ci
           npm run lint
           npm test
-          npm run build
+
+      - name: Build image
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          # NEXT_PUBLIC_* is inlined on this runner. The server's
+          # .env.production currently has the value below; the SITE_URL
+          # repository variable replaces it when the public origin changes.
+          if [ -n "${SITE_URL}" ]; then
+            next_public_site_url="$SITE_URL"
+          else
+            next_public_site_url="http://43.229.148.184:3000"
+            echo "SITE_URL is unset; baking ${next_public_site_url}" >&2
+          fi
+          docker build \
+            --build-arg "NEXT_PUBLIC_SITE_URL=${next_public_site_url}" \
+            --tag "portfolio:${GITHUB_SHA}" \
+            --tag portfolio:latest \
+            .
 
       - name: Configure SSH
         env:
@@ -47,7 +63,7 @@ jobs:
           ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
           test -s ~/.ssh/known_hosts
 
-      - name: Rsync source
+      - name: Sync compose file
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
@@ -56,76 +72,70 @@ jobs:
           test -n "$DEPLOY_HOST"
           test -n "$DEPLOY_USER"
           test -n "$DEPLOY_PATH"
-          rsync -az --delete \
-            --exclude '.git' \
-            --exclude 'node_modules' \
-            --exclude '.next' \
-            --exclude '.deploy-build' \
-            --exclude '.env*' \
+          quoted_path=$(printf '%q' "$DEPLOY_PATH")
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "mkdir -p ${quoted_path}"
+          rsync -az \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
-            ./ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+            docker-compose.yml "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/docker-compose.yml"
 
-      - name: Build image, recreate container, and health check
+      - name: Keep the previous image for rollback
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" bash -s <<'EOF'
+          set -euo pipefail
+          if docker image inspect portfolio:latest >/dev/null 2>&1; then
+            docker tag portfolio:latest portfolio:previous
+          else
+            echo "No portfolio:latest yet; this deploy cannot roll back"
+          fi
+          EOF
+
+      - name: Ship image
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          docker save "portfolio:${GITHUB_SHA}" portfolio:latest \
+            | gzip \
+            | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o ServerAliveInterval=30 \
+                "${DEPLOY_USER}@${DEPLOY_HOST}" \
+                "bash -o pipefail -c 'gunzip | docker load'"
+
+      - name: Recreate container and health check
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           quoted_path=$(printf '%q' "$DEPLOY_PATH")
-          quoted_site_url=$(printf '%q' "$SITE_URL")
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o ServerAliveInterval=30 \
             "${DEPLOY_USER}@${DEPLOY_HOST}" \
-            "DEPLOY_PATH=${quoted_path} NEXT_PUBLIC_SITE_URL=${quoted_site_url} bash -s" <<'EOF'
+            "DEPLOY_PATH=${quoted_path} bash -s" <<'EOF'
           set -euo pipefail
           cd "$DEPLOY_PATH"
           command -v docker >/dev/null
           docker compose version >/dev/null
 
-          # SITE_URL from the workflow is the source of truth. The server file
-          # only fills in a manual rebuild where the variable was not exported.
-          if [ -z "${NEXT_PUBLIC_SITE_URL:-}" ] && [ -f .env.production ]; then
-            line=$(grep -E '^[[:space:]]*NEXT_PUBLIC_SITE_URL=' .env.production | tail -1 || true)
-            value=${line#*=}
-            value=${value%$'\r'}
-            case "$value" in
-              \"*\") value=${value#\"}; value=${value%\"} ;;
-              \'*\') value=${value#\'}; value=${value%\'} ;;
-            esac
-            NEXT_PUBLIC_SITE_URL=$value
-          fi
-          if [ -z "${NEXT_PUBLIC_SITE_URL:-}" ]; then
-            echo "NEXT_PUBLIC_SITE_URL is empty. Set the SITE_URL repository variable." >&2
-            exit 1
-          fi
-          export NEXT_PUBLIC_SITE_URL
-
-          # Scratch dirs from the old host-side npm build. .next and
-          # node_modules stay on disk until the systemd unit is retired.
-          rm -rf .deploy-build
-
           swapped=0
-          previous_id=""
-          if docker image inspect portfolio:current >/dev/null 2>&1; then
-            docker tag portfolio:current portfolio:previous
-            previous_id=$(docker image inspect --format '{{.Id}}' portfolio:previous)
-          fi
-
-          # `docker compose up --build` leaves the running container alone when
-          # the image build fails. Once that command returns, the new container
-          # is the one bound to port 3000, so a failed health check rolls back.
           restore_previous() {
-            if [ -z "$previous_id" ]; then
-              echo "No previous image to restore" >&2
+            if ! docker image inspect portfolio:previous >/dev/null 2>&1; then
+              echo "No portfolio:previous image to restore" >&2
               return 0
             fi
-            current_id=$(docker image inspect --format '{{.Id}}' portfolio:current 2>/dev/null || echo none)
-            if [ "$current_id" = "$previous_id" ]; then
-              echo "Running image did not change; skipping container rollback" >&2
+            previous_id=$(docker image inspect --format '{{.Id}}' portfolio:previous)
+            latest_id=$(docker image inspect --format '{{.Id}}' portfolio:latest 2>/dev/null || echo none)
+            if [ "$latest_id" = "$previous_id" ]; then
+              echo "portfolio:latest did not change; skipping container rollback" >&2
               return 0
             fi
-            echo "Deploy failed; restoring the previous image" >&2
-            docker tag portfolio:previous portfolio:current || return 1
+            echo "Deploy failed; restoring portfolio:previous" >&2
+            docker tag portfolio:previous portfolio:latest || return 1
             docker compose up -d --no-build --force-recreate --remove-orphans || return 1
             rollback_attempt=0
             until curl -fsS http://127.0.0.1:3000/ >/dev/null; do
@@ -137,6 +147,26 @@ jobs:
               sleep 3
             done
           }
+          # Keep the running image and the rollback image. Drop every other
+          # portfolio image, including sha tags from deploys that were replaced.
+          prune_old_images() {
+            keep_latest=$(docker image inspect --format '{{.Id}}' portfolio:latest)
+            keep_previous=""
+            if docker image inspect portfolio:previous >/dev/null 2>&1; then
+              keep_previous=$(docker image inspect --format '{{.Id}}' portfolio:previous)
+            fi
+            # Remove by tag so an image that is also named something else is
+            # untagged instead of failing the delete. Tags on the current and
+            # rollback image IDs stay, including portfolio:<sha>.
+            while read -r id ref; do
+              [ -n "$id" ] || continue
+              if [ "$id" = "$keep_latest" ] || [ "$id" = "$keep_previous" ]; then
+                continue
+              fi
+              echo "Removing old image ${ref}" >&2
+              docker image rm "$ref" >/dev/null || echo "Could not remove ${ref}" >&2
+            done < <(docker images portfolio --no-trunc --format '{{.ID}} {{.Repository}}:{{.Tag}}')
+          }
           on_exit() {
             local status=$?
             if [ "$status" -ne 0 ] && [ "$swapped" -eq 1 ]; then
@@ -147,10 +177,8 @@ jobs:
           trap on_exit EXIT
 
           swapped=1
-          docker compose up -d --build --remove-orphans
+          docker compose up -d --no-build --force-recreate --remove-orphans
 
-          # The build already finished inside `compose up`. This loop only
-          # waits for the new process to accept connections.
           attempt=0
           until curl -fsS http://127.0.0.1:3000/ >/dev/null; do
             attempt=$((attempt + 1))
@@ -162,5 +190,5 @@ jobs:
           done
 
           swapped=0
-          docker image rm portfolio:previous >/dev/null 2>&1 || true
+          prune_old_images
           EOF
