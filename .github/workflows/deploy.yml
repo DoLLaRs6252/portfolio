@@ -65,7 +65,7 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             ./ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
 
-      - name: Install, build, restart, and health check
+      - name: Build image, recreate container, and health check
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
@@ -74,20 +74,68 @@ jobs:
         run: |
           quoted_path=$(printf '%q' "$DEPLOY_PATH")
           quoted_site_url=$(printf '%q' "$SITE_URL")
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o ServerAliveInterval=30 \
             "${DEPLOY_USER}@${DEPLOY_HOST}" \
             "DEPLOY_PATH=${quoted_path} NEXT_PUBLIC_SITE_URL=${quoted_site_url} bash -s" <<'EOF'
           set -euo pipefail
           cd "$DEPLOY_PATH"
+          command -v docker >/dev/null
+          docker compose version >/dev/null
+
+          # SITE_URL from the workflow is the source of truth. The server file
+          # only fills in a manual rebuild where the variable was not exported.
+          if [ -z "${NEXT_PUBLIC_SITE_URL:-}" ] && [ -f .env.production ]; then
+            line=$(grep -E '^[[:space:]]*NEXT_PUBLIC_SITE_URL=' .env.production | tail -1 || true)
+            value=${line#*=}
+            value=${value%$'\r'}
+            case "$value" in
+              \"*\") value=${value#\"}; value=${value%\"} ;;
+              \'*\') value=${value#\'}; value=${value%\'} ;;
+            esac
+            NEXT_PUBLIC_SITE_URL=$value
+          fi
+          if [ -z "${NEXT_PUBLIC_SITE_URL:-}" ]; then
+            echo "NEXT_PUBLIC_SITE_URL is empty. Set the SITE_URL repository variable." >&2
+            exit 1
+          fi
+          export NEXT_PUBLIC_SITE_URL
+
+          # Scratch dirs from the old host-side npm build. .next and
+          # node_modules stay on disk until the systemd unit is retired.
+          rm -rf .deploy-build
 
           swapped=0
-          # Once the new build is swapped in, any failure (restart or health check)
-          # puts the previous .next and node_modules back and restarts on them.
+          previous_id=""
+          if docker image inspect portfolio:current >/dev/null 2>&1; then
+            docker tag portfolio:current portfolio:previous
+            previous_id=$(docker image inspect --format '{{.Id}}' portfolio:previous)
+          fi
+
+          # `docker compose up --build` leaves the running container alone when
+          # the image build fails. Once that command returns, the new container
+          # is the one bound to port 3000, so a failed health check rolls back.
           restore_previous() {
-            echo "Deploy failed; restoring the previous build" >&2
-            if [ -d .next.prev ]; then rm -rf .next && mv .next.prev .next; fi
-            if [ -d node_modules.prev ]; then rm -rf node_modules && mv node_modules.prev node_modules; fi
-            sudo systemctl restart portfolio
+            if [ -z "$previous_id" ]; then
+              echo "No previous image to restore" >&2
+              return 0
+            fi
+            current_id=$(docker image inspect --format '{{.Id}}' portfolio:current 2>/dev/null || echo none)
+            if [ "$current_id" = "$previous_id" ]; then
+              echo "Running image did not change; skipping container rollback" >&2
+              return 0
+            fi
+            echo "Deploy failed; restoring the previous image" >&2
+            docker tag portfolio:previous portfolio:current || return 1
+            docker compose up -d --no-build --force-recreate --remove-orphans || return 1
+            rollback_attempt=0
+            until curl -fsS http://127.0.0.1:3000/ >/dev/null; do
+              rollback_attempt=$((rollback_attempt + 1))
+              if [ "$rollback_attempt" -ge 15 ]; then
+                echo "Rolled-back container did not respond on 127.0.0.1:3000" >&2
+                return 1
+              fi
+              sleep 3
+            done
           }
           on_exit() {
             local status=$?
@@ -98,26 +146,21 @@ jobs:
           }
           trap on_exit EXIT
 
-          # Build in a scratch copy so the running site keeps its own .next and
-          # node_modules until the new ones are complete, then swap them in.
-          rm -rf .deploy-build .next.prev node_modules.prev
-          rsync -a --exclude /.deploy-build --exclude /node_modules --exclude /.next ./ .deploy-build/
-          (cd .deploy-build && npm ci && npm run build)
           swapped=1
-          if [ -d .next ]; then mv .next .next.prev; fi
-          if [ -d node_modules ]; then mv node_modules node_modules.prev; fi
-          mv .deploy-build/.next .next
-          mv .deploy-build/node_modules node_modules
-          rm -rf .deploy-build
-          sudo systemctl restart portfolio
-          for _ in 1 2 3 4 5 6 7 8 9 10; do
-            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
-              swapped=0
-              rm -rf .next.prev node_modules.prev
-              exit 0
+          docker compose up -d --build --remove-orphans
+
+          # The build already finished inside `compose up`. This loop only
+          # waits for the new process to accept connections.
+          attempt=0
+          until curl -fsS http://127.0.0.1:3000/ >/dev/null; do
+            attempt=$((attempt + 1))
+            if [ "$attempt" -ge 15 ]; then
+              echo "portfolio did not respond on 127.0.0.1:3000" >&2
+              exit 1
             fi
-            sleep 2
+            sleep 3
           done
-          echo "portfolio did not respond on 127.0.0.1:3000" >&2
-          exit 1
+
+          swapped=0
+          docker image rm portfolio:previous >/dev/null 2>&1 || true
           EOF

@@ -1,0 +1,29 @@
+# Project name is pinned so it does not follow the directory name on the VPS.
+name: portfolio
+
+services:
+  portfolio:
+    image: portfolio:current
+    container_name: portfolio
+    build:
+      context: .
+      args:
+        # Shell env wins over a project `.env`. The deploy workflow exports
+        # this from the SITE_URL repository variable. `.env.production` is
+        # only a fallback (see deploy.yml) because Compose does not interpolate
+        # build args from `env_file`.
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # Running container only. The image build is uncapped except for the
+    # Node heap limit in the Dockerfile.
+    mem_limit: 300m
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}

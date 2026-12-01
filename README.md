@@ -49,7 +49,7 @@ Add these four repository secrets (Settings → Secrets and variables → Action
 | --- | --- |
 | `DEPLOY_SSH_KEY` | SSH private key authorized on the server |
 | `DEPLOY_HOST` | `43.229.148.184` |
-| `DEPLOY_USER` | `root` |
+| `DEPLOY_USER` | `deploy` |
 | `DEPLOY_PATH` | `/opt/apps/portfolio` |
 
 And this repository variable (Variables tab, not Secrets):
@@ -58,6 +58,10 @@ And this repository variable (Variables tab, not Secrets):
 | --- | --- |
 | `SITE_URL` | Public origin of the site, e.g. `https://your-domain.example` (no trailing slash) |
 
-`SITE_URL` is passed to every build as `NEXT_PUBLIC_SITE_URL`, which sets the absolute URLs in `og:url`, `og:image`, the canonical link, `robots.txt`, and `sitemap.xml`. The deploy fails early if it is missing; local builds without it fall back to `http://localhost:3000`.
+`SITE_URL` is passed into the image build as `NEXT_PUBLIC_SITE_URL`, which sets the absolute URLs in `og:url`, `og:image`, the canonical link, `robots.txt`, and `sitemap.xml`. Next.js inlines `NEXT_PUBLIC_*` at build time, so changing it later in the container environment does not update those URLs. The deploy fails early if `SITE_URL` is missing; local builds without it fall back to `http://localhost:3000`.
 
-The workflow runs lint and tests, then on the server builds in a scratch copy (`.deploy-build/`) and swaps the finished `.next` and `node_modules` into place before restarting `portfolio`, so the live site never serves a half-built `.next`.
+The server keeps `.env.production` in `DEPLOY_PATH`. The sync excludes `.env*`, and Compose loads that file at container start when it exists (`env_file` with `required: false`). It is not the source of the baked `NEXT_PUBLIC_SITE_URL` unless you rebuild on the server without `SITE_URL` set.
+
+The workflow runs lint and tests on the runner, rsyncs the source (not `node_modules` or `.next`), then on the server runs `docker compose up -d --build --remove-orphans`. The container is named `portfolio` and listens on port 3000. Before the first Docker deploy, stop and disable the old `portfolio` systemd unit so it releases that port.
+
+Server prerequisites: Docker Engine, Docker Compose v2.24 or newer (for `env_file.required`), and the `deploy` user in the `docker` group.
