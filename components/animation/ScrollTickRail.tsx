@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { getTickEmphasis } from "@/lib/tickRail";
 
@@ -14,11 +15,12 @@ const TICK_COUNT = 40;
  */
 export function ScrollTickRail(): React.ReactElement {
   const railRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
       const rail = railRef.current;
-      if (!rail) return;
+      if (!rail || prefersReducedMotion) return;
 
       const ticks = gsap.utils.toArray<HTMLElement>("[data-tick]", rail);
       const render = (progress: number): void => {
@@ -39,7 +41,7 @@ export function ScrollTickRail(): React.ReactElement {
         onUpdate: (self) => render(self.progress),
       });
     },
-    { scope: railRef },
+    { scope: railRef, dependencies: [prefersReducedMotion], revertOnUpdate: true },
   );
 
   return (

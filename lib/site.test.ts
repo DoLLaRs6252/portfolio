@@ -1,6 +1,23 @@
 import { describe, expect, it } from "vitest";
 
-import { getSectionIndex, sectionIds, sectionNav } from "@/lib/site";
+import {
+  getSectionIndex,
+  resolveSiteUrl,
+  sectionIds,
+  sectionNav,
+} from "@/lib/site";
+
+describe("resolveSiteUrl", () => {
+  it("falls back when the env value is missing or empty", () => {
+    expect(resolveSiteUrl(undefined)).toBe("http://localhost:3000");
+    expect(resolveSiteUrl("")).toBe("http://localhost:3000");
+    expect(resolveSiteUrl("   ")).toBe("http://localhost:3000");
+  });
+
+  it("keeps a non-empty production URL", () => {
+    expect(resolveSiteUrl("https://example.com")).toBe("https://example.com");
+  });
+});
 
 describe("getSectionIndex", () => {
   it("returns a two-digit, one-based position that follows the nav order", () => {

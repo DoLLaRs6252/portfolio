@@ -6,6 +6,7 @@ import {
   getLoaderProgressTween,
   useLoadingScreen,
 } from "@/hooks/useLoadingScreen";
+import { useLockScroll } from "@/hooks/useLockScroll";
 import { gsap } from "@/lib/gsap";
 
 export function LoadingScreen(): React.ReactElement | null {
@@ -23,6 +24,8 @@ export function LoadingScreen(): React.ReactElement | null {
   const overlayRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLParagraphElement>(null);
   const progressProxyRef = useRef({ value: 0 });
+
+  useLockScroll(isLoading);
 
   useEffect(() => {
     if (!isLoading || prefersReducedMotion) {
@@ -101,6 +104,7 @@ export function LoadingScreen(): React.ReactElement | null {
   return (
     <div
       ref={overlayRef}
+      data-lenis-prevent
       role="progressbar"
       aria-label="Loading"
       aria-busy="true"

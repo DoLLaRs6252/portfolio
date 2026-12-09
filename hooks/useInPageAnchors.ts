@@ -1,16 +1,6 @@
 import { useEffect } from "react";
 
-import { getInPageTargetId } from "@/lib/inPageAnchor";
-
-function isPlainLeftClick(event: MouseEvent): boolean {
-  return (
-    event.button === 0 &&
-    !event.metaKey &&
-    !event.ctrlKey &&
-    !event.shiftKey &&
-    !event.altKey
-  );
-}
+import { getInPageTargetId, isPlainLeftClick } from "@/lib/inPageAnchor";
 
 /**
  * Handles same-page "#section" links without touching the URL. The browser's own

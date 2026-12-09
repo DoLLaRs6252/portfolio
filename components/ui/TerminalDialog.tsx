@@ -232,16 +232,20 @@ export function TerminalDialog(): React.ReactElement {
         <p className="text-[11px] text-ink-muted">{PROMPT.replace("$", "")}</p>
       </div>
       <div
-        ref={outputRef}
-        role="log"
-        aria-live="polite"
-        onClick={() => inputRef.current?.focus()}
-        className={`overflow-y-auto overscroll-contain px-4 py-3 whitespace-pre-wrap transition-[height] duration-300 ${isExpanded ? "h-[min(36rem,75dvh)]" : "h-[min(22rem,60dvh)]"}`}
+        className={`flex flex-col transition-[height] duration-300 ${isExpanded ? "h-[min(36rem,75dvh)]" : "h-[min(22rem,60dvh)]"}`}
       >
-        {lines.map((line, index) => (
-          <OutputLine key={index} line={line} />
-        ))}
-        <form onSubmit={submit} className="flex gap-2">
+        <div
+          ref={outputRef}
+          role="log"
+          aria-live="polite"
+          onClick={() => inputRef.current?.focus()}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 whitespace-pre-wrap"
+        >
+          {lines.map((line, index) => (
+            <OutputLine key={index} line={line} />
+          ))}
+        </div>
+        <form onSubmit={submit} className="flex gap-2 px-4 pb-3">
           <label htmlFor="terminal-input" className="shrink-0 text-accent">
             {PROMPT}
           </label>

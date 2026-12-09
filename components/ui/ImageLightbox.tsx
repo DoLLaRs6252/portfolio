@@ -104,7 +104,7 @@ export function ImageLightbox({
         onClick={close}
         autoFocus
         aria-label="Close image viewer"
-        className={`absolute top-4 right-4 flex ${CONTROL_BUTTON}`}
+        className={`absolute top-[calc(1rem+env(safe-area-inset-top))] right-[calc(1rem+env(safe-area-inset-right))] flex ${CONTROL_BUTTON}`}
       >
         ×
       </button>

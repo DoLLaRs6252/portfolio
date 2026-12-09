@@ -40,6 +40,18 @@ export function useSpringDrag(
         type: "x,y",
         cursor: "grab",
         activeCursor: "grabbing",
+        // Hybrid devices match hover:hover + pointer:fine but still receive touch;
+        // keep drag mouse-oriented and let touch scroll the page.
+        allowEventDefault: true,
+        onPressInit() {
+          const event = this.pointerEvent;
+          const isTouch =
+            ("pointerType" in event && event.pointerType === "touch") ||
+            event.type.startsWith("touch");
+          if (isTouch) {
+            this.endDrag(event);
+          }
+        },
         onPress() {
           const lift = raised(this.target);
           if (lift) gsap.set(lift, { zIndex: 20 });
@@ -66,6 +78,10 @@ export function useSpringDrag(
             },
           });
         },
+      });
+
+      draggables.forEach((draggable) => {
+        gsap.set(draggable.target, { touchAction: "pan-y" });
       });
 
       return () => draggables.forEach((draggable) => draggable.kill());

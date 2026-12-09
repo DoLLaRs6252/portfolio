@@ -1,8 +1,24 @@
 import { describe, expect, it } from "vitest";
 
-import { getInPageTargetId } from "@/lib/inPageAnchor";
+import { getInPageTargetId, isPlainLeftClick } from "@/lib/inPageAnchor";
 
 const PAGE = "https://example.com/";
+
+describe("isPlainLeftClick", () => {
+  it("accepts an unmodified primary button click", () => {
+    expect(isPlainLeftClick(new MouseEvent("click", { button: 0 }))).toBe(true);
+  });
+
+  it("rejects modifier, middle, and aux clicks", () => {
+    expect(
+      isPlainLeftClick(new MouseEvent("click", { button: 0, metaKey: true })),
+    ).toBe(false);
+    expect(
+      isPlainLeftClick(new MouseEvent("click", { button: 0, ctrlKey: true })),
+    ).toBe(false);
+    expect(isPlainLeftClick(new MouseEvent("click", { button: 1 }))).toBe(false);
+  });
+});
 
 describe("getInPageTargetId", () => {
   it("returns the section id for relative and absolute same-page links", () => {

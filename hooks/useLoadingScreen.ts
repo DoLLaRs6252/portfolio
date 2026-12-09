@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { useDocumentReady } from "@/hooks/useDocumentReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -84,8 +84,8 @@ export function useLoadingScreen(): LoadingScreenState {
     };
   }, [beginExit, finishOnce]);
 
-  // Every load (refresh included) plays the full loader; only reduced motion skips it.
-  useEffect(() => {
+  // Skip the loader before paint so a full-screen "0" never flashes for reduced motion.
+  useLayoutEffect(() => {
     if (!isLoading || !prefersReducedMotion) {
       return;
     }

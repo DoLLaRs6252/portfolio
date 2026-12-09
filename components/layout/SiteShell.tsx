@@ -14,6 +14,7 @@ export function SiteShell({ children }: SiteShellProps): React.ReactElement {
 
   return (
     <div
+      inert={isLoaderBlocking}
       aria-hidden={isLoaderBlocking}
       className={
         isLoaderBlocking ? "pointer-events-none select-none" : undefined

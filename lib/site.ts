@@ -54,9 +54,20 @@ export type SectionNavItem = {
   label: string;
 };
 
-/** Set NEXT_PUBLIC_SITE_URL to the production domain so OG/canonical URLs are absolute. */
-export const siteUrl: string =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const FALLBACK_SITE_URL = "http://localhost:3000";
+
+/**
+ * Set NEXT_PUBLIC_SITE_URL to the production domain so OG/canonical URLs are absolute.
+ * Empty/whitespace env values (common in Docker) are treated like unset.
+ */
+export function resolveSiteUrl(
+  value: string | undefined = process.env.NEXT_PUBLIC_SITE_URL,
+): string {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : FALLBACK_SITE_URL;
+}
+
+export const siteUrl: string = resolveSiteUrl();
 
 export type ResumeLink = {
   label: string;
