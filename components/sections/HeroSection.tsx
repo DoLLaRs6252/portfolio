@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 
 import { HalftoneStar } from "@/components/animation/HalftoneStar";
@@ -10,32 +10,21 @@ import { SplitText } from "@/components/animation/SplitText";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { LocalClock } from "@/components/ui/LocalClock";
 import { TerminalButton } from "@/components/ui/TerminalButton";
-import { useIntroReady } from "@/hooks/useIntroReady";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
-import { availability, sectionNav, site } from "@/lib/site";
+import { availability, resume, sectionNav, site } from "@/lib/site";
+
+const HERO_CTA =
+  "label-mono inline-flex items-center gap-2 border px-4 py-2 transition-colors";
 
 export function HeroSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const creamRef = useRef<HTMLDivElement>(null);
-  const topHalfRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
-  const introReady = useIntroReady();
   const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      const overlay = overlayRef.current;
-      const stage = stageRef.current;
-      const cream = creamRef.current;
-      const content = contentRef.current;
       const section = sectionRef.current;
-      const topHalf = topHalfRef.current;
-
-      if (!overlay || !stage || !cream || !content || !section || !topHalf) {
+      if (!section) {
         return;
       }
 
@@ -46,91 +35,37 @@ export function HeroSection(): React.ReactElement {
       const chars = gsap.utils.toArray<HTMLElement>(".reveal-char", section);
 
       if (prefersReducedMotion) {
-        gsap.set(overlay, { autoAlpha: 0 });
-        gsap.set(content, { autoAlpha: 1 });
         gsap.set(chrome, { opacity: 1, y: 0 });
         gsap.set(chars, { yPercent: 0 });
         return;
       }
 
-      gsap.set(content, { autoAlpha: 0 });
-      gsap.set(chrome, { opacity: 0, y: 18 });
-      gsap.set(chars, { yPercent: 120 });
+      const timeline = gsap.timeline();
 
-      gsap.set(stage, {
-        autoAlpha: 1,
-        scaleX: 0.78,
-        scaleY: 0,
-        transformOrigin: "50% 92%",
-      });
-
-      // The cream half can grow past 50% on short screens; match the real split.
-      gsap.set(cream, {
-        height: topHalf.offsetHeight,
-        autoAlpha: 1,
-        scaleY: 0,
-        transformOrigin: "50% 100%",
-      });
-
-      const timeline = gsap.timeline({ paused: true });
-
-      timeline.to(
-        stage,
+      timeline.fromTo(
+        chars,
+        { yPercent: 80 },
         {
-          scaleX: 1,
-          scaleY: 1,
-          duration: 1.15,
-          ease: "power4.inOut",
+          yPercent: 0,
+          duration: 0.22,
+          stagger: 0.004,
+          ease: "power3.out",
         },
         0,
       );
 
-      timeline.to(
-        cream,
-        {
-          scaleY: 1,
-          duration: 0.8,
-          ease: "power4.inOut",
-        },
-        0.35,
-      );
-
-      timeline.addLabel("layoutDone", ">");
-
-      const revealStart = "layoutDone-=0.1";
-
-      timeline.set(content, { autoAlpha: 1 }, revealStart);
-      timeline.set(overlay, { autoAlpha: 0 }, revealStart);
-
       timeline.fromTo(
-        chars,
-        { yPercent: 120 },
-        {
-          yPercent: 0,
-          duration: 0.55,
-          stagger: 0.012,
-          ease: "power3.out",
-        },
-        revealStart,
-      );
-
-      timeline.to(
         chrome,
+        { opacity: 0, y: 10 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.65,
-          stagger: 0.04,
+          duration: 0.22,
+          stagger: 0.012,
           ease: "power3.out",
         },
-        revealStart,
+        0,
       );
-
-      timelineRef.current = timeline;
-
-      return () => {
-        timelineRef.current = null;
-      };
     },
     {
       scope: sectionRef,
@@ -139,48 +74,18 @@ export function HeroSection(): React.ReactElement {
     },
   );
 
-  useEffect(() => {
-    if (!introReady || prefersReducedMotion) {
-      return;
-    }
-
-    timelineRef.current?.play();
-  }, [introReady, prefersReducedMotion]);
-
   return (
     <section
       ref={sectionRef}
       className="relative min-h-svh w-full overflow-hidden bg-cream"
     >
-      <div
-        ref={overlayRef}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-      >
-        <div
-          ref={stageRef}
-          className="absolute inset-0 origin-[50%_92%] scale-x-[0.78] scale-y-0 overflow-hidden bg-espresso will-change-transform"
-        >
-          <div
-            ref={creamRef}
-            className="absolute inset-x-0 top-0 h-1/2 origin-bottom scale-y-0 bg-cream will-change-transform"
-          />
-        </div>
-      </div>
-
-      <div
-        ref={contentRef}
-        className="relative z-10 flex min-h-svh flex-col opacity-0"
-      >
+      <div className="relative z-10 flex min-h-svh flex-col">
         {/*
           Text, star and first name flow top-to-bottom, so they can never overlap:
           on short screens the cream half grows past 50% instead.
         */}
-        <div
-          ref={topHalfRef}
-          className="relative flex min-h-[50svh] shrink-0 flex-col overflow-hidden px-5 pt-6 pb-8 sm:px-8 sm:pt-8 sm:pb-10 lg:px-12 lg:pb-12"
-        >
-          <HalftoneStar className="pointer-events-none absolute top-1/2 right-[7vw] hidden size-[min(34svh,28vw)] -translate-y-[42%] sm:block" />
+        <div className="relative flex min-h-[46svh] shrink-0 flex-col overflow-hidden px-5 pt-6 pb-6 sm:px-8 sm:pt-8 sm:pb-8 lg:px-12 lg:pb-8">
+          <HalftoneStar className="pointer-events-none absolute top-1/2 right-[7vw] hidden size-[min(30svh,24vw)] -translate-y-[42%] sm:block" />
 
           <div className="relative">
             <div className="flex items-center justify-between gap-6">
@@ -241,10 +146,10 @@ export function HeroSection(): React.ReactElement {
 
           {/* Phones: the star takes whatever room is left between the text and the name. */}
           <div aria-hidden className="relative min-h-0 flex-1 sm:hidden">
-            <HalftoneStar className="pointer-events-none absolute top-1/2 right-0 aspect-square h-[calc(100%-1.5rem)] max-h-36 -translate-y-1/2" />
+            <HalftoneStar className="pointer-events-none absolute top-1/2 right-0 aspect-square h-[calc(100%-1.5rem)] max-h-28 -translate-y-1/2" />
           </div>
 
-          <div aria-hidden className="mt-auto pt-3 sm:pt-5">
+          <div aria-hidden className="mt-auto pt-3 sm:pt-4">
             <ScrollParallaxX distance="-12vw">
               <SplitText
                 text={site.firstName}
@@ -256,7 +161,7 @@ export function HeroSection(): React.ReactElement {
 
         <div
           data-tone="dark"
-          className="glow-surface flex flex-1 flex-col bg-surface px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12"
+          className="glow-surface flex flex-1 flex-col bg-surface px-5 pt-3 sm:px-8 sm:pt-4 lg:px-12"
         >
           <div aria-hidden>
             <ScrollParallaxX distance="10vw">
@@ -269,30 +174,54 @@ export function HeroSection(): React.ReactElement {
 
           <div
             data-hero-chrome
-            className="mt-auto flex items-end justify-between gap-8 pt-6 pb-8 sm:pb-10"
+            className="mt-auto flex flex-col gap-5 pt-5 pb-7 sm:gap-6 sm:pb-8"
           >
-            <div className="max-w-md">
-              {availability ? (
-                <p className="label-mono mb-4 inline-flex items-center gap-2 text-accent">
-                  <span
-                    aria-hidden
-                    className="h-1.5 w-1.5 rounded-full bg-accent"
-                  />
-                  {availability}
+            <ul className="grid grid-cols-3 gap-3 border-y border-dashed border-line py-4 sm:gap-8">
+              {site.heroProof.map((item) => (
+                <li key={item.label}>
+                  <p className="text-xl font-semibold tracking-tight text-ink sm:text-3xl">
+                    {item.value}
+                  </p>
+                  <p className="label-mono mt-1 text-ink">{item.label}</p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+              <div className="max-w-xl">
+                {availability ? (
+                  <p className="label-mono mb-3 inline-flex items-center gap-2 text-accent">
+                    <span
+                      aria-hidden
+                      className="h-1.5 w-1.5 rounded-full bg-accent"
+                    />
+                    {availability}
+                  </p>
+                ) : null}
+                <p className="text-sm leading-relaxed text-ink sm:text-base">
+                  {site.heroLead}
                 </p>
-              ) : null}
-              <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-                {site.heroLead}
-              </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={site.heroWorkCtaHref}
+                  className={`${HERO_CTA} border-accent bg-accent text-surface hover:bg-transparent hover:text-accent`}
+                >
+                  {site.heroWorkCta}
+                  <span aria-hidden>↓</span>
+                </a>
+                {resume ? (
+                  <a
+                    href={resume.href}
+                    download
+                    className={`${HERO_CTA} border-line text-ink hover:border-accent hover:text-accent`}
+                  >
+                    {resume.label}
+                  </a>
+                ) : null}
+              </div>
             </div>
-            <a
-              href="#about"
-              aria-label="Scroll to about"
-              className="label-mono hidden shrink-0 items-center gap-3 text-ink-muted transition-colors hover:text-accent sm:inline-flex"
-            >
-              Scroll
-              <BrandMark className="h-6 w-6 text-ink" />
-            </a>
           </div>
         </div>
       </div>

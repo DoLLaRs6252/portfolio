@@ -82,7 +82,7 @@ html.lenis body {
 
 @layer utilities {
   .hero-display {
-    font-size: clamp(3.5rem, 21vw, 7rem);
+    font-size: clamp(3.25rem, 19vw, 6.5rem);
     font-weight: 700;
     line-height: 0.8;
     letter-spacing: -0.035em;
@@ -90,16 +90,16 @@ html.lenis body {
     white-space: nowrap;
   }
 
-  /* Capped by height too, so short laptop screens keep the hero close to one screen. */
+  /* Capped by height too, so proof, tagline, and CTAs stay above the fold. */
   @media (min-width: 40rem) {
     .hero-display {
-      font-size: clamp(5rem, min(14.5vw, 26svh), 14rem);
+      font-size: clamp(4.5rem, min(13vw, 20svh), 11.5rem);
     }
   }
 
   /* Sized so the 15-letter last name never exceeds the viewport gutter. */
   .hero-display.hero-display-last {
-    font-size: clamp(2rem, min(11vw, 20svh), 9.5rem);
+    font-size: clamp(1.85rem, min(10vw, 14svh), 7.5rem);
   }
 
   .section-title {

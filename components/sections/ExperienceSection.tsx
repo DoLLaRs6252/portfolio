@@ -4,7 +4,7 @@ import { SectionLayout } from "@/components/layout/SectionLayout";
 import { CommitDot } from "@/components/ui/CommitDot";
 import { TimelineRow } from "@/components/ui/TimelineRow";
 import { isOngoingPeriod } from "@/lib/period";
-import { site } from "@/lib/site";
+import { getWorkAnchorId, site } from "@/lib/site";
 
 export function ExperienceSection(): React.ReactElement {
   return (
@@ -25,8 +25,20 @@ export function ExperienceSection(): React.ReactElement {
                 period={item.period}
                 title={item.client}
                 subtitle={item.role}
+                detail={item.impact}
                 marker={<CommitDot current={current} />}
                 badge={current ? site.experienceCurrentBadge : undefined}
+                aside={
+                  item.workId ? (
+                    <a
+                      href={`#${getWorkAnchorId(item.workId)}`}
+                      className="label-mono inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-accent"
+                    >
+                      View project
+                      <span aria-hidden>↓</span>
+                    </a>
+                  ) : undefined
+                }
               />
             );
           })}

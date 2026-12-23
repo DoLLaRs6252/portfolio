@@ -18,22 +18,36 @@ export type WorkImage = {
   alt: string;
 };
 
+export type WorkArchitecture = "pea-maintain-d" | "worklog-tempify";
+
 export type WorkItem = {
+  id: string;
   title: string;
   summary: string;
   stack: readonly string[];
   highlights: readonly string[];
   href?: string;
-  /** Opened in a lightbox from the card's "View screens" button. */
+  /** Shown as thumbnails on the card and opened in a lightbox. */
   images?: readonly WorkImage[];
   /** Shown under each image in the lightbox, e.g. a confidentiality note. */
   imagesNote?: string;
+  /** Inline diagram for projects that have no UI screenshots. */
+  architecture?: WorkArchitecture;
 };
 
 export type ExperienceItem = {
   role: string;
   client: string;
   period: string;
+  /** One-line impact drawn from existing portfolio copy. */
+  impact: string;
+  /** Matching Selected Work id, when this role has a featured project. */
+  workId?: string;
+};
+
+export type HeroProofItem = {
+  value: string;
+  label: string;
 };
 
 export type EducationItem = {
@@ -93,6 +107,11 @@ export function getSectionIndex(sectionId: string): string {
   return String(position + 1).padStart(2, "0");
 }
 
+/** In-page id for a Selected Work card, e.g. "ttb-branch-banking" → "work-ttb-branch-banking". */
+export function getWorkAnchorId(workId: string): string {
+  return `work-${workId}`;
+}
+
 export const site = {
   firstName: "Varattaya",
   lastName: "Panyachotchuang",
@@ -112,6 +131,14 @@ export const site = {
   },
   heroLead:
     "I build scalable software systems with NestJS, React, Next.js, and Rails — and I care most about clean backend architecture that ships in the real world.",
+  /** Proof figures already stated in the portfolio copy. */
+  heroProof: [
+    { value: "nearly 400", label: "branches" },
+    { value: "20,000", label: "users" },
+    { value: "50", label: "districts" },
+  ] satisfies HeroProofItem[],
+  heroWorkCta: "Selected Work",
+  heroWorkCtaHref: "#work",
   aboutTitle: "About",
   about:
     "Software Developer with over 2 years of hands-on experience building and maintaining web applications using NestJS, Express.js, React, Next.js, Ruby on Rails, and TypeScript, including a year on a production banking system. Experienced in developing RESTful APIs and comfortable owning features end-to-end: API contracts, business rules, error handling, and unit tests. Works closely with product owners, BAs, and domain experts to turn unclear requirements into shipped features.",
@@ -124,26 +151,41 @@ export const site = {
       role: "Software Developer",
       client: "PEA (Provincial Electricity Authority)",
       period: "Oct 2026 – Present",
+      impact:
+        "Vehicle maintenance module covering repair requests, scheduled maintenance, and major overhaul.",
+      workId: "pea-maintain-d",
     },
     {
       role: "Backend Developer",
       client: "TTB (TMBThanachart Bank PCL)",
       period: "Sep 2025 – Aug 2026",
+      impact:
+        "Features across 7 NestJS microservices serving nearly 400 branches, owning the deposit flow.",
+      workId: "ttb-branch-banking",
     },
     {
       role: "Software Developer",
       client: "BMA Training Platform",
       period: "Apr 2025 – Jul 2025",
+      impact:
+        "Release 1.0 serving 20,000 users, digitizing paper-based enrollment.",
+      workId: "bma-training-platform",
     },
     {
       role: "Software Developer",
       client: "FoodBank (Bangkok)",
       period: "Nov 2024 – Mar 2025",
+      impact:
+        "Digitized food donation and distribution for 50 Bangkok districts.",
+      workId: "foodbank-distribution",
     },
     {
       role: "Software Developer · Internship",
       client: "Worklog & Tempify (internal projects)",
       period: "Jun 2024 – Oct 2024",
+      impact:
+        "Internal manday-tracking platform and a marketplace for part-time jobs.",
+      workId: "worklog-tempify",
     },
   ] satisfies ExperienceItem[],
   /** Scroll-driven ticker between About and Experience. */
@@ -208,6 +250,7 @@ export const site = {
   projectsTitle: "Selected work",
   work: [
     {
+      id: "pea-maintain-d",
       title: "PEA Maintain-D",
       summary:
         "Vehicle maintenance module in PEA’s fleet system, covering repair requests, scheduled maintenance, and major overhaul of utility vehicles.",
@@ -216,8 +259,10 @@ export const site = {
         "Building the web app with Next.js, React, and TypeScript, and the API with Go and PostgreSQL",
         "Structured the API with ports and adapters so each domain stays independent",
       ],
+      architecture: "pea-maintain-d",
     },
     {
+      id: "ttb-branch-banking",
       title: "TTB Branch Banking System",
       summary:
         "A new in-house branch system replacing a legacy platform nearing contract expiry — saving the bank a costly license renewal, delivered against a hard deadline.",
@@ -236,6 +281,7 @@ export const site = {
       imagesNote: "Screens blurred for client confidentiality.",
     },
     {
+      id: "bma-training-platform",
       title: "BMA Training Platform",
       summary:
         "Digitized paper-based enrollment for Bangkok Metropolitan Administration vocational training schools — Release 1.0 serving 20,000 users.",
@@ -261,6 +307,7 @@ export const site = {
       ],
     },
     {
+      id: "foodbank-distribution",
       title: "FoodBank Distribution Platform",
       summary:
         "Digitized food donation and distribution for 50 Bangkok districts, replacing paper logs, stamp cards, and handwritten stock counts.",
@@ -286,6 +333,7 @@ export const site = {
       ],
     },
     {
+      id: "worklog-tempify",
       title: "Worklog & Tempify",
       summary:
         "Internship projects: an internal manday-tracking platform and a marketplace for posting and finding part-time jobs.",
@@ -294,6 +342,7 @@ export const site = {
         "Worklog — manday tracking software in Ruby on Rails, covering frontend views and backend logic",
         "Tempify — designed and implemented a part-time job platform with Next.js and Express.js",
       ],
+      architecture: "worklog-tempify",
     },
   ] satisfies WorkItem[],
   educationTitle: "Education",
