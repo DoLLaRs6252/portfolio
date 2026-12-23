@@ -3,19 +3,17 @@
 import { useRef } from "react";
 
 import { TagList } from "@/components/ui/TagList";
-import { useScrambleOnScroll } from "@/hooks/useScrambleOnScroll";
 import { useSpringDrag } from "@/hooks/useSpringDrag";
 
 type InteractiveTagListProps = {
   items: readonly string[];
 };
 
-/** Tag list whose tags decode in on scroll and can be dragged (they spring back). */
+/** Tag list whose tags can be dragged; they spring back on release. */
 export function InteractiveTagList({
   items,
 }: InteractiveTagListProps): React.ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
-  useScrambleOnScroll(containerRef, { selector: "[data-tag]" });
   useSpringDrag(containerRef, {
     selector: "[data-tag]",
     raiseSelector: "[data-skill-row]",

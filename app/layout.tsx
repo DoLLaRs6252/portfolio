@@ -2,9 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 
 import { SiteShell } from "@/components/layout/SiteShell";
-import { LoadingScreen } from "@/components/layout/LoadingScreen";
-import { SITE_LOADER_ENABLED } from "@/lib/loading";
-import { LoadingProvider } from "@/lib/LoadingContext";
 import { site, siteUrl } from "@/lib/site";
 
 import "./globals.css";
@@ -59,10 +56,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="paper-grain min-h-dvh font-sans antialiased"
       >
-        <LoadingProvider>
-          {SITE_LOADER_ENABLED ? <LoadingScreen /> : null}
-          <SiteShell>{children}</SiteShell>
-        </LoadingProvider>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

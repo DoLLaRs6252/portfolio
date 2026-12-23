@@ -2,6 +2,8 @@ type TimelineRowProps = {
   period: string;
   title: string;
   subtitle: string;
+  /** Optional one-line impact under the role. */
+  detail?: string;
   /** Optional element pinned to the row's left edge, e.g. a timeline dot. */
   marker?: React.ReactNode;
   /** Optional short label after the title, e.g. "HEAD" for the current role. */
@@ -14,6 +16,7 @@ export function TimelineRow({
   period,
   title,
   subtitle,
+  detail,
   marker,
   badge,
   aside,
@@ -24,7 +27,7 @@ export function TimelineRow({
       <p className="label-mono text-ink-muted sm:pt-2">
         {period}
       </p>
-      <div>
+      <div className={aside ? "xl:pr-40" : undefined}>
         <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
           {title}
           {badge ? (
@@ -34,6 +37,11 @@ export function TimelineRow({
           ) : null}
         </h3>
         <p className="mt-1 text-sm text-ink-muted sm:text-base">{subtitle}</p>
+        {detail ? (
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink sm:text-base">
+            {detail}
+          </p>
+        ) : null}
         {aside ? (
           <div className="mt-4 xl:absolute xl:top-1/2 xl:right-0 xl:mt-0 xl:-translate-y-1/2">
             {aside}
